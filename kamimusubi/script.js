@@ -1,136 +1,193 @@
 /**
  * 居酒屋 神結（かみむすび）Webサイト 制御スクリプト
  * - 差し替え画像BOXの表示状態同期（syncAssetBoxes）
- * - お品書き写真カルーセルモーダル
- * - 駅からの行き方アコーディオン開閉
+ * - お品書き写真カルーセルモーダル（一意IDによる照合・フォーカス管理）
+ * - 飲み放題・駅からの行き方アコーディオン開閉
  * - 「お店をシェアする」共有モーダル・クリップボードコピー
  */
 
-const SITE_URL = 'http://kami-musubi.com/';
+const SITE_URL = 'https://kami-musubi.com/';
 const SELECTORS = {
   assetBoxes: '.asset-box',
-  menuTriggers: '.collage-trigger[data-menu-index]',
-  menuModal: '#menuCarouselModal'
+  menuTriggers: '.collage-trigger[data-menu-id]',
+  menuModal: '#menuCarouselModal',
+  inviteModal: '#inviteShareModal',
+  focusable: 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
 };
 
-// お品書きカルーセルデータ（img に画像パスを設定すると自動で画像表示に切り替わります）
+// お品書きカルーセルデータ（未設定スライド img: '' も意見収集段階のため維持）
 const MENU_SLIDES = [
   {
+    id: 'karaage',
+    title: '若鶏の唐揚げ',
+    desc: '外側は香ばしく、中は肉汁を閉じ込めました。揚げ物が食べたい夜に思い出してほしい定番です。',
+    // ※若鶏の唐揚げ写真を用意でき次第差し替え予定（現在は手羽中写真を流用）
+    img: 'img/hero-twilight-lamp-teba1x1.jpeg.jpg'
+  },
+  {
+    id: 'asari',
     title: 'アサリの酒蒸し',
     desc: 'ふたを開けると、あさりと酒の香りがふわり。残った汁まで飲みたくなる、最初の一杯によく合います。',
     img: 'img/food-asari-1x1.jpg'
   },
   {
-    title: 'おでん盛り合わせ',
-    desc: 'だしを含んだ大根や練りものを熱々で。ゆっくり飲みたい夜に、ほっとする盛り合わせです。',
-    img: ''
-  },
-  {
-    title: 'おろし明太うどん',
-    desc: '大根おろしのさっぱり感に、明太子のほどよい辛み。つるっとしたうどんは、食事の締めにも向いています。',
-    img: ''
-  },
-  {
-    title: 'お刺身6点盛り合わせ',
-    desc: '仕入れに合わせて六種を盛り合わせています。魚ごとの歯ごたえや脂の違いを、少しずつ比べてみてください。',
+    id: 'sashimi',
+    title: 'お刺身盛り合わせ',
+    desc: '仕入れに合わせて旬の魚を盛り合わせています。魚ごとの歯ごたえや脂の違いを、少しずつ比べてみてください。',
     img: 'img/hero-twilight-lamp-sashimi1x1.jpg'
   },
   {
-    title: 'ガーリックライス',
-    desc: 'にんにくをきかせて、熱々に炒めました。香ばしいごはんをしっかり食べたい時におすすめです。',
-    img: ''
-  },
-  {
-    title: 'グリーンカレー',
-    desc: '青唐辛子とハーブの香りに、ココナッツのまろやかさ。辛さのあとにやさしい甘みも感じます。',
-    img: ''
-  },
-  {
-    title: 'さばの塩焼き',
-    desc: '皮目は香ばしく、身はふっくら。ほどよい塩加減で、日本酒にもごはんにもよく合う焼きさばです。',
-    img: ''
-  },
-  {
-    title: 'シーフードカレー',
-    desc: '魚介のだしがカレーに溶け込み、ひと口ごとに旨みが広がります。ごはんが進む味に仕上げました。',
-    img: ''
-  },
-  {
-    title: 'タコの唐揚げ',
-    desc: '衣はカリッと軽く、噛むとタコの弾力が残ります。揚げたてをハイボールのおともにどうぞ。',
-    img: ''
-  },
-  {
-    title: 'とうもろこしの天ぷら',
-    desc: 'とうもろこしの自然な甘みを生かした天ぷらです。揚げたての香ばしさに、つい箸が伸びます。',
-    img: ''
-  },
-  {
-    title: 'とり皮フリッター',
-    desc: 'カリッとした衣の中に、鶏皮のコク。ビールを片手に、もう少しつまみたい時にどうぞ。',
-    img: ''
-  },
-  {
-    title: 'ニキータのチャーハン',
-    desc: '店長ニキータが手早く炒めるチャーハン。香ばしいごはんでお腹も満たしたい時にどうぞ。',
-    img: ''
-  },
-  {
-    title: 'ねぎま串、もも串、皮串',
-    desc: 'ねぎま、もも、皮を焼きたてでご用意。串ごとの香ばしさは、ビールや日本酒にもよく合います。',
-    img: 'img/food-kushi-1x1..jpg'
-  },
-  {
-    title: 'ピリ辛ジャージャーpizza',
-    desc: 'ピリ辛のジャージャーソースと香ばしい生地を合わせたピザ。チーズのコクも加わり、お酒が進む味です。',
-    img: ''
-  },
-  {
-    title: 'レッドカレー',
-    desc: 'スパイスの辛さとココナッツのコクを重ねたレッドカレー。グリーンカレーとはまた違う、すっきりした後味が印象に残ります。',
-    img: ''
-  },
-  {
-    title: '海鮮ポン酢',
-    desc: 'ぽん酢の酸味が海鮮の旨みを引き立てます。濃い味の料理の合間にも箸が進む、さっぱりした味わいです。',
-    img: ''
-  },
-  {
-    title: '山芋短冊揚げ',
-    desc: '外はカリッと、中はほくほく。山芋の甘みと塩気が、お酒の合間にも軽くつまめます。',
-    img: ''
-  },
-  {
-    title: '若鶏の唐揚げ',
-    desc: '外側は香ばしく、中は肉汁を閉じ込めました。揚げ物が食べたい夜に思い出してほしい定番です。',
-    img: 'img/hero-twilight-lamp-teba1x1.jpeg.jpg'
-  },
-  {
-    title: '手羽中甘辛揚げ',
-    desc: '甘辛いタレをまとわせた手羽中は、香ばしくて食べごたえも十分。ビールやハイボールによく合います。',
-    img: 'img/hero-twilight-lamp-teba1x1.jpeg.jpg'
-  },
-  {
+    id: 'daikon',
     title: '大根のバターステーキ',
     desc: '大根をじっくり焼き、バターの香りをまとわせました。表面は香ばしく、大根の甘みが引き立つ味わいです。',
     img: 'img/food-daikon-1x1.jpg'
   },
   {
+    id: 'japanese-pizza',
+    title: '香ばし和風仕立ての特製ピザ',
+    desc: '姉妹店での経験を生かした特製ピザ。お酒にも合う香ばしい和風仕立てでお作りします。',
+    img: ''
+  },
+  {
+    id: 'sake-hououbiden',
+    title: '鳳凰美田・而今 ほか',
+    desc: '華やかな吟醸香と透明感のある旨みが魅力の厳選純米酒。その日の仕入れに合わせておすすめをご案内します。',
+    img: 'img/hero-twilight-lamp-sake3-1x1.jpg'
+  },
+  {
+    id: 'sake-dassai',
+    title: '獺祭・列 ほか銘酒',
+    desc: 'すっきりとした飲み口から食事に寄り添う一本まで、日本酒が初めての方にも飲みやすい銘柄を取り揃えています。',
+    img: 'img/hero-twilight-lamp-sake1x1.jpg'
+  },
+  {
+    id: 'sake-sawanohana',
+    title: '澤の花・飲み比べ',
+    desc: '季節ごとの限定酒や希少銘柄も入荷。お好みに合わせて冷酒・燗酒でもお楽しみいただけます。',
+    img: 'img/hero-twilight-lamp-sake21x1.jpg'
+  },
+  {
+    id: 'sake-shuki',
+    title: '涼やかな酒器と一献',
+    desc: 'お好みの日本酒を、その日にぴったりの酒器でお注ぎします。ゆっくりと語らう夜にどうぞ。',
+    img: ''
+  },
+  {
+    id: 'oden',
+    title: 'おでん盛り合わせ',
+    desc: 'だしを含んだ大根や練りものを熱々で。ゆっくり飲みたい夜に、ほっとする盛り合わせです。',
+    img: ''
+  },
+  {
+    id: 'mentaiko-udon',
+    title: 'おろし明太うどん',
+    desc: '大根おろしのさっぱり感に、明太子のほどよい辛み。つるっとしたうどんは、食事の締めにも向いています。',
+    img: ''
+  },
+  {
+    id: 'garlic-rice',
+    title: 'ガーリックライス',
+    desc: 'にんにくをきかせて、熱々に炒めました。香ばしいごはんをしっかり食べたい時におすすめです。',
+    img: ''
+  },
+  {
+    id: 'green-curry',
+    title: 'グリーンカレー',
+    desc: '青唐辛子とハーブの香りに、ココナッツのまろやかさ。辛さのあとにやさしい甘みも感じます。',
+    img: ''
+  },
+  {
+    id: 'shioyaki-saba',
+    title: 'さばの塩焼き',
+    desc: '皮目は香ばしく、身はふっくら。ほどよい塩加減で、日本酒にもごはんにもよく合う焼きさばです。',
+    img: ''
+  },
+  {
+    id: 'seafood-curry',
+    title: 'シーフードカレー',
+    desc: '魚介のだしがカレーに溶け込み、ひと口ごとに旨みが広がります。ごはんが進む味に仕上げました。',
+    img: ''
+  },
+  {
+    id: 'tako-karaage',
+    title: 'タコの唐揚げ',
+    desc: '衣はカリッと軽く、噛むとタコの弾力が残ります。揚げたてをハイボールのおともにどうぞ。',
+    img: ''
+  },
+  {
+    id: 'corn-tempura',
+    title: 'とうもろこしの天ぷら',
+    desc: 'とうもろこしの自然な甘みを生かした天ぷらです。揚げたての香ばしさに、つい箸が伸びます。',
+    img: ''
+  },
+  {
+    id: 'torikawa-fritter',
+    title: 'とり皮フリッター',
+    desc: 'カリッとした衣の中に、鶏皮のコク。ビールを片手に、もう少しつまみたい時にどうぞ。',
+    img: ''
+  },
+  {
+    id: 'chahan',
+    title: 'ニキータのチャーハン',
+    desc: '店主ニキータが手早く炒めるチャーハン。香ばしいごはんでお腹も満たしたい時にどうぞ。',
+    img: 'img/hero-twilight-lamp-chahan1x1.jpg'
+  },
+  {
+    id: 'kushi',
+    title: 'ねぎま串、もも串、皮串',
+    desc: 'ねぎま、もも、皮を焼きたてでご用意。串ごとの香ばしさは、ビールや日本酒にもよく合います。',
+    img: 'img/food-kushi-1x1..jpg'
+  },
+  {
+    id: 'jajang-pizza',
+    title: 'ピリ辛ジャージャーpizza',
+    desc: 'ピリ辛のジャージャーソースと香ばしい生地を合わせたピザ。チーズのコクも加わり、お酒が進む味です。',
+    img: ''
+  },
+  {
+    id: 'red-curry',
+    title: 'レッドカレー',
+    desc: 'スパイスの辛さとココナッツのコクを重ねたレッドカレー。グリーンカレーとはまた違う、すっきりした後味が印象に残ります。',
+    img: ''
+  },
+  {
+    id: 'kaisen-ponzu',
+    title: '海鮮ポン酢',
+    desc: 'ぽん酢の酸味が海鮮の旨みを引き立てます。濃い味の料理の合間にも箸が進む、さっぱりした味わいです。',
+    img: ''
+  },
+  {
+    id: 'yamaimo',
+    title: '山芋短冊揚げ',
+    desc: '外はカリッと、中はほくほく。山芋の甘みと塩気が、お酒の合間にも軽くつまめます。',
+    img: ''
+  },
+  {
+    id: 'teba',
+    title: '手羽中甘辛揚げ',
+    desc: '甘辛いタレをまとわせた手羽中は、香ばしくて食べごたえも十分。ビールやハイボールによく合います。',
+    img: 'img/hero-twilight-lamp-teba1x1.jpeg.jpg'
+  },
+  {
+    id: 'basashi',
     title: '馬刺し',
     desc: '赤身の旨みと、やわらかな口あたりが持ち味です。薬味と合わせて、ゆっくりどうぞ。',
     img: ''
   },
   {
+    id: 'shiro-lever',
     title: '白レバー串',
     desc: '白レバーを香ばしく焼き上げ、濃厚な口あたりを残しました。濃いめのお酒とも好相性です。',
     img: ''
   },
   {
+    id: 'salad-udon',
     title: '和風冷やしサラダうどん',
     desc: '冷たいうどんにシャキシャキの野菜を添えたサラダ仕立て。さっぱり食べたい日のごはんにも合います。',
     img: ''
   },
   {
+    id: 'highball',
     title: 'ハイボール',
     desc: '炭酸の心地よい刺激と、すっきりした後味。揚げ物や肉料理に合わせて、最初の一杯にもどうぞ。',
     img: 'img/hero-twilight-lamp-highball1x1.jpg'
@@ -138,6 +195,7 @@ const MENU_SLIDES = [
 ];
 
 let currentSlideIndex = 0;
+let lastFocusedElement = null;
 
 /**
  * 差し替えBOX内の <img> に src が設定されているかを判定し、
@@ -148,50 +206,82 @@ function syncAssetBoxes() {
     const img = box.querySelector('img.asset-img');
     if (!img) return;
     const srcVal = (img.getAttribute('src') || '').trim();
-    if (srcVal !== '') {
-      box.classList.add('has-image');
-    } else {
-      box.classList.remove('has-image');
-    }
+    box.classList.toggle('has-image', srcVal !== '');
   });
 }
 
-/** 写真帖モーダルを指定したメニューから開きます。 @param {number} globalIndex */
+/** モーダル内のフォーカス可能要素一覧を取得します。 */
+function getFocusableElements(container) {
+  return Array.from(container.querySelectorAll(SELECTORS.focusable)).filter(
+    (el) => el.offsetParent !== null || el === document.activeElement
+  );
+}
+
+/** モーダルを開き、フォーカスを移動します。 */
+function openModalElement(modal, focusTarget) {
+  if (!modal) return;
+  lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+
+  const target = focusTarget || getFocusableElements(modal)[0];
+  if (target) {
+    requestAnimationFrame(() => target.focus());
+  }
+}
+
+/** モーダルを閉じ、元の要素へフォーカスを復帰します。 */
+function closeModalElement(modal) {
+  if (!modal || modal.classList.contains('hidden')) return;
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  document.body.style.overflow = '';
+
+  if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+    lastFocusedElement.focus();
+  }
+  lastFocusedElement = null;
+}
+
+/** 写真帖モーダルを指定した位置から開きます。 */
 function openMenuCarousel(globalIndex = 0) {
+  if (!MENU_SLIDES.length) return;
   currentSlideIndex = Math.max(0, Math.min(globalIndex, MENU_SLIDES.length - 1));
   renderCarouselSlide();
 
   const modal = document.querySelector(SELECTORS.menuModal);
-  if (!modal) return;
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
-  document.body.style.overflow = 'hidden';
+  const closeBtn = document.getElementById('closeMenuModalBtn');
+  openModalElement(modal, closeBtn);
+}
+
+/** 写真帖モーダルを一意IDから開きます。 */
+function openMenuCarouselById(menuId) {
+  const foundIndex = MENU_SLIDES.findIndex((item) => item.id === menuId);
+  openMenuCarousel(foundIndex >= 0 ? foundIndex : 0);
 }
 
 /** 写真帖モーダルを閉じます。 */
 function closeMenuCarousel() {
   const modal = document.querySelector(SELECTORS.menuModal);
-  if (!modal) return;
-  modal.classList.add('hidden');
-  modal.classList.remove('flex');
-  document.body.style.overflow = '';
+  closeModalElement(modal);
 }
 
-/** モーダル背景のクリックで写真帖を閉じます。 @param {MouseEvent} e */
+/** モーダル背景のクリックで写真帖を閉じます。 */
 function handleModalBackdropClick(e) {
   if (e.target && e.target.id === 'menuCarouselModal') {
     closeMenuCarousel();
   }
 }
 
-/** 写真帖を前後に移動します。 @param {number} delta */
+/** 写真帖を前後に移動します。 */
 function stepCarousel(delta) {
   if (!MENU_SLIDES.length) return;
   currentSlideIndex = (currentSlideIndex + delta + MENU_SLIDES.length) % MENU_SLIDES.length;
   renderCarouselSlide();
 }
 
-/** 選択されたサムネイルの位置へ移動します。 @param {number} pos */
+/** 選択されたサムネイルの位置へ移動します。 */
 function jumpCarousel(pos) {
   if (!Number.isInteger(pos) || pos < 0 || pos >= MENU_SLIDES.length) return;
   currentSlideIndex = pos;
@@ -212,14 +302,10 @@ function renderCarouselSlide() {
     mainImg.alt = item.title;
   }
   if (placeholderEl) {
-    placeholderEl.innerHTML = `${item.title}<small>MENU_SLIDES[${currentSlideIndex}].img に画像パスを設定</small>`;
+    placeholderEl.innerHTML = `${item.title}<small>店頭にてご用意しております</small>`;
   }
   if (mainBox) {
-    if ((item.img || '').trim() !== '') {
-      mainBox.classList.add('has-image');
-    } else {
-      mainBox.classList.remove('has-image');
-    }
+    mainBox.classList.toggle('has-image', (item.img || '').trim() !== '');
   }
 
   const titleEl = document.getElementById('carouselItemTitle');
@@ -242,14 +328,17 @@ function renderCarouselSlide() {
     btn.type = 'button';
     btn.addEventListener('click', () => jumpCarousel(idx));
     btn.title = mItem.title;
+    btn.setAttribute('aria-label', `${mItem.title} を表示`);
     btn.className = 'carousel-thumb';
-    if (isCurrent) btn.classList.add('is-current');
+    if (isCurrent) {
+      btn.classList.add('is-current');
+      btn.setAttribute('aria-current', 'true');
+    }
 
     if (hasImg) {
       const thumbImg = document.createElement('img');
       thumbImg.src = mItem.img;
       thumbImg.alt = mItem.title;
-      thumbImg.className = 'carousel-thumb-image';
       btn.appendChild(thumbImg);
     } else {
       const number = document.createElement('span');
@@ -261,28 +350,11 @@ function renderCarouselSlide() {
   });
 }
 
-/** 駅からの行き方アコーディオンを初期化します。 */
-function initWalkingAccordion() {
-  const btn = document.getElementById('walkingAccordionBtn');
-  const panel = document.getElementById('walkingAccordionPanel');
-  const icon = document.getElementById('walkingAccordionIcon');
-  if (!btn || !panel) return;
-
-  btn.addEventListener('click', () => {
-    const isOpen = !panel.classList.contains('hidden');
-    panel.classList.toggle('hidden', isOpen);
-    btn.setAttribute('aria-expanded', String(!isOpen));
-    if (icon) {
-      icon.textContent = isOpen ? 'OPEN' : 'CLOSE';
-    }
-  });
-}
-
-/** 飲み放題対象ドリンクのアコーディオンを初期化します。 */
-function initDrinksAccordion() {
-  const btn = document.getElementById('drinksAccordionBtn');
-  const panel = document.getElementById('drinksAccordionPanel');
-  const icon = document.getElementById('drinksAccordionIcon');
+/** 共通アコーディオン開閉初期化 */
+function initAccordion(btnId, panelId, iconId) {
+  const btn = document.getElementById(btnId);
+  const panel = document.getElementById(panelId);
+  const icon = document.getElementById(iconId);
   if (!btn || !panel) return;
 
   btn.addEventListener('click', () => {
@@ -293,22 +365,21 @@ function initDrinksAccordion() {
   });
 }
 
-/** メニュー写真カードとカルーセルを連携します。 */
+/** メニュー写真カードとカルーセルをIDベースで連携します。 */
 function initMenuTriggers() {
   document.querySelectorAll(SELECTORS.menuTriggers).forEach((trigger) => {
     trigger.addEventListener('click', () => {
-      const index = Number(trigger.getAttribute('data-menu-index'));
-      if (Number.isInteger(index)) openMenuCarousel(index);
+      const menuId = trigger.getAttribute('data-menu-id');
+      if (menuId) openMenuCarouselById(menuId);
     });
   });
 }
 
-// 「お店をシェアする」共有モーダル初期化
-/** 共有モーダル、SNSリンク、コピー操作を初期化します。 */
+/** 「お店をシェアする」共有モーダル初期化 */
 function initInviteShareModal() {
   const openBtn = document.getElementById('openInviteModalBtn');
   const closeBtn = document.getElementById('closeInviteModalBtn');
-  const modal = document.getElementById('inviteShareModal');
+  const modal = document.querySelector(SELECTORS.inviteModal);
   const textarea = document.getElementById('inviteShareText');
   const copyBtn = document.getElementById('copyInviteTextBtn');
   const feedback = document.getElementById('inviteCopyFeedback');
@@ -332,25 +403,17 @@ function initInviteShareModal() {
     lineLink.href = `https://line.me/R/msg/text/?${encodeURIComponent(fullShareText)}`;
   }
 
-  /** 共有モーダルを開きます。 */
-  function openModal() {
+  openBtn.addEventListener('click', () => {
     if (feedback) feedback.textContent = '';
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    document.body.style.overflow = 'hidden';
+    openModalElement(modal, closeBtn);
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => closeModalElement(modal));
   }
 
-  /** 共有モーダルを閉じます。 */
-  function closeModal() {
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-    document.body.style.overflow = '';
-  }
-
-  openBtn.addEventListener('click', openModal);
-  if (closeBtn) closeBtn.addEventListener('click', closeModal);
   modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
+    if (e.target === modal) closeModalElement(modal);
   });
 
   if (copyBtn) {
@@ -361,8 +424,10 @@ function initInviteShareModal() {
         } else if (textarea) {
           textarea.select();
           const copied = document.execCommand('copy');
-          if (!copied && feedback) feedback.textContent = '選択してコピーしてください';
-          if (!copied) return;
+          if (!copied) {
+            if (feedback) feedback.textContent = '選択してコピーしてください';
+            return;
+          }
         } else {
           if (feedback) feedback.textContent = 'コピーできませんでした。文面を選択してコピーしてください';
           return;
@@ -375,20 +440,38 @@ function initInviteShareModal() {
   }
 }
 
-// キーボード操作（ESCでモーダルを閉じる・左右矢印でカルーセル送り）
+/** モーダル内のフォーカストラップ処理 */
+function trapFocusInModal(e, modal) {
+  if (e.key !== 'Tab') return;
+  const focusables = getFocusableElements(modal);
+  if (!focusables.length) return;
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
+// キーボード操作（ESCで閉じる・左右矢印でカルーセル送り・Tabフォーカストラップ）
 document.addEventListener('keydown', (e) => {
-  const menuModal = document.getElementById('menuCarouselModal');
+  const menuModal = document.querySelector(SELECTORS.menuModal);
   if (menuModal && !menuModal.classList.contains('hidden')) {
     if (e.key === 'Escape') closeMenuCarousel();
     if (e.key === 'ArrowLeft') stepCarousel(-1);
     if (e.key === 'ArrowRight') stepCarousel(1);
+    trapFocusInModal(e, menuModal);
+    return;
   }
 
-  const inviteModal = document.getElementById('inviteShareModal');
-  if (inviteModal && !inviteModal.classList.contains('hidden') && e.key === 'Escape') {
-    inviteModal.classList.add('hidden');
-    inviteModal.classList.remove('flex');
-    document.body.style.overflow = '';
+  const inviteModal = document.querySelector(SELECTORS.inviteModal);
+  if (inviteModal && !inviteModal.classList.contains('hidden')) {
+    if (e.key === 'Escape') closeModalElement(inviteModal);
+    trapFocusInModal(e, inviteModal);
   }
 });
 
@@ -396,7 +479,7 @@ window.addEventListener('DOMContentLoaded', () => {
   syncAssetBoxes();
   renderCarouselSlide();
   initMenuTriggers();
-  initWalkingAccordion();
-  initDrinksAccordion();
+  initAccordion('walkingAccordionBtn', 'walkingAccordionPanel', 'walkingAccordionIcon');
+  initAccordion('drinksAccordionBtn', 'drinksAccordionPanel', 'drinksAccordionIcon');
   initInviteShareModal();
 });
