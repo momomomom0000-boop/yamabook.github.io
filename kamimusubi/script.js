@@ -3,7 +3,7 @@
  * - 差し替え画像BOXの表示状態同期（syncAssetBoxes）
  * - お品書き写真カルーセルモーダル（一意IDによる照合・フォーカス管理）
  * - 飲み放題・駅からの行き方アコーディオン開閉
- * - 「お店をシェアする」共有モーダル・クリップボードコピー
+ * - 「神結をシェアする」共有モーダル・クリップボードコピー
  */
 
 const SITE_URL = 'https://kami-musubi.com/';
@@ -361,7 +361,7 @@ function initAccordion(btnId, panelId, iconId) {
     const isOpen = !panel.classList.contains('hidden');
     panel.classList.toggle('hidden', isOpen);
     btn.setAttribute('aria-expanded', String(!isOpen));
-    if (icon) icon.textContent = isOpen ? 'OPEN' : 'CLOSE';
+    if (icon) icon.textContent = isOpen ? '↓' : '↑';
   });
 }
 
@@ -375,7 +375,7 @@ function initMenuTriggers() {
   });
 }
 
-/** 「お店をシェアする」共有モーダル初期化 */
+/** 「神結をシェアする」共有モーダル初期化 */
 function initInviteShareModal() {
   const openBtn = document.getElementById('openInviteModalBtn');
   const closeBtn = document.getElementById('closeInviteModalBtn');

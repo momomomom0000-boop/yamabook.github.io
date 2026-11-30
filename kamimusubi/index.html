@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>居酒屋 神結（かみむすび）｜鶴間の和食・創作料理・厳選日本酒</title>
-  <link rel="icon" type="image/svg+xml" href="logo/logo2.svg" />
+  <link rel="icon" type="image/svg+xml" href="logo/favicon.svg" />
   <!-- Google Fonts: Shippori Mincho / Noto Sans JP / Jost -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -717,19 +717,41 @@
                 aria-controls="drinksAccordionPanel"
                 class="w-full min-h-[44px] px-2 flex items-center justify-between gap-3 text-left font-mincho text-xs sm:text-sm font-bold text-[#514039] rounded-[2px] hover:bg-[#FAF8F3]/60 transition cursor-pointer"
               >
-                <span>＋ 飲み放題対象ドリンクを見る（生ビール・サワー・焼酎・ソフトドリンクほか）</span>
-                <span id="drinksAccordionIcon" class="font-jost text-xs font-semibold tracking-widest text-[#A65E50] shrink-0">OPEN</span>
+                <span>飲み放題対象ドリンクを見る（生ビール・サワー・焼酎・ソフトドリンクほか）</span>
+                <span id="drinksAccordionIcon" class="font-sans text-sm font-bold text-[#A65E50] shrink-0" aria-hidden="true">↓</span>
               </button>
-              <div id="drinksAccordionPanel" class="hidden mt-2 bg-[#FAF8F3]/85 border border-[#B99A63]/35 rounded-[2px] p-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-sans text-xs sm:text-[13px] text-[#514039]">
-                  <div><h4 class="font-mincho font-bold mb-1">ビール</h4><p>生ビール</p></div>
-                  <div><h4 class="font-mincho font-bold mb-1">ハイボール・サワー</h4><p>ハイボール、レモンサワー、グレープフルーツサワー、ウーロンハイ、緑茶ハイ</p></div>
-                  <div><h4 class="font-mincho font-bold mb-1">焼酎・日本酒</h4><p>芋焼酎、麦焼酎、日本酒（おすすめ・冷／燗）</p></div>
-                  <div><h4 class="font-mincho font-bold mb-1">果実酒・カクテル</h4><p>梅酒、カシスソーダ、ピーチウーロン</p></div>
-                  <div><h4 class="font-mincho font-bold mb-1">ソフトドリンク</h4><p>ウーロン茶、緑茶、コーラ、ジンジャーエール、オレンジジュース</p></div>
+<div id="drinksAccordionPanel" class="hidden mt-2 bg-[#FAF8F3]/85 border border-[#B99A63]/35 rounded-[2px] p-4 sm:p-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 font-sans text-xs sm:text-[13px] text-[#514039]">
+                  <div class="border-b border-[#514039]/15 pb-3">
+                    <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">ビール</h4>
+                    <p>ザ・モルツ</p>
+                  </div>
+                  <div class="border-b border-[#514039]/15 pb-3">
+                    <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">ハイボール</h4>
+                    <p>角ハイボール、ジムビーム ハイボール</p>
+                  </div>
+                  <div class="border-b border-[#514039]/15 pb-3">
+                    <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">サワー・お茶ハイ</h4>
+                    <p class="leading-relaxed">レモンサワー、グレープフルーツサワー、ゆずサワー、白桃サワー、巨峰サワー、カシスサワー、アセロラサワー、りんごサワー、マンゴーサワー、あんずサワー、烏龍ハイ、緑茶ハイ、紅茶ハイ、アセロラハイ</p>
+                  </div>
+                  <div class="border-b border-[#514039]/15 pb-3">
+                    <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">焼酎</h4>
+                    <p>焼酎（ロック・水割）</p>
+                  </div>
+                  <div class="border-b border-[#514039]/15 pb-3">
+                    <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">ワイン</h4>
+                    <p>ワイン（赤・白）</p>
+                  </div>
+                  <div class="border-b border-[#514039]/15 pb-3">
+                    <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">カクテル</h4>
+                    <p class="leading-relaxed">カシスソーダ、カシスオレンジ、カシスグレープフルーツ、カシスウーロン、ファジーネーブル、ピーチフィズ、アセロラピーチ、カンパリオレンジ、ジンライム、アセロラウォッカ、ライチオレンジ、ライチグレープフルーツ</p>
+                  </div>
+                  <div class="sm:col-span-2 pt-0.5">
+                    <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">ソフトドリンク</h4>
+                    <p class="leading-relaxed">ウーロン茶、オレンジ、グレープフルーツ、カシス、アセロラ、マンゴー、アイスティー</p>
+                  </div>
                 </div>
               </div>
-            </div>
           </div>
         </div>
 
@@ -832,7 +854,7 @@
                 <div class="py-3 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
                   <dt class="sm:w-28 shrink-0 font-mincho font-semibold text-[#514039]/85">お席の構成</dt>
                   <dd class="leading-relaxed">
-                    カウンター席 5席 ／ 店内テーブル席 4名掛け×4卓 ／ 外（テラス）テーブル席 6名掛け×1卓
+                    <span class="font-semibold">27席</span>（カウンター席 5席 ／ 店内テーブル席 4名掛け×4卓 ／ 外（テラス）テーブル席 6名掛け×1卓）
                   </dd>
                 </div>
 
@@ -895,13 +917,14 @@
                 class="w-full min-h-[44px] py-3.5 px-5 sm:px-6 flex items-center justify-between gap-3 text-left bg-[#E9DCCB]/80 hover:bg-[#E9DCCB] transition cursor-pointer"
               >
                 <span class="font-mincho text-xs sm:text-sm font-bold tracking-wider text-[#514039]">
-                  ＋ 駅からお店への詳しい行き方（鶴間駅 徒歩5〜6分）
+                  駅からお店への詳しい行き方（鶴間駅 徒歩5〜6分）
                 </span>
                 <span
                   id="walkingAccordionIcon"
-                  class="font-jost text-xs font-semibold tracking-widest text-[#A65E50] shrink-0"
+                  class="font-sans text-sm font-bold text-[#A65E50] shrink-0"
+                  aria-hidden="true"
                 >
-                  OPEN
+                  ↓
                 </span>
               </button>
 
@@ -910,14 +933,13 @@
                 class="hidden border-t border-[#B99A63]/45 bg-[#FAF8F3]/90 p-4 sm:p-6 space-y-5"
               >
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-                  <!-- STEP 01 -->
+                  <!-- ① -->
                   <div class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/45 p-3">
                     <div class="asset-box aspect-[4/3] mb-2.5" data-slot-label="WALK 01">
                       <img src="img/accesss1.png" alt="①東口から出る（鶴間駅改札・東口案内）" class="asset-img" />
                       <span class="asset-placeholder">WALK PHOTO 01<small>鶴間駅〜出口付近</small></span>
                     </div>
-                    <p class="font-jost text-xs font-semibold text-[#A65E50]">STEP 01</p>
-                    <h4 class="font-mincho text-sm font-bold text-[#514039] mt-0.5">
+                    <h4 class="font-mincho text-sm font-bold text-[#514039]">
                       ① 東口から出る
                     </h4>
                     <p class="font-sans text-xs text-[#514039]/90 leading-relaxed mt-1">
@@ -925,14 +947,13 @@
                     </p>
                   </div>
 
-                  <!-- STEP 02 -->
+                  <!-- ② -->
                   <div class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/45 p-3">
                     <div class="asset-box aspect-[4/3] mb-2.5" data-slot-label="WALK 02">
                       <img src="img/accesss2.png" alt="②右を曲がる（駅構内通路・案内表示）" class="asset-img" />
                       <span class="asset-placeholder">WALK PHOTO 02<small>道中の目印</small></span>
                     </div>
-                    <p class="font-jost text-xs font-semibold text-[#A65E50]">STEP 02</p>
-                    <h4 class="font-mincho text-sm font-bold text-[#514039] mt-0.5">
+                    <h4 class="font-mincho text-sm font-bold text-[#514039]">
                       ② 右を曲がる
                     </h4>
                     <p class="font-sans text-xs text-[#514039]/90 leading-relaxed mt-1">
@@ -940,14 +961,13 @@
                     </p>
                   </div>
 
-                  <!-- STEP 03 -->
+                  <!-- ③ -->
                   <div class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/45 p-3">
                     <div class="asset-box aspect-[4/3] mb-2.5" data-slot-label="WALK 03">
                       <img src="img/access3.png" alt="③交差点を左へ（30km/h標識付近の歩道と交差点）" class="asset-img" />
                       <span class="asset-placeholder">WALK PHOTO 03<small>サンライト鶴間1F</small></span>
                     </div>
-                    <p class="font-jost text-xs font-semibold text-[#A65E50]">STEP 03</p>
-                    <h4 class="font-mincho text-sm font-bold text-[#514039] mt-0.5">
+                    <h4 class="font-mincho text-sm font-bold text-[#514039]">
                       ③ 交差点を左へ
                     </h4>
                     <p class="font-sans text-xs text-[#514039]/90 leading-relaxed mt-1">
@@ -955,14 +975,13 @@
                     </p>
                   </div>
 
-                  <!-- STEP 04 -->
+                  <!-- ④ -->
                   <div class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/45 p-3">
                     <div class="asset-box aspect-[4/3] mb-2.5" data-slot-label="WALK 04">
                       <img src="img/access4.png" alt="④直進する（ローソン看板のある歩道）" class="asset-img" />
                       <span class="asset-placeholder">WALK PHOTO 04<small>店舗外観・入り口</small></span>
                     </div>
-                    <p class="font-jost text-xs font-semibold text-[#A65E50]">STEP 04</p>
-                    <h4 class="font-mincho text-sm font-bold text-[#514039] mt-0.5">
+                    <h4 class="font-mincho text-sm font-bold text-[#514039]">
                       ④ 直進する
                     </h4>
                     <p class="font-sans text-xs text-[#514039]/90 leading-relaxed mt-1">
@@ -970,14 +989,13 @@
                     </p>
                   </div>
 
-                  <!-- STEP 05 -->
+                  <!-- ⑤ -->
                   <div class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/45 p-3">
                     <div class="asset-box aspect-[4/3] mb-2.5" data-slot-label="WALK 05">
                       <img src="img/access5.png" alt="⑤直進する（車道・歩道沿いの通り）" class="asset-img" />
                       <span class="asset-placeholder">WALK PHOTO 05<small>通り沿いの目印</small></span>
                     </div>
-                    <p class="font-jost text-xs font-semibold text-[#A65E50]">STEP 05</p>
-                    <h4 class="font-mincho text-sm font-bold text-[#514039] mt-0.5">
+                    <h4 class="font-mincho text-sm font-bold text-[#514039]">
                       ⑤ 直進する
                     </h4>
                     <p class="font-sans text-xs text-[#514039]/90 leading-relaxed mt-1">
@@ -985,14 +1003,13 @@
                     </p>
                   </div>
 
-                  <!-- STEP 06 -->
+                  <!-- ⑥ -->
                   <div class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/45 p-3">
                     <div class="asset-box aspect-[4/3] mb-2.5" data-slot-label="WALK 06">
                       <img src="img/access6.png" alt="⑥到着（居酒屋 神結 店舗入り口・垂れ幕）" class="asset-img" />
                       <span class="asset-placeholder">WALK PHOTO 06<small>神結 店舗入り口</small></span>
                     </div>
-                    <p class="font-jost text-xs font-semibold text-[#A65E50]">STEP 06</p>
-                    <h4 class="font-mincho text-sm font-bold text-[#514039] mt-0.5">
+                    <h4 class="font-mincho text-sm font-bold text-[#514039]">
                       ⑥ 到着
                     </h4>
                     <p class="font-sans text-xs text-[#514039]/90 leading-relaxed mt-1">
@@ -1031,7 +1048,7 @@
         </svg>
       </div>
 
-      <!-- 公式SNS（Instagram / X / LINE 維持） -->
+<!-- 公式SNS（Instagram / X / LINE 公式ロゴ） -->
       <div>
         <p class="font-mincho text-xs sm:text-sm font-semibold tracking-[0.22em] text-[#514039]/90 mb-3">
           公式SNS
@@ -1043,13 +1060,14 @@
             target="_blank"
             rel="noopener noreferrer"
             aria-label="公式SNS Instagram"
-            class="w-11 h-11 rounded-full bg-[#FAF8F3] border border-[#B99A63]/60 flex items-center justify-center text-[#514039] hover:border-[#A65E50] hover:text-[#A65E50] transition"
+            class="w-11 h-11 rounded-full bg-[#FAF8F3] border border-[#B99A63]/60 flex items-center justify-center hover:border-[#A65E50] transition"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-            </svg>
+            <img
+              src="logo/Instagram_Glyph_Gradient.png"
+              alt=""
+              class="w-5 h-5 object-contain"
+              aria-hidden="true"
+            />
           </a>
 
           <!-- X -->
@@ -1058,9 +1076,14 @@
             target="_blank"
             rel="noopener noreferrer"
             aria-label="公式SNS X"
-            class="w-11 h-11 rounded-full bg-[#FAF8F3] border border-[#B99A63]/60 flex items-center justify-center text-[#514039] hover:border-[#A65E50] hover:text-[#A65E50] transition font-jost text-sm font-bold"
+            class="w-11 h-11 rounded-full bg-[#FAF8F3] border border-[#B99A63]/60 flex items-center justify-center hover:border-[#A65E50] transition"
           >
-            𝕏
+            <img
+              src="logo/x-logo.svg"
+              alt=""
+              class="w-4 h-4 object-contain"
+              aria-hidden="true"
+            />
           </a>
 
           <!-- LINE -->
@@ -1069,9 +1092,14 @@
             target="_blank"
             rel="noopener noreferrer"
             aria-label="公式SNS LINE"
-            class="w-11 h-11 rounded-full bg-[#FAF8F3] border border-[#B99A63]/60 flex items-center justify-center text-[#514039] hover:border-[#68785B] hover:text-[#68785B] transition font-sans text-xs font-bold tracking-tight"
+            class="w-11 h-11 rounded-full bg-[#FAF8F3] border border-[#B99A63]/60 flex items-center justify-center hover:border-[#68785B] transition"
           >
-            LINE
+            <img
+              src="logo/LINE.svg"
+              alt=""
+              class="w-6 h-6 object-contain"
+              aria-hidden="true"
+            />
           </a>
         </div>
       </div>
@@ -1117,14 +1145,14 @@
         </a>
       </div>
 
-      <!-- お店をシェアする（共有リンクポップアップボタン） -->
+      <!-- 神結をシェアする（共有リンクポップアップボタン） -->
       <div class="mt-8">
         <button
           type="button"
           id="openInviteModalBtn"
           class="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full bg-[#FAF8F3] border border-[#514039]/35 text-[#514039] font-mincho text-xs sm:text-sm font-semibold tracking-wider hover:bg-[#E9DCCB]/70 active:scale-[0.99] transition"
         >
-          <span>お店をシェアする</span>
+          <span>神結をシェアする</span>
         </button>
       </div>
 
@@ -1135,7 +1163,7 @@
     </div>
   </footer>
 
-  <!-- お店をシェアする：共有リンクポップアップ -->
+  <!-- 神結をシェアする：共有リンクポップアップ -->
   <div
     id="inviteShareModal"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-[#514039]/55 backdrop-blur-[2px] p-4"
@@ -1146,7 +1174,7 @@
     <div class="w-full max-w-md rounded-[2px] bg-[#FAF8F3] border border-[#B99A63]/70 p-5 sm:p-6 text-[#514039]">
       <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#514039]/15">
         <h3 id="inviteModalTitle" class="font-mincho text-base sm:text-lg font-bold tracking-wider">
-          お店をシェアする
+          神結をシェアする
         </h3>
         <button
           type="button"
