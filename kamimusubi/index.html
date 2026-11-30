@@ -67,14 +67,14 @@
       <a
         href="#hero"
         aria-label="居酒屋 神結 トップへ"
-        class="inline-flex items-center gap-2 min-h-[44px] min-w-[44px] shrink-0 group"
+        class="inline-flex items-center min-h-[44px] min-w-[44px] shrink-0 group"
       >
-        <svg class="w-11 h-9 shrink-0 transition-opacity group-hover:opacity-80" viewBox="0 0 202.74 160.83" aria-hidden="true" focusable="false">
-          <use href="#kamimusubi-logo4"></use>
-        </svg>
-        <span class="font-mincho text-sm sm:text-base font-semibold tracking-[0.18em] text-[#514039]">
+        <span class="font-mincho text-lg sm:text-xl font-medium tracking-[0.22em] -mr-[0.22em] text-[#514039] transition-opacity group-hover:opacity-80">
           神結
         </span>
+        <svg class="w-11 h-9 -ml-1.5 shrink-0 transition-opacity group-hover:opacity-80" viewBox="0 0 202.74 160.83" aria-hidden="true" focusable="false">
+          <use href="#kamimusubi-logo4"></use>
+        </svg>
       </a>
 
       <div class="hidden md:flex items-center gap-6 text-sm font-medium tracking-wider text-[#514039]">
@@ -202,7 +202,7 @@
             <span class="deco-plate deco-right-tab" aria-hidden="true"></span>
 
             <div class="shop-photo-frame">
-              <div class="shop-photo-inner asset-box" data-slot-label="SHOP PHOTO">
+              <div class="shop-photo-inner asset-box blur-backdrop-box" data-slot-label="SHOP PHOTO">
                 <img src="img/shop-counter-mood-16x9.jpg" alt="鶴間の夜に灯るあたたかい店内の明かり" class="asset-img" />
                 <div class="photo-placeholder asset-placeholder">
                   <span class="en">SHOP PHOTO BOX</span>
@@ -248,7 +248,7 @@
       </div>
     </section>
 
-    <!-- =========================================================
+ <!-- =========================================================
          SECTION 03: お品書き（料理BOX ＋ 酒BOX ＋ 店主ニキータ）
          ========================================================= -->
     <section id="dishes" class="relative px-4 sm:px-6 md:px-10 pt-10 pb-20 sm:pb-24 md:pb-28 border-t border-[#B99A63]/35">
@@ -276,99 +276,104 @@
           ></div>
 
           <div class="relative z-10 md:w-[94%] washi-beige rounded-[2px] border border-[#B99A63]/40 p-4 sm:p-6 md:p-10">
-            <div class="max-w-2xl md:ml-auto mb-8 sm:mb-10">
-              <h3 class="font-mincho text-lg sm:text-xl md:text-2xl font-bold text-[#514039] tracking-[0.12em] leading-snug md:text-right">
-                一杯を引き立てる、こだわりの一皿。
-              </h3>
-              <p class="font-sans text-xs sm:text-sm text-[#514039]/90 leading-[1.9] mt-3.5 text-left">
+            <div class="max-w-3xl mb-8 sm:mb-10">
+              <div class="w-fit max-w-full">
+                <h3 class="font-mincho text-lg sm:text-xl md:text-2xl font-bold text-[#514039] tracking-[0.12em] leading-snug">
+                  一杯を引き立てる、こだわりの一皿。
+                </h3>
+                <p class="font-mincho text-sm md:text-base font-semibold text-[#A65E50] tracking-wider mt-1.5">
+                  和の定番から、自由な発想の創作料理まで。
+                </p>
+                <div class="w-full h-px bg-[#B99A63] my-4"></div>
+              </div>
+              <p class="font-sans text-xs sm:text-sm text-[#514039]/90 leading-[1.9]">
                 お酒に寄り添う定番の和食から、和の枠にとらわれない創作料理まで。<br class="hidden md:inline" />
                 近隣の姉妹店「Sorriso」はイタリアンレストランで、そこでシェフを務めていた店主の発想も生かしながら、気取らず楽しめる一皿をお作りしています。
               </p>
             </div>
 
             <!-- 料理写真グリッド（負マージンなし・均等整列） -->
-            <div id="dishCollageGrid" class="grid grid-cols-2 md:grid-cols-6 gap-4 md:gap-5 items-stretch">
+            <div id="dishCollageGrid" data-equal-group="dishes-food" class="grid grid-cols-2 md:grid-cols-6 gap-4 md:gap-5 items-stretch">
               <!-- 料理1 -->
-              <figure class="md:col-span-2 bg-[#FAF8F3] rounded-[2px] border border-[#E9DCCB] overflow-hidden">
+              <figure class="md:col-span-2 bg-[#FAF8F3] rounded-[2px] border border-[#E9DCCB] overflow-hidden flex flex-col">
                 <button
                   type="button"
                   data-menu-id="karaage"
-                  class="collage-trigger block w-full h-full p-2 text-left"
+                  class="collage-trigger flex flex-col w-full h-full p-2 text-left"
                 >
-                  <!-- ※若鶏の唐揚げ写真を用意でき次第差し替え予定（現在は手羽中写真を流用） -->
-                  <div class="asset-box aspect-[4/3]" data-slot-label="DISH 01">
-                    <img src="img/hero-twilight-lamp-teba1x1.jpeg.jpg" alt="若鶏の唐揚げ" class="asset-img" />
+                  <div class="asset-box blur-backdrop-box aspect-[4/3] w-full shrink-0" data-slot-label="DISH 01">
+                    <img src="img/chicken-karaage.jpg" alt="若鶏の唐揚げ" class="asset-img" />
                     <span class="asset-placeholder">DISH PHOTO 01<small>若鶏の唐揚げ</small></span>
                   </div>
-                  <figcaption class="pt-2 px-1">
+                  <figcaption class="pt-2 px-1 flex-1 flex items-center" data-equal-target>
                     <span class="font-mincho text-xs md:text-sm font-semibold text-[#514039] block truncate">若鶏の唐揚げ</span>
                   </figcaption>
                 </button>
               </figure>
 
               <!-- 料理2 -->
-              <figure class="md:col-span-2 bg-[#FAF8F3] rounded-[2px] border border-[#E9DCCB] overflow-hidden">
+              <figure class="md:col-span-2 bg-[#FAF8F3] rounded-[2px] border border-[#E9DCCB] overflow-hidden flex flex-col">
                 <button
                   type="button"
                   data-menu-id="asari"
-                  class="collage-trigger block w-full h-full p-2 text-left"
+                  class="collage-trigger flex flex-col w-full h-full p-2 text-left"
                 >
-                  <div class="asset-box aspect-[4/3]" data-slot-label="DISH 02">
+                  <div class="asset-box blur-backdrop-box aspect-[4/3] w-full shrink-0" data-slot-label="DISH 02">
                     <img src="img/food-asari-1x1.jpg" alt="アサリの酒蒸し" class="asset-img" />
                     <span class="asset-placeholder">DISH PHOTO 02<small>アサリの酒蒸し</small></span>
                   </div>
-                  <figcaption class="pt-2 px-1">
+                  <figcaption class="pt-2 px-1 flex-1 flex items-center" data-equal-target>
                     <span class="font-mincho text-xs md:text-sm font-semibold text-[#514039] block truncate">アサリの酒蒸し</span>
                   </figcaption>
                 </button>
               </figure>
 
               <!-- 料理3 -->
-              <figure class="col-span-2 md:col-span-2 bg-[#FAF8F3] rounded-[2px] border border-[#E9DCCB] overflow-hidden">
+              <figure class="col-span-2 md:col-span-2 bg-[#FAF8F3] rounded-[2px] border border-[#E9DCCB] overflow-hidden flex flex-col">
                 <button
                   type="button"
                   data-menu-id="sashimi"
-                  class="collage-trigger block w-full h-full p-2 text-left"
+                  class="collage-trigger flex flex-col w-full h-full p-2 text-left"
                 >
-                  <div class="asset-box aspect-[16/10] md:aspect-[4/3]" data-slot-label="DISH 03">
+                  <div class="asset-box blur-backdrop-box aspect-[16/10] md:aspect-[4/3] w-full shrink-0" data-slot-label="DISH 03">
                     <img src="img/hero-twilight-lamp-sashimi1x1.jpg" alt="お刺身盛り合わせ" class="asset-img" />
                     <span class="asset-placeholder">DISH PHOTO 03<small>お刺身盛り合わせ</small></span>
                   </div>
-                  <figcaption class="pt-2 px-1">
+                  <figcaption class="pt-2 px-1 flex-1 flex items-center" data-equal-target>
                     <span class="font-mincho text-xs md:text-sm font-semibold text-[#514039] block truncate">お刺身盛り合わせ</span>
                   </figcaption>
                 </button>
               </figure>
 
               <!-- 料理4 -->
-              <figure class="md:col-span-3 bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/50 overflow-hidden">
+              <figure class="md:col-span-3 bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/50 overflow-hidden flex flex-col">
                 <button
                   type="button"
                   data-menu-id="daikon"
-                  class="collage-trigger block w-full h-full p-2.5 text-left"
+                  class="collage-trigger flex flex-col w-full h-full p-2.5 text-left"
                 >
-                  <div class="asset-box aspect-[16/10]" data-slot-label="DISH 04">
+                  <div class="asset-box blur-backdrop-box aspect-[16/10] w-full shrink-0" data-slot-label="DISH 04">
                     <img src="img/food-daikon-1x1.jpg" alt="大根のバターステーキ" class="asset-img" />
                     <span class="asset-placeholder">DISH PHOTO 04<small>大根のバターステーキ</small></span>
                   </div>
-                  <figcaption class="pt-2 px-1">
+                  <figcaption class="pt-2 px-1 flex-1 flex items-center" data-equal-target>
                     <span class="font-mincho text-xs md:text-sm font-semibold text-[#514039] block truncate">大根のバターステーキ</span>
                   </figcaption>
                 </button>
               </figure>
 
               <!-- 料理5（未実装枠・意見収集フェーズのため維持） -->
-              <figure class="md:col-span-3 bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/50 overflow-hidden">
+              <figure class="md:col-span-3 bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/50 overflow-hidden flex flex-col">
                 <button
                   type="button"
                   data-menu-id="japanese-pizza"
-                  class="collage-trigger block w-full h-full p-2.5 text-left"
+                  class="collage-trigger flex flex-col w-full h-full p-2.5 text-left"
                 >
-                  <div class="asset-box aspect-[16/10]" data-slot-label="DISH 05">
-                    <img src="" alt="香ばし和風仕立ての特製ピザ" class="asset-img" />
+                  <div class="asset-box blur-backdrop-box aspect-[16/10] w-full shrink-0" data-slot-label="DISH 05">
+                    <img src="img/spicy-jaja-pizza.jpg" alt="香ばし和風仕立ての特製ピザ" class="asset-img" />
                     <span class="asset-placeholder">DISH PHOTO 05<small>香ばし和風仕立ての特製ピザ</small></span>
                   </div>
-                  <figcaption class="pt-2 px-1">
+                  <figcaption class="pt-2 px-1 flex-1 flex items-center" data-equal-target>
                     <span class="font-mincho text-xs md:text-sm font-semibold text-[#514039] block truncate">香ばし和風仕立ての特製ピザ</span>
                   </figcaption>
                 </button>
@@ -377,93 +382,94 @@
           </div>
         </div>
 
-        <!-- ブロック②【酒】 -->
+<!-- ブロック②【酒】 -->
         <div class="mt-14 sm:mt-18 md:mt-24 relative">
           <div
             aria-hidden="true"
-            class="dishes-backplate washi-olive hidden md:block absolute left-8 right-0 -bottom-6 h-[58%]"
+            class="dishes-backplate washi-olive hidden md:block absolute left-6 right-0 -bottom-5 h-6"
           ></div>
           <div
             aria-hidden="true"
-            class="dishes-backplate hidden md:block absolute -left-4 -top-4 w-[78%] h-[86%] border border-[#68785B]/35 bg-[#FAF8F3]/80"
+            class="dishes-backplate hidden md:block absolute left-0 -top-3 w-[70%] h-16 border border-[#68785B]/35 bg-[#FAF8F3]/80"
           ></div>
 
-          <div class="relative z-10 md:ml-6 washi-beige rounded-[2px] border border-[#B99A63]/45 p-4 sm:p-6 md:p-10">
+          <div class="relative z-10 md:mr-6 washi-beige rounded-[2px] border border-[#B99A63]/45 p-4 sm:p-6 md:p-10">
             <div class="max-w-3xl mb-8 sm:mb-10">
-              <h3 class="font-mincho text-lg sm:text-xl md:text-2xl font-bold text-[#514039] tracking-[0.12em] leading-snug">
-                酒を愉しみ、料理を味わう。
-              </h3>
-              <p class="font-mincho text-sm md:text-base font-semibold text-[#A65E50] tracking-wider mt-1.5">
-                今夜の料理に合う一杯を。
-              </p>
-              <div class="w-12 h-px bg-[#B99A63] my-4"></div>
+              <div class="w-fit max-w-full">
+                <h3 class="font-mincho text-lg sm:text-xl md:text-2xl font-bold text-[#514039] tracking-[0.12em] leading-snug">
+                  酒を愉しみ、料理を味わう。
+                </h3>
+                <p class="font-mincho text-sm md:text-base font-semibold text-[#A65E50] tracking-wider mt-1.5">
+                  今夜の料理に合う一杯を。
+                </p>
+                <div class="w-16 h-px bg-[#B99A63] my-4"></div>
+              </div>
               <p class="font-sans text-xs sm:text-sm text-[#514039]/90 leading-[1.9]">
                 「鳳凰美田」「獺祭」をはじめ、季節や仕入れに合わせていろいろな日本酒をご用意しています。<br />
                 日本酒好きな方はもちろん、「普段あまり飲まないけれど試してみたい」という方も、その日の気分に合わせて気軽にお声がけください。
               </p>
             </div>
 
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4 items-stretch min-w-0">
-              <figure class="bg-[#FAF8F3] rounded-[2px] border border-[#E9DCCB] overflow-hidden">
+            <div data-equal-group="dishes-sake" class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4 items-stretch min-w-0">
+              <figure class="bg-[#FAF8F3] rounded-[2px] border border-[#E9DCCB] overflow-hidden flex flex-col">
                 <button
                   type="button"
                   data-menu-id="sake-hououbiden"
-                  class="collage-trigger block w-full h-full p-2 text-left"
+                  class="collage-trigger flex flex-col w-full h-full p-2 text-left"
                 >
-                  <div class="asset-box aspect-[4/3]" data-slot-label="SAKE 01">
+                  <div class="asset-box blur-backdrop-box aspect-[4/3] w-full shrink-0" data-slot-label="SAKE 01">
                     <img src="img/hero-twilight-lamp-sake3-1x1.jpg" alt="鳳凰美田・而今 ほか" class="asset-img" />
                     <span class="asset-placeholder">SAKE 01<small>鳳凰美田・而今</small></span>
                   </div>
-                  <figcaption class="pt-1.5 px-1">
+                  <figcaption class="pt-1.5 px-1 flex-1 flex items-center" data-equal-target>
                     <span class="font-mincho text-xs font-semibold text-[#514039] block truncate">鳳凰美田・而今 ほか</span>
                   </figcaption>
                 </button>
               </figure>
 
-              <figure class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/50 overflow-hidden">
+              <figure class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/50 overflow-hidden flex flex-col">
                 <button
                   type="button"
                   data-menu-id="sake-dassai"
-                  class="collage-trigger block w-full h-full p-2 text-left"
+                  class="collage-trigger flex flex-col w-full h-full p-2 text-left"
                 >
-                  <div class="asset-box aspect-[4/3]" data-slot-label="SAKE 02">
+                  <div class="asset-box blur-backdrop-box aspect-[4/3] w-full shrink-0" data-slot-label="SAKE 02">
                     <img src="img/hero-twilight-lamp-sake1x1.jpg" alt="獺祭・列 ほか銘酒" class="asset-img" />
                     <span class="asset-placeholder">SAKE 02<small>獺祭・列 ほか</small></span>
                   </div>
-                  <figcaption class="pt-1.5 px-1">
+                  <figcaption class="pt-1.5 px-1 flex-1 flex items-center" data-equal-target>
                     <span class="font-mincho text-xs font-semibold text-[#514039] block truncate">獺祭・列 ほか銘酒</span>
                   </figcaption>
                 </button>
               </figure>
 
-              <figure class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/50 overflow-hidden">
+              <figure class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/50 overflow-hidden flex flex-col">
                 <button
                   type="button"
                   data-menu-id="sake-sawanohana"
-                  class="collage-trigger block w-full h-full p-2 text-left"
+                  class="collage-trigger flex flex-col w-full h-full p-2 text-left"
                 >
-                  <div class="asset-box aspect-[4/3]" data-slot-label="SAKE 03">
+                  <div class="asset-box blur-backdrop-box aspect-[4/3] w-full shrink-0" data-slot-label="SAKE 03">
                     <img src="img/hero-twilight-lamp-sake21x1.jpg" alt="澤の花・飲み比べ" class="asset-img" />
                     <span class="asset-placeholder">SAKE 03<small>澤の花・飲み比べ</small></span>
                   </div>
-                  <figcaption class="pt-1.5 px-1">
+                  <figcaption class="pt-1.5 px-1 flex-1 flex items-center" data-equal-target>
                     <span class="font-mincho text-xs font-semibold text-[#514039] block truncate">澤の花・飲み比べ</span>
                   </figcaption>
                 </button>
               </figure>
 
-              <!-- 酒4（未実装枠・意見収集フェーズのため維持） -->
-              <figure class="bg-[#FAF8F3] rounded-[2px] border border-[#E9DCCB] overflow-hidden">
+              <figure class="bg-[#FAF8F3] rounded-[2px] border border-[#E9DCCB] overflow-hidden flex flex-col">
                 <button
                   type="button"
                   data-menu-id="sake-shuki"
-                  class="collage-trigger block w-full h-full p-2 text-left"
+                  class="collage-trigger flex flex-col w-full h-full p-2 text-left"
                 >
-                  <div class="asset-box aspect-[4/3]" data-slot-label="SAKE 04">
-                    <img src="" alt="涼やかな酒器と一献" class="asset-img" />
+                  <div class="asset-box blur-backdrop-box aspect-[4/3] w-full shrink-0" data-slot-label="SAKE 04">
+                    <img src="img/hero-twilight-lamp-highball1x1.jpg" alt="涼やかな酒器と一献" class="asset-img" />
                     <span class="asset-placeholder">SAKE 04<small>酒器と一献</small></span>
                   </div>
-                  <figcaption class="pt-1.5 px-1">
+                  <figcaption class="pt-1.5 px-1 flex-1 flex items-center" data-equal-target>
                     <span class="font-mincho text-xs font-semibold text-[#514039] block truncate">涼やかな酒器と一献</span>
                   </figcaption>
                 </button>
@@ -509,7 +515,6 @@
         </div>
       </div>
     </section>
-
     <!-- =========================================================
          SECTION 04: 宴会コースのご案内
          表示順（PC・SP共通）：見出し → コース一覧 → 飲み放題オプション → 電話予約CTA
@@ -535,18 +540,18 @@
         <!-- 1. コース一覧 -->
         <div class="course-cards-stage border-t border-[#B99A63]/45 py-8 sm:py-10 md:py-14 relative">
           <div class="max-w-5xl mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
+            <div data-equal-group="course-cards" class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
               <!-- 左列（1枚目） -->
               <article class="bg-[#E9DCCB]/95 rounded-[2px] border border-[#B99A63]/65 p-4 md:p-5 flex flex-col justify-between min-w-0">
-                <div>
-                  <div class="bg-[#FAF8F3] p-2 rounded-[2px] border border-[#B99A63]/45">
-                    <div class="asset-box aspect-[4/3]" data-slot-label="COURSE 01">
+                <div class="flex flex-col flex-1">
+                  <div class="bg-[#FAF8F3] p-2 rounded-[2px] border border-[#B99A63]/45 shrink-0">
+                    <div class="asset-box blur-backdrop-box aspect-[4/3]" data-slot-label="COURSE 01">
                       <img src="img/course-01-main-16x9.jpg" alt="わいわい満喫コース料理イメージ" class="asset-img" />
                       <span class="asset-placeholder">COURSE PHOTO 01<small>わいわい満喫コース</small></span>
                     </div>
                   </div>
 
-                  <div class="mt-4 pt-3 border-b border-[#514039]/15 pb-3.5">
+                  <div data-equal-target class="mt-4 pt-3 border-b border-[#514039]/15 pb-3.5">
                     <h3 class="font-mincho text-lg md:text-xl font-bold text-[#514039] tracking-wider">
                       わいわい満喫コース
                     </h3>
@@ -561,7 +566,7 @@
                     </p>
                   </div>
 
-                  <div class="mt-3.5">
+                  <div class="mt-3.5 flex-1">
                     <p class="font-mincho text-xs font-semibold text-[#514039]/90 tracking-widest mb-2">
                       【お料理内容・全7品】
                     </p>
@@ -584,15 +589,15 @@
                   <span class="relative z-10">★ 一番人気・おすすめ</span>
                 </div>
 
-                <div>
-                  <div class="bg-[#FAF8F3] p-2 rounded-[2px] border border-[#B99A63]/45">
-                    <div class="asset-box aspect-[4/3]" data-slot-label="COURSE 02">
+                <div class="flex flex-col flex-1">
+                  <div class="bg-[#FAF8F3] p-2 rounded-[2px] border border-[#B99A63]/45 shrink-0">
+                    <div class="asset-box blur-backdrop-box aspect-[4/3]" data-slot-label="COURSE 02">
                       <img src="img/course-02-main-16x9.jpg" alt="よくばり満足コース料理イメージ" class="asset-img" />
                       <span class="asset-placeholder">COURSE PHOTO 02<small>よくばり満足コース</small></span>
                     </div>
                   </div>
 
-                  <div class="mt-4 pt-3 border-b border-[#514039]/15 pb-3.5">
+                  <div data-equal-target class="mt-4 pt-3 border-b border-[#514039]/15 pb-3.5">
                     <h3 class="font-mincho text-lg md:text-xl font-bold text-[#514039] tracking-wider">
                       よくばり満足コース
                     </h3>
@@ -607,7 +612,7 @@
                     </p>
                   </div>
 
-                  <div class="mt-3.5">
+                  <div class="mt-3.5 flex-1">
                     <p class="font-mincho text-xs font-semibold text-[#514039]/90 tracking-widest mb-2">
                       【お料理内容・全8品】
                     </p>
@@ -633,15 +638,15 @@
 
               <!-- 右列（3枚目） -->
               <article class="bg-[#E9DCCB]/95 rounded-[2px] border border-[#B99A63]/65 p-4 md:p-5 flex flex-col justify-between min-w-0">
-                <div>
-                  <div class="bg-[#FAF8F3] p-2 rounded-[2px] border border-[#B99A63]/45">
-                    <div class="asset-box aspect-[4/3]" data-slot-label="COURSE 03">
+                <div class="flex flex-col flex-1">
+                  <div class="bg-[#FAF8F3] p-2 rounded-[2px] border border-[#B99A63]/45 shrink-0">
+                    <div class="asset-box blur-backdrop-box aspect-[4/3]" data-slot-label="COURSE 03">
                       <img src="img/course-03-main-16x9.jpg" alt="神結おすすめ贅沢コース料理イメージ" class="asset-img" />
                       <span class="asset-placeholder">COURSE PHOTO 03<small>神結おすすめ贅沢コース</small></span>
                     </div>
                   </div>
 
-                  <div class="mt-4 pt-3 border-b border-[#514039]/15 pb-3.5">
+                  <div data-equal-target class="mt-4 pt-3 border-b border-[#514039]/15 pb-3.5">
                     <h3 class="font-mincho text-lg md:text-xl font-bold text-[#514039] tracking-wider">
                       神結おすすめ贅沢コース
                     </h3>
@@ -656,7 +661,7 @@
                     </p>
                   </div>
 
-                  <div class="mt-3.5">
+                  <div class="mt-3.5 flex-1">
                     <p class="font-mincho text-xs font-semibold text-[#514039]/90 tracking-widest mb-2">
                       【お料理内容・全9品】
                     </p>
@@ -696,7 +701,7 @@
           <div class="space-y-2 min-w-0">
             <div class="inline-flex flex-wrap items-center gap-2">
               <span class="px-3 py-1 rounded-full bg-[#68785B] text-[#FAF8F3] font-jost text-xs font-medium tracking-widest">
-                ALL-YOU-CAN-DRINK OPTION
+                飲み放題オプション
               </span>
               <span class="font-mincho text-xs sm:text-sm font-bold text-[#A65E50]">生ビール付き！</span>
             </div>
@@ -720,7 +725,7 @@
                 <span>飲み放題対象ドリンクを見る（生ビール・サワー・焼酎・ソフトドリンクほか）</span>
                 <span id="drinksAccordionIcon" class="font-sans text-sm font-bold text-[#A65E50] shrink-0" aria-hidden="true">↓</span>
               </button>
-<div id="drinksAccordionPanel" class="hidden mt-2 bg-[#FAF8F3]/85 border border-[#B99A63]/35 rounded-[2px] p-4 sm:p-5">
+              <div id="drinksAccordionPanel" class="hidden mt-2 bg-[#FAF8F3]/85 border border-[#B99A63]/35 rounded-[2px] p-4 sm:p-5">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 font-sans text-xs sm:text-[13px] text-[#514039]">
                   <div class="border-b border-[#514039]/15 pb-3">
                     <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">ビール</h4>
@@ -752,6 +757,7 @@
                   </div>
                 </div>
               </div>
+            </div>
           </div>
         </div>
 
@@ -935,7 +941,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                   <!-- ① -->
                   <div class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/45 p-3">
-                    <div class="asset-box aspect-[4/3] mb-2.5" data-slot-label="WALK 01">
+                    <div class="asset-box blur-backdrop-box aspect-[4/3] mb-2.5" data-slot-label="WALK 01">
                       <img src="img/accesss1.png" alt="①東口から出る（鶴間駅改札・東口案内）" class="asset-img" />
                       <span class="asset-placeholder">WALK PHOTO 01<small>鶴間駅〜出口付近</small></span>
                     </div>
@@ -949,7 +955,7 @@
 
                   <!-- ② -->
                   <div class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/45 p-3">
-                    <div class="asset-box aspect-[4/3] mb-2.5" data-slot-label="WALK 02">
+                    <div class="asset-box blur-backdrop-box aspect-[4/3] mb-2.5" data-slot-label="WALK 02">
                       <img src="img/accesss2.png" alt="②右を曲がる（駅構内通路・案内表示）" class="asset-img" />
                       <span class="asset-placeholder">WALK PHOTO 02<small>道中の目印</small></span>
                     </div>
@@ -963,7 +969,7 @@
 
                   <!-- ③ -->
                   <div class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/45 p-3">
-                    <div class="asset-box aspect-[4/3] mb-2.5" data-slot-label="WALK 03">
+                    <div class="asset-box blur-backdrop-box aspect-[4/3] mb-2.5" data-slot-label="WALK 03">
                       <img src="img/access3.png" alt="③交差点を左へ（30km/h標識付近の歩道と交差点）" class="asset-img" />
                       <span class="asset-placeholder">WALK PHOTO 03<small>サンライト鶴間1F</small></span>
                     </div>
@@ -977,7 +983,7 @@
 
                   <!-- ④ -->
                   <div class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/45 p-3">
-                    <div class="asset-box aspect-[4/3] mb-2.5" data-slot-label="WALK 04">
+                    <div class="asset-box blur-backdrop-box aspect-[4/3] mb-2.5" data-slot-label="WALK 04">
                       <img src="img/access4.png" alt="④直進する（ローソン看板のある歩道）" class="asset-img" />
                       <span class="asset-placeholder">WALK PHOTO 04<small>店舗外観・入り口</small></span>
                     </div>
@@ -991,7 +997,7 @@
 
                   <!-- ⑤ -->
                   <div class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/45 p-3">
-                    <div class="asset-box aspect-[4/3] mb-2.5" data-slot-label="WALK 05">
+                    <div class="asset-box blur-backdrop-box aspect-[4/3] mb-2.5" data-slot-label="WALK 05">
                       <img src="img/access5.png" alt="⑤直進する（車道・歩道沿いの通り）" class="asset-img" />
                       <span class="asset-placeholder">WALK PHOTO 05<small>通り沿いの目印</small></span>
                     </div>
@@ -1005,7 +1011,7 @@
 
                   <!-- ⑥ -->
                   <div class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/45 p-3">
-                    <div class="asset-box aspect-[4/3] mb-2.5" data-slot-label="WALK 06">
+                    <div class="asset-box blur-backdrop-box aspect-[4/3] mb-2.5" data-slot-label="WALK 06">
                       <img src="img/access6.png" alt="⑥到着（居酒屋 神結 店舗入り口・垂れ幕）" class="asset-img" />
                       <span class="asset-placeholder">WALK PHOTO 06<small>神結 店舗入り口</small></span>
                     </div>
@@ -1048,7 +1054,7 @@
         </svg>
       </div>
 
-<!-- 公式SNS（Instagram / X / LINE 公式ロゴ） -->
+<!-- 公式SNS（Instagram / Facebook / X / LINE 公式ロゴ） -->
       <div>
         <p class="font-mincho text-xs sm:text-sm font-semibold tracking-[0.22em] text-[#514039]/90 mb-3">
           公式SNS
@@ -1070,9 +1076,27 @@
             />
           </a>
 
+          <!-- Facebook -->
+          <a
+            href="https://www.facebook.com/sharer/sharer.php?u=http://kami-musubi.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="公式SNS Facebook"
+            class="w-11 h-11 rounded-full bg-[#FAF8F3] border border-[#B99A63]/60 flex items-center justify-center hover:border-[#A65E50] transition"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="w-5 h-5 fill-[#1877F2]"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+            </svg>
+          </a>
+
           <!-- X -->
           <a
-            href="https://x.com/"
+            href="https://twitter.com/intent/tweet?url=http://kami-musubi.com&amp;text=%e5%b1%85%e9%85%92%e5%b1%8b%e3%80%8c%e7%a5%9e%e7%b5%90%e3%80%8d%2d%e3%83%97%e3%83%ac%e3%83%9f%e3%82%a2%e3%83%a0%e6%97%a5%e6%9c%ac%e9%85%92%e3%81%a7%e3%81%8a%e7%96%b2%e3%82%8c%e6%a7%98%e3%82%92%2d%20%23%e7%a5%9e%e7%b5%90"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="公式SNS X"
@@ -1088,7 +1112,7 @@
 
           <!-- LINE -->
           <a
-            href="https://line.me/"
+            href="http://line.me/R/msg/text/?%e9%b6%b4%e9%96%93%e3%81%ae%e5%b1%85%e9%85%92%e5%b1%8b%e3%80%8c%e7%a5%9e%e7%b5%90%e3%80%8d%2d%e3%83%97%e3%83%ac%e3%83%9f%e3%82%a2%e3%83%a0%e6%97%a5%e6%9c%ac%e9%85%92%e3%81%a7%e3%81%8a%e7%96%b2%e3%82%8c%e6%a7%98%e3%82%92%2d%e3%80%80http%3a%2f%2fkami%2dmusubi%2ecom%2f"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="公式SNS LINE"
@@ -1285,7 +1309,7 @@
       <div class="p-3 sm:p-6 overflow-y-auto flex-1">
         <div class="relative bg-[#E9DCCB]/55 rounded-[2px] border border-[#B99A63]/40 p-2.5 sm:p-5">
           <!-- カルーセル画像差し替えBOX -->
-          <div class="asset-box carousel-main-box relative aspect-[16/10] sm:aspect-[16/9]" data-slot-label="GALLERY PHOTO">
+          <div class="asset-box blur-backdrop-box carousel-main-box relative aspect-[16/10] sm:aspect-[16/9]" data-slot-label="GALLERY PHOTO">
             <img
               id="carouselMainImage"
               src=""
