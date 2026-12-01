@@ -734,10 +734,11 @@ body.washi-ivory::before {
   isolation: isolate;
   overflow: hidden;
   padding: 8px;
-  border: 1px solid rgba(185, 154, 99, 0.7);
+  border: 1px solid rgba(185, 154, 99, 0.55);
   border-left: 4px solid var(--color-vermillion);
   border-radius: 2px;
-  background-color: var(--color-ivory);
+  /* var(--color-ivory) (#FAF8F3) にアルファ値 0.48 を指定して下のベージュを透かす */
+  background-color: rgba(250, 248, 243, 0.48);
 }
 
 .course-featured::before {
@@ -745,10 +746,12 @@ body.washi-ivory::before {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: linear-gradient(rgba(250, 248, 243, 0.84), rgba(250, 248, 243, 0.84)), var(--washi-texture-wrinkled);
-  background-repeat: no-repeat, repeat;
-  background-size: 100% 100%, var(--washi-size-wrinkled);
+  /* 白のグラデーションを外し、和紙テクスチャのみを乗算で馴染ませる */
+  background-image: var(--washi-texture-wrinkled);
+  background-repeat: repeat;
+  background-size: var(--washi-size-wrinkled);
   background-position: center;
+  mix-blend-mode: multiply;
   opacity: var(--washi-opacity-accent);
   pointer-events: none;
 }
