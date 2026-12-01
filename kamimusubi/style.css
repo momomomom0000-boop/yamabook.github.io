@@ -1143,3 +1143,8 @@ body.washi-ivory::before {
     padding-right: 0;
   }
 }
+/* 店主ニキータのイラスト拡大調整（周囲の黒背景トリミング用） */
+.owner-avatar-block .asset-img {
+  transform: scale(1.75);
+  object-fit: cover;
+}
