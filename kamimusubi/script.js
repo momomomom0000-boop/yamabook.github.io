@@ -1,6 +1,6 @@
 /**
  * 居酒屋 神結（かみむすび）Webサイト 制御スクリプト
- * - 差し替え画像BOXの表示状態同期（syncAssetBoxes）
+ * - 画像表示状態・ぼかし背景の同期（syncAssetBoxes）
  * - お品書き写真カルーセルモーダル（一意IDによる照合・フォーカス管理）
  * - 飲み放題・駅からの行き方アコーディオン開閉
  * - 「神結をシェアする」共有モーダル・クリップボードコピー
@@ -132,6 +132,7 @@ const MENU_SLIDES = [
   },
   {
     id: 'tako-karaage',
+
     category: 'food',
     title: 'タコの唐揚げ',
     desc: '衣はカリッと軽く、噛むとタコの弾力が残ります。揚げたてをハイボールのおともにどうぞ。',
@@ -278,8 +279,7 @@ function updateBlurBackdropState(box, img, srcVal) {
 }
 
 /**
- * 差し替えBOX内の <img> に src が設定されているかを判定し、
- * 画像がある場合は枠線・プレースホルダーを自動で切り替える
+ * 画像枠内の <img> に src が設定されているかを判定し、表示状態を同期する
  */
 function syncAssetBoxes() {
   document.querySelectorAll(SELECTORS.assetBoxes).forEach((box) => {
@@ -640,7 +640,6 @@ function renderCarouselSlide() {
 
   const mainImg = document.getElementById('carouselMainImage');
   const mainBox = mainImg ? mainImg.closest('.asset-box') : null;
-  const placeholderEl = document.getElementById('carouselPlaceholderText');
   const srcVal = (item.img || '').trim();
 
   if (mainImg) {
@@ -650,9 +649,6 @@ function renderCarouselSlide() {
       mainImg.removeAttribute('src');
     }
     mainImg.alt = item.title;
-  }
-  if (placeholderEl) {
-    placeholderEl.innerHTML = `${item.title}<small>店頭にてご用意しております</small>`;
   }
   if (mainBox && mainImg) {
     mainBox.classList.toggle('has-image', srcVal !== '');
