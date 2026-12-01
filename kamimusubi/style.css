@@ -654,6 +654,26 @@ body.washi-ivory::before {
   padding-right: 8px;
 }
 
+.greeting-signature-wrap {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+
+.signature-plate {
+  display: none;
+}
+
+.vertical-paragraphs-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.paragraphs-bottom-bar {
+  display: none;
+}
+
 .vertical-paragraphs {
   writing-mode: vertical-rl;
   -webkit-writing-mode: vertical-rl;
@@ -767,7 +787,6 @@ body.washi-ivory::before {
   position: absolute;
   inset: 0;
   z-index: 0;
-
   background-image: var(--washi-texture-wrinkled);
   background-repeat: repeat;
   background-size: var(--washi-size-wrinkled);
@@ -854,8 +873,19 @@ body.washi-ivory::before {
 }
 
 /* =========================================================
-   写真帖カルーセルモーダル
+   写真帖カルーセルモーダル・一覧オーバーレイ
    ========================================================= */
+.carousel-stage {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.carousel-nav-button {
+  flex: none;
+  cursor: pointer;
+}
+
 .carousel-main-box {
   max-height: 36vh;
 }
@@ -865,6 +895,7 @@ body.washi-ivory::before {
 }
 
 .carousel-thumb {
+  position: relative;
   min-width: 0;
   min-height: 44px;
   width: 100%;
@@ -891,7 +922,26 @@ body.washi-ivory::before {
   opacity: 1;
 }
 
+.carousel-thumb-blur {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: blur(8px) brightness(0.88);
+  transform: scale(1.22);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.carousel-thumb.is-narrow-thumb .carousel-thumb-blur {
+  opacity: 1;
+}
+
 .carousel-thumb-number {
+  position: relative;
+  z-index: 1;
   font-family: "Jost", sans-serif;
   font-size: 12px;
   font-weight: 600;
@@ -899,10 +949,125 @@ body.washi-ivory::before {
 }
 
 .carousel-thumb img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   border-radius: 1px;
   object-fit: cover;
+}
+
+.carousel-thumb.is-narrow-thumb img {
+  object-fit: contain;
+}
+
+.carousel-category-tab {
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 2px;
+  border: 1px solid rgba(185, 154, 99, 0.65);
+  background-color: var(--color-ivory);
+  color: var(--color-darkbrown);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.carousel-category-tab.is-active {
+  background-color: var(--color-vermillion);
+  border-color: var(--color-vermillion);
+  color: var(--color-ivory);
+}
+
+.menu-index-toggle {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(81, 64, 57, 0.35);
+  background-color: var(--color-ivory);
+  color: var(--color-darkbrown);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.menu-index-toggle:hover {
+  background-color: var(--color-beige);
+}
+
+.menu-index-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background-color: rgba(250, 248, 243, 0.97);
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.menu-index-panel {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.menu-index-title {
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(185, 154, 99, 0.55);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-darkbrown);
+}
+
+.menu-index-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.menu-index-category-title {
+  margin: 0 0 8px;
+  font-family: "Shippori Mincho", serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-vermillion);
+  letter-spacing: 0.1em;
+}
+
+.menu-index-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+}
+
+.menu-index-item {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 2px;
+  border: 1px solid rgba(185, 154, 99, 0.45);
+  background-color: var(--color-beige);
+  color: var(--color-darkbrown);
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.menu-index-item:hover {
+  border-color: var(--color-vermillion);
+}
+
+.menu-index-item.is-current {
+  background-color: var(--color-vermillion);
+  border-color: var(--color-vermillion);
+  color: var(--color-ivory);
+  font-weight: 700;
 }
 
 .carousel-note {
@@ -910,7 +1075,7 @@ body.washi-ivory::before {
 }
 
 /* =========================================================
-   レスポンシブ制御
+   レスポンシブ制御（タブレット：768px〜1099px）
    ========================================================= */
 @media (min-width: 640px) {
   .section-heading-title {
@@ -923,6 +1088,15 @@ body.washi-ivory::before {
 }
 
 @media (min-width: 768px) and (max-width: 1099px) {
+  .greeting-card {
+    padding: 32px 36px;
+  }
+
+  .greeting-card::after {
+    right: -12px;
+    width: 12px;
+  }
+
   .greeting-body {
     flex-direction: column;
     gap: 28px;
@@ -936,4 +1110,107 @@ body.washi-ivory::before {
   }
 
   .greeting-text-col {
-    width: 10
+    width: 100%;
+    justify-content: center;
+    padding-right: 0;
+  }
+}
+
+/* =========================================================
+   レスポンシブ制御（スマホ：767px以下）
+   ========================================================= */
+@media (max-width: 767px) {
+  .greeting-section {
+    padding: 32px 16px;
+  }
+
+  .greeting-card {
+    padding: 24px 20px 28px;
+  }
+
+  /* 右端の朱色ラインが画面幅からはみ出るのを防止 */
+  .greeting-card::after {
+    display: none;
+  }
+
+  .greeting-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-height: auto;
+    padding: 8px 0;
+  }
+
+  .greeting-divider {
+    margin-bottom: 24px;
+  }
+
+  .greeting-divider.bottom {
+    width: 100%;
+    margin-top: 24px;
+  }
+
+  /* 写真とテキストを縦積みに変更 */
+  .greeting-body {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .greeting-visual-col {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+    padding: 10px 12px 16px 16px;
+  }
+
+  /* 縦書きを解除し、キャッチコピー → 本文 → 署名の順に上から表示 */
+  .greeting-text-col {
+    width: 100%;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 20px;
+    padding-right: 0;
+  }
+
+  .vertical-catch-wrap {
+    padding-left: 0;
+    padding-bottom: 14px;
+    border-left: none;
+    border-bottom: 1px solid rgba(185, 154, 99, 0.45);
+  }
+
+  .vertical-catch {
+    writing-mode: horizontal-tb;
+    -webkit-writing-mode: horizontal-tb;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .vertical-paragraphs {
+    writing-mode: horizontal-tb;
+    -webkit-writing-mode: horizontal-tb;
+    height: auto;
+    font-size: 14px;
+    line-height: 1.95;
+  }
+
+  .vertical-paragraphs p {
+    margin: 0 0 14px 0;
+  }
+
+  .vertical-paragraphs p:last-child {
+    margin-bottom: 0;
+  }
+
+  .greeting-signature-wrap {
+    justify-content: flex-end;
+  }
+
+  .greeting-signature {
+    writing-mode: horizontal-tb;
+    -webkit-writing-mode: horizontal-tb;
+    height: auto;
+    justify-content: flex-end;
+    padding-right: 0;
+  }
+}
