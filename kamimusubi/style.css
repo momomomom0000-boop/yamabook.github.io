@@ -40,12 +40,12 @@ html {
 body {
   position: relative;
   isolation: isolate;
-  background-color: var(--color-ivory);
-  color: var(--color-darkbrown);
-  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
   margin: 0;
   padding: 0;
   overflow-x: clip;
+  background-color: var(--color-ivory);
+  color: var(--color-darkbrown);
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -117,7 +117,7 @@ body.washi-ivory::before {
 
 .washi-beige::before,
 .greeting-card::before,
-#menuCarouselModal > div::before,
+#menuCarouselDialog::before,
 #inviteShareModal > div::before {
   content: "";
   position: absolute;
@@ -134,7 +134,7 @@ body.washi-ivory::before {
 
 .washi-beige > *,
 .greeting-card > *,
-#menuCarouselModal > div > *,
+#menuCarouselDialog > *,
 #inviteShareModal > div > * {
   position: relative;
   z-index: 1;
@@ -203,11 +203,11 @@ body.washi-ivory::before {
 
 /* Goldの繊細な和モダン・市松ドットライン */
 .gold-ichimatsu-bar {
-  height: 8px;
-  width: 100%;
-  max-width: 100%;
   position: relative;
   isolation: isolate;
+  width: 100%;
+  max-width: 100%;
+  height: 8px;
   background-image:
     linear-gradient(45deg, var(--color-gold) 25%, transparent 25%),
     linear-gradient(-45deg, var(--color-gold) 25%, transparent 25%),
@@ -306,10 +306,10 @@ body.washi-ivory::before {
 .asset-img {
   position: relative;
   z-index: 2;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
   border-radius: 1px;
 }
 
@@ -360,14 +360,14 @@ body.washi-ivory::before {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  text-align: center;
   padding: 0.5rem;
+  text-align: center;
   font-family: "Jost", "Shippori Mincho", sans-serif;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: var(--color-darkbrown);
   line-height: 1.35;
+  color: var(--color-darkbrown);
   pointer-events: none;
 }
 
@@ -397,12 +397,12 @@ body.washi-ivory::before {
 .hero-logo-tile {
   position: relative;
   isolation: isolate;
+  padding: clamp(6px, 1.8vw, 14px);
   background-color: var(--washi-base-ivory);
   background-image:
     radial-gradient(circle at 20% 25%, rgba(233, 220, 203, 0.35) 0%, transparent 55%),
     radial-gradient(circle at 85% 75%, rgba(185, 154, 99, 0.08) 0%, transparent 50%);
   border: 1px solid rgba(185, 154, 99, 0.35);
-  padding: clamp(6px, 1.8vw, 14px);
 }
 
 .hero-logo-tile::before {
@@ -447,34 +447,34 @@ body.washi-ivory::before {
 .hero-logo-inner {
   position: relative;
   z-index: 1;
-  width: 100%;
-  height: 100%;
-  background-color: transparent;
-  outline: 1px solid rgba(185, 154, 99, 0.72);
-  outline-offset: -3px;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  height: 100%;
   padding: clamp(8px, 2.2vw, 18px);
+  background-color: transparent;
+  outline: 1px solid rgba(185, 154, 99, 0.72);
+  outline-offset: -3px;
 }
 
 .hero-logo-img {
+  display: block;
   width: auto;
   height: 100%;
   max-width: 82%;
   max-height: 88%;
   object-fit: contain;
-  display: block;
 }
 
 /* =========================================================
    ご挨拶セクション
    ========================================================= */
 .greeting-section {
-  background-color: var(--color-ivory);
   padding: 48px 24px;
-  font-family: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  background-color: var(--color-ivory);
   color: var(--color-darkbrown);
+  font-family: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
 }
 
 .greeting-card {
@@ -482,9 +482,9 @@ body.washi-ivory::before {
   isolation: isolate;
   max-width: 1080px;
   margin: 0 auto;
+  padding: 36px 48px;
   background-color: var(--color-beige);
   border-radius: 2px;
-  padding: 36px 48px 36px;
 }
 
 .greeting-card::after {
@@ -495,8 +495,8 @@ body.washi-ivory::before {
   z-index: 2;
   width: 18px;
   height: calc(100% - 130px);
-  background-color: var(--color-vermillion);
   border-radius: 0 2px 0 0;
+  background-color: var(--color-vermillion);
   background-image: linear-gradient(rgba(166, 94, 80, 0.92), rgba(166, 94, 80, 0.92)), var(--washi-texture-wrinkled);
   background-repeat: no-repeat, repeat;
   background-size: 100% 100%, var(--washi-size-wrinkled);
@@ -509,21 +509,21 @@ body.washi-ivory::before {
 }
 
 .greeting-heading {
+  margin: 0;
   font-weight: 600;
   letter-spacing: 0.22em;
   color: var(--color-darkbrown);
-  margin: 0;
 }
 
 .greeting-divider {
+  margin: 0 0 32px;
   border: none;
   border-top: 1px solid rgba(185, 154, 99, 0.45);
-  margin: 0 0 32px;
 }
 
 .greeting-divider.bottom {
-  margin: 32px 0 0;
   width: 86%;
+  margin: 32px 0 0;
 }
 
 .greeting-body {
@@ -565,6 +565,7 @@ body.washi-ivory::before {
 .deco-top-left {
   top: 0;
   left: 10px;
+  z-index: 1;
   width: 55%;
   height: 45%;
   background-color: var(--washi-base-beige);
@@ -573,12 +574,12 @@ body.washi-ivory::before {
   background-size: 100% 100%, var(--washi-size-wrinkled);
   background-position: center;
   border: 1px solid rgba(185, 154, 99, 0.35);
-  z-index: 1;
 }
 
 .deco-bottom-left {
   bottom: 4px;
   left: 0;
+  z-index: 1;
   width: 68%;
   height: 56%;
   background-color: var(--color-olive);
@@ -586,42 +587,33 @@ body.washi-ivory::before {
   background-repeat: no-repeat, repeat;
   background-size: 100% 100%, var(--washi-size-wrinkled);
   background-position: center;
-  z-index: 1;
 }
 
 .deco-right-tab {
   top: 24%;
   right: 4px;
+  z-index: 1;
   width: 24px;
   height: 36%;
+  border-radius: 0 2px 2px 0;
   background-color: var(--color-vermillion);
   background-image: linear-gradient(rgba(166, 94, 80, 0.88), rgba(166, 94, 80, 0.88)), var(--washi-texture-wrinkled);
   background-repeat: no-repeat, repeat;
   background-size: 100% 100%, var(--washi-size-wrinkled);
   background-position: center;
-  border-radius: 0 2px 2px 0;
-  z-index: 1;
 }
 
 .shop-photo-frame {
   position: relative;
   z-index: 2;
-  background-color: var(--color-ivory);
   padding: 10px;
+  background-color: var(--color-ivory);
   border-radius: 2px;
   border: 1px solid rgba(185, 154, 99, 0.45);
 }
 
 .shop-photo-inner {
   aspect-ratio: 4 / 3;
-}
-
-.shop-photo-inner .asset-img {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  display: block;
 }
 
 .photo-placeholder {
@@ -639,8 +631,8 @@ body.washi-ivory::before {
 
 .photo-placeholder .jp {
   display: block;
-  font-size: 12px;
   margin-top: 4px;
+  font-size: 12px;
   color: var(--color-darkbrown);
   opacity: 0.85;
 }
@@ -660,7 +652,8 @@ body.washi-ivory::before {
   align-items: flex-end;
 }
 
-.signature-plate {
+.signature-plate,
+.paragraphs-bottom-bar {
   display: none;
 }
 
@@ -670,13 +663,8 @@ body.washi-ivory::before {
   flex-direction: column;
 }
 
-.paragraphs-bottom-bar {
-  display: none;
-}
-
 .vertical-paragraphs {
   writing-mode: vertical-rl;
-  -webkit-writing-mode: vertical-rl;
   text-orientation: upright;
   height: 420px;
   font-size: 14px;
@@ -695,17 +683,16 @@ body.washi-ivory::before {
 
 .greeting-signature {
   writing-mode: vertical-rl;
-  -webkit-writing-mode: vertical-rl;
   text-orientation: upright;
-  height: 420px;
   display: flex;
   justify-content: flex-end;
+  height: 420px;
+  margin: 0;
+  padding-right: 4px;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.2em;
   color: var(--color-vermillion);
-  padding-right: 4px;
-  margin: 0;
 }
 
 .vertical-catch-wrap {
@@ -716,14 +703,13 @@ body.washi-ivory::before {
 
 .vertical-catch {
   writing-mode: vertical-rl;
-  -webkit-writing-mode: vertical-rl;
   text-orientation: upright;
+  margin: 0;
   font-size: 20px;
   font-weight: 600;
   line-height: 1.75;
   letter-spacing: 0.18em;
   color: var(--color-darkbrown);
-  margin: 0;
 }
 
 /* =========================================================
@@ -736,10 +722,6 @@ body.washi-ivory::before {
 
 .collage-trigger:hover {
   transform: translateY(-2px);
-}
-
-.menu-card-caption {
-  line-height: 1.45;
 }
 
 .course-layout,
@@ -896,19 +878,19 @@ body.washi-ivory::before {
 
 .carousel-thumb {
   position: relative;
-  min-width: 0;
-  min-height: 44px;
-  width: 100%;
-  aspect-ratio: 3 / 2;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  overflow: hidden;
   border-radius: 2px;
   border: 2px solid rgba(185, 154, 99, 0.45);
   background-color: rgba(233, 220, 203, 0.6);
-  padding: 0;
   opacity: 0.75;
-  overflow: hidden;
   cursor: pointer;
   transition: opacity 0.2s ease, border-color 0.2s ease;
 }
@@ -1003,9 +985,9 @@ body.washi-ivory::before {
   position: absolute;
   inset: 0;
   z-index: 20;
-  background-color: rgba(250, 248, 243, 0.97);
   padding: 16px;
   overflow-y: auto;
+  background-color: rgba(250, 248, 243, 0.97);
 }
 
 .menu-index-panel {
@@ -1034,8 +1016,8 @@ body.washi-ivory::before {
   font-family: "Shippori Mincho", serif;
   font-size: 14px;
   font-weight: 700;
-  color: var(--color-vermillion);
   letter-spacing: 0.1em;
+  color: var(--color-vermillion);
 }
 
 .menu-index-items {
@@ -1181,21 +1163,19 @@ body.washi-ivory::before {
 
   .vertical-catch {
     writing-mode: horizontal-tb;
-    -webkit-writing-mode: horizontal-tb;
     font-size: 18px;
     line-height: 1.6;
   }
 
   .vertical-paragraphs {
     writing-mode: horizontal-tb;
-    -webkit-writing-mode: horizontal-tb;
     height: auto;
     font-size: 14px;
     line-height: 1.95;
   }
 
   .vertical-paragraphs p {
-    margin: 0 0 14px 0;
+    margin: 0 0 14px;
   }
 
   .vertical-paragraphs p:last-child {
@@ -1208,7 +1188,6 @@ body.washi-ivory::before {
 
   .greeting-signature {
     writing-mode: horizontal-tb;
-    -webkit-writing-mode: horizontal-tb;
     height: auto;
     justify-content: flex-end;
     padding-right: 0;

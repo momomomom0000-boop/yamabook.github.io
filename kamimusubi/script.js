@@ -16,7 +16,7 @@ const SELECTORS = {
   focusable: 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
 };
 
-// お品書きカルーセルデータ（未設定スライド img: '' も意見収集段階のため維持）
+// お品書きカルーセルデータ
 const MENU_SLIDES = [
   {
     id: 'karaage',
@@ -291,33 +291,49 @@ function syncAssetBoxes() {
   });
 }
 
-/** 同じグリッド行内に並ぶ要素の高さを自動調整します。 */
+/** 同じグリッド行内に並ぶ要素の高さを自動調整します（強制リフロー防止のため計測と適用を分離）。 */
 function syncEqualRowHeights() {
-  document.querySelectorAll(SELECTORS.equalGroups).forEach((group) => {
-    const targets = Array.from(group.querySelectorAll('[data-equal-target]'));
-    if (!targets.length) return;
+  const groups = Array.from(document.querySelectorAll(SELECTORS.equalGroups));
+  if (!groups.length) return;
 
+  const groupTargets = groups
+    .map((group) => Array.from(group.querySelectorAll('[data-equal-target]')))
+    .filter((targets) => targets.length > 0);
+
+  // 1. 一括リセット（書き込み）
+  groupTargets.forEach((targets) => {
     targets.forEach((el) => {
       el.style.minHeight = '';
     });
+  });
 
+  // 2. 一括計測（読み取り）
+  const pendingWrites = [];
+  groupTargets.forEach((targets) => {
     const rows = new Map();
     targets.forEach((el) => {
       const card = el.closest('figure, article') || el;
       const topKey = Math.round(card.getBoundingClientRect().top);
+      const height = el.getBoundingClientRect().height;
       if (!rows.has(topKey)) rows.set(topKey, []);
-      rows.get(topKey).push(el);
+      rows.get(topKey).push({ el, height });
     });
 
-    rows.forEach((rowTargets) => {
-      if (rowTargets.length <= 1) return;
-      const maxHeight = Math.max(...rowTargets.map((el) => el.getBoundingClientRect().height));
+    rows.forEach((rowItems) => {
+      if (rowItems.length <= 1) return;
+      const maxHeight = Math.max(...rowItems.map((item) => item.height));
       if (maxHeight > 0) {
-        rowTargets.forEach((el) => {
-          el.style.minHeight = `${Math.ceil(maxHeight)}px`;
+        const minHeightValue = `${Math.ceil(maxHeight)}px`;
+        rowItems.forEach(({ el }) => {
+          pendingWrites.push({ el, minHeightValue });
         });
       }
     });
+  });
+
+  // 3. 一括適用（書き込み）
+  pendingWrites.forEach(({ el, minHeightValue }) => {
+    el.style.minHeight = minHeightValue;
   });
 }
 
@@ -449,7 +465,7 @@ function renderMenuIndex() {
     const section = document.createElement('section');
     section.className = 'menu-index-category';
 
-    const heading = document.createElement('h5');
+    const heading = document.createElement('h4');
     heading.className = 'menu-index-category-title';
     heading.textContent = label;
     section.appendChild(heading);
@@ -478,10 +494,77 @@ function renderMenuIndex() {
   syncMenuIndexCurrentItem();
 }
 
-/** モーダル背景のクリックで写真帖を閉じます。 */
-function handleModalBackdropClick(e) {
-  if (e.target && e.target.id === 'menuCarouselModal') {
-    closeMenuCarousel();
+/** 写真帖のサムネイル一覧を初回生成します。 */
+function renderCarouselThumbs() {
+  const thumbsWrap = document.getElementById('carouselThumbs');
+  if (!thumbsWrap) return;
+  thumbsWrap.innerHTML = '';
+
+  MENU_SLIDES.forEach((mItem, idx) => {
+    const hasImg = (mItem.img || '').trim() !== '';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.dataset.thumbIndex = String(idx);
+    btn.addEventListener('click', () => jumpCarousel(idx));
+    btn.title = mItem.title;
+    btn.setAttribute('aria-label', `${mItem.title} を表示`);
+    btn.className = 'carousel-thumb';
+
+    if (hasImg) {
+      const thumbBlur = document.createElement('span');
+      thumbBlur.className = 'carousel-thumb-blur';
+      thumbBlur.setAttribute('aria-hidden', 'true');
+      thumbBlur.style.backgroundImage = `url("${mItem.img.replace(/"/g, '\\"')}")`;
+      btn.appendChild(thumbBlur);
+
+      const thumbImg = document.createElement('img');
+      thumbImg.src = mItem.img;
+      thumbImg.alt = mItem.title;
+      thumbImg.loading = 'lazy';
+      thumbImg.decoding = 'async';
+
+      const applyThumbRatio = () => {
+        if (!thumbImg.naturalWidth || !thumbImg.naturalHeight) return;
+        const imgRatio = thumbImg.naturalWidth / thumbImg.naturalHeight;
+        btn.classList.toggle('is-narrow-thumb', imgRatio < 1.35);
+      };
+
+      thumbImg.addEventListener('load', applyThumbRatio, { once: true });
+      if (thumbImg.complete) applyThumbRatio();
+      btn.appendChild(thumbImg);
+    } else {
+      const number = document.createElement('span');
+      number.className = 'carousel-thumb-number';
+      number.textContent = String(idx + 1).padStart(2, '0');
+      btn.appendChild(number);
+    }
+
+    thumbsWrap.appendChild(btn);
+  });
+}
+
+/** サムネイルの選択状態を同期します。 */
+function syncCarouselThumbs() {
+  const thumbsWrap = document.getElementById('carouselThumbs');
+  if (!thumbsWrap) return;
+
+  thumbsWrap.querySelectorAll('.carousel-thumb').forEach((btn, idx) => {
+    const isCurrent = idx === currentSlideIndex;
+    btn.classList.toggle('is-current', isCurrent);
+    if (isCurrent) {
+      btn.setAttribute('aria-current', 'true');
+    } else {
+      btn.removeAttribute('aria-current');
+    }
+  });
+
+  const currentThumb = thumbsWrap.querySelector('.carousel-thumb.is-current');
+  if (currentThumb) {
+    currentThumb.scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest',
+      inline: 'nearest'
+    });
   }
 }
 
@@ -550,7 +633,7 @@ function syncCarouselCategoryTabs(category) {
   });
 }
 
-/** 現在の写真、説明、番号、サムネイルを描画します。 */
+/** 現在の写真、説明、番号、サムネイル選択状態を反映します。 */
 function renderCarouselSlide() {
   const item = MENU_SLIDES[currentSlideIndex];
   if (!item) return;
@@ -561,7 +644,11 @@ function renderCarouselSlide() {
   const srcVal = (item.img || '').trim();
 
   if (mainImg) {
-    mainImg.setAttribute('src', srcVal);
+    if (srcVal) {
+      mainImg.setAttribute('src', srcVal);
+    } else {
+      mainImg.removeAttribute('src');
+    }
     mainImg.alt = item.title;
   }
   if (placeholderEl) {
@@ -579,66 +666,10 @@ function renderCarouselSlide() {
   if (titleEl) titleEl.textContent = item.title;
   if (descEl) descEl.textContent = item.desc;
   if (counterEl) counterEl.textContent = `${currentSlideIndex + 1} / ${MENU_SLIDES.length}`;
+
   syncMenuIndexCurrentItem();
-
-  const thumbsWrap = document.getElementById('carouselThumbs');
-  if (!thumbsWrap) return;
-  thumbsWrap.innerHTML = '';
-
-  MENU_SLIDES.forEach((mItem, idx) => {
-    const isCurrent = idx === currentSlideIndex;
-    const hasImg = (mItem.img || '').trim() !== '';
-
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.addEventListener('click', () => jumpCarousel(idx));
-    btn.title = mItem.title;
-    btn.setAttribute('aria-label', `${mItem.title} を表示`);
-    btn.className = 'carousel-thumb';
-    if (isCurrent) {
-      btn.classList.add('is-current');
-      btn.setAttribute('aria-current', 'true');
-    }
-
-    if (hasImg) {
-      const thumbBlur = document.createElement('span');
-      thumbBlur.className = 'carousel-thumb-blur';
-      thumbBlur.setAttribute('aria-hidden', 'true');
-      thumbBlur.style.backgroundImage = `url("${mItem.img.replace(/"/g, '\\"')}")`;
-      btn.appendChild(thumbBlur);
-
-      const thumbImg = document.createElement('img');
-      thumbImg.src = mItem.img;
-      thumbImg.alt = mItem.title;
-
-      const applyThumbRatio = () => {
-        if (!thumbImg.naturalWidth || !thumbImg.naturalHeight) return;
-        const imgRatio = thumbImg.naturalWidth / thumbImg.naturalHeight;
-        btn.classList.toggle('is-narrow-thumb', imgRatio < 1.35);
-      };
-
-      thumbImg.addEventListener('load', applyThumbRatio);
-      if (thumbImg.complete) applyThumbRatio();
-      btn.appendChild(thumbImg);
-    } else {
-      const number = document.createElement('span');
-      number.className = 'carousel-thumb-number';
-      number.textContent = String(idx + 1).padStart(2, '0');
-      btn.appendChild(number);
-    }
-    thumbsWrap.appendChild(btn);
-  });
-
+  syncCarouselThumbs();
   syncCarouselCategoryTabs(item.category);
-
-  const currentThumb = thumbsWrap.querySelector('.carousel-thumb.is-current');
-  if (currentThumb) {
-    currentThumb.scrollIntoView({
-      behavior: 'smooth',
-      block: 'nearest',
-      inline: 'nearest'
-    });
-  }
 }
 
 /** 共通アコーディオン開閉初期化 */
@@ -659,13 +690,50 @@ function initAccordion(btnId, panelId, iconId) {
   });
 }
 
-/** メニュー写真カードとカルーセルをIDベースで連携します。 */
-function initMenuTriggers() {
+/** メニュー写真カード・カルーセルモーダル操作を初期化します。 */
+function initMenuCarouselControls() {
   document.querySelectorAll(SELECTORS.menuTriggers).forEach((trigger) => {
     trigger.addEventListener('click', () => {
       const menuId = trigger.getAttribute('data-menu-id');
       if (menuId) openMenuCarouselById(menuId);
     });
+  });
+
+  document.querySelectorAll('[data-open-carousel]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const startIndex = Number(btn.getAttribute('data-open-carousel')) || 0;
+      openMenuCarousel(startIndex);
+    });
+  });
+
+  document.querySelectorAll('[data-carousel-step]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const delta = Number(btn.getAttribute('data-carousel-step')) || 0;
+      if (delta !== 0) stepCarousel(delta);
+    });
+  });
+
+  const modal = document.querySelector(SELECTORS.menuModal);
+  const closeBtn = document.getElementById('closeMenuModalBtn');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeMenuCarousel);
+  }
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeMenuCarousel();
+    });
+  }
+
+  const toggleMenuIndexBtn = document.getElementById('toggleMenuIndexBtn');
+  if (toggleMenuIndexBtn) {
+    toggleMenuIndexBtn.addEventListener('click', () => {
+      const isOpen = toggleMenuIndexBtn.getAttribute('aria-expanded') === 'true';
+      setMenuIndexOpen(!isOpen);
+    });
+  }
+
+  document.querySelectorAll('#carouselCategoryTabs [data-category]').forEach((tab) => {
+    tab.addEventListener('click', () => jumpToCategory(tab.dataset.category));
   });
 }
 
@@ -688,7 +756,7 @@ function initInviteShareModal() {
 
   if (textarea) textarea.value = fullShareText;
   if (fbLink) {
-    fbLink.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+    fbLink.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(messageBody)}`;
   }
   if (xLink) {
     xLink.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(messageBody)}&url=${encodeURIComponent(shareUrl)}`;
@@ -783,18 +851,9 @@ window.addEventListener('DOMContentLoaded', () => {
   initResponsiveAutoAdjust();
   initCarouselSwipe();
   renderMenuIndex();
+  renderCarouselThumbs();
   renderCarouselSlide();
-  const toggleMenuIndexBtn = document.getElementById('toggleMenuIndexBtn');
-  if (toggleMenuIndexBtn) {
-    toggleMenuIndexBtn.addEventListener('click', () => {
-      const isOpen = toggleMenuIndexBtn.getAttribute('aria-expanded') === 'true';
-      setMenuIndexOpen(!isOpen);
-    });
-  }
-  document.querySelectorAll('#carouselCategoryTabs [data-category]').forEach((tab) => {
-    tab.addEventListener('click', () => jumpToCategory(tab.dataset.category));
-  });
-  initMenuTriggers();
+  initMenuCarouselControls();
   initAccordion('walkingAccordionBtn', 'walkingAccordionPanel', 'walkingAccordionIcon');
   initAccordion('drinksAccordionBtn', 'drinksAccordionPanel', 'drinksAccordionIcon');
   initInviteShareModal();
