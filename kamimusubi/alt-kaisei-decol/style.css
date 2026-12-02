@@ -119,7 +119,7 @@ body.washi-ivory::before {
 #menuCarouselDialog::before,
 #accessCarouselDialog::before,
 #courseCarouselDialog::before,
-#inviteShareModal > div::before {
+#inviteShareModal>div::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -133,12 +133,12 @@ body.washi-ivory::before {
   pointer-events: none;
 }
 
-.washi-beige > *,
-.greeting-card > *,
-#menuCarouselDialog > *,
-#accessCarouselDialog > *,
-#courseCarouselDialog > *,
-#inviteShareModal > div > * {
+.washi-beige>*,
+.greeting-card>*,
+#menuCarouselDialog>*,
+#accessCarouselDialog>*,
+#courseCarouselDialog>*,
+#inviteShareModal>div>* {
   position: relative;
   z-index: 1;
 }
@@ -405,7 +405,7 @@ body.washi-ivory::before {
   --course-edge-mask: url("../img/washi-tear-01.png");
 }
 
-.washi-stone-stage > .course-layout {
+.washi-stone-stage>.course-layout {
   padding-top: calc(var(--course-tear-height) + 12px);
 }
 
@@ -417,12 +417,10 @@ body.washi-ivory::before {
   left: 0;
   z-index: 1;
   height: 120px;
-  background: linear-gradient(
-    to bottom,
-    rgba(250, 248, 243, 0) 0%,
-    rgba(250, 248, 243, 0.72) 70%,
-    var(--color-ivory) 100%
-  );
+  background: linear-gradient(to bottom,
+      rgba(250, 248, 243, 0) 0%,
+      rgba(250, 248, 243, 0.72) 70%,
+      var(--color-ivory) 100%);
   pointer-events: none;
 }
 
@@ -964,7 +962,7 @@ body.washi-ivory::before {
   pointer-events: none;
 }
 
-.course-featured > * {
+.course-featured>* {
   position: relative;
   z-index: 1;
 }
@@ -1013,13 +1011,11 @@ body.washi-ivory::before {
 
 .footer-bg-fade {
   z-index: 3;
-  background: linear-gradient(
-    to bottom,
-    rgba(250, 248, 243, 0.94) 0%,
-    rgba(250, 248, 243, 0.86) 24%,
-    rgba(250, 248, 243, 0.72) 55%,
-    rgba(250, 248, 243, 0.56) 100%
-  );
+  background: linear-gradient(to bottom,
+      rgba(250, 248, 243, 0.94) 0%,
+      rgba(250, 248, 243, 0.86) 24%,
+      rgba(250, 248, 243, 0.72) 55%,
+      rgba(250, 248, 243, 0.56) 100%);
 }
 
 .footer-logo-stack {
@@ -1336,7 +1332,7 @@ body.washi-ivory::before {
   line-height: 1.65;
 }
 
-.course-modal-menu-list > li {
+.course-modal-menu-list>li {
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -1350,7 +1346,7 @@ body.washi-ivory::before {
   font-weight: 600;
 }
 
-.course-modal-menu-list > li.is-highlight {
+.course-modal-menu-list>li.is-highlight {
   grid-column: 1 / -1;
   background-color: rgba(166, 94, 80, 0.08);
   border-left: 3px solid var(--color-vermillion);
@@ -1578,7 +1574,7 @@ body.washi-ivory::before {
   padding-bottom: calc(var(--main-section-gap) - var(--course-tear-height) - 12px);
 }
 
-.washi-stone-stage > .course-layout {
+.washi-stone-stage>.course-layout {
   padding-bottom: var(--course-bottom-safe-space);
 }
 
@@ -1601,12 +1597,12 @@ body.washi-ivory::before {
   min-height: 0;
 }
 
-.accordion-panel-inner > * {
+.accordion-panel-inner>* {
   transform: translateY(-6px);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.accordion-panel.is-open .accordion-panel-inner > * {
+.accordion-panel.is-open .accordion-panel-inner>* {
   transform: translateY(0);
 }
 
@@ -1685,10 +1681,11 @@ body.washi-ivory::before {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .nav-link::after,
   .accordion-panel,
   .accordion-panel.is-open,
-  .accordion-panel-inner > *,
+  .accordion-panel-inner>*,
   .accordion-icon,
   #drinksAccordionIcon,
   #walkingAccordionIcon,
