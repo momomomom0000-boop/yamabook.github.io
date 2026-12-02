@@ -169,7 +169,7 @@ body.washi-ivory::before {
 }
 
 /* =========================================================
-   和紙3層レイヤーカード（ご挨拶・お品書き共通）
+   和紙重ね貼りレイヤーカード（ご挨拶・お品書き共通）
    ========================================================= */
 .layered-card {
   position: relative;
@@ -202,11 +202,18 @@ body.washi-ivory::before {
 .layered-card::after {
   z-index: -2;
   background-color: var(--layered-accent, var(--color-vermillion));
-  background-image: var(--washi-img-sub);
-  background-repeat: repeat;
-  background-size: 420px auto;
-  background-blend-mode: multiply;
+  background-image:
+    linear-gradient(var(--layered-accent-wash), var(--layered-accent-wash)),
+    var(--washi-img-main);
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, var(--washi-tile-size);
+  background-blend-mode: normal, multiply;
   --layered-tear-mask: var(--layered-accent-mask);
+}
+
+#greeting .washi-torn-stack::before,
+#dishes .washi-torn-stack::before {
+  display: none;
 }
 
 #greeting .washi-torn-stack::before,
@@ -234,6 +241,7 @@ body.washi-ivory::before {
 .layered-card--tl-br::after {
   right: calc(var(--layered-offset) * -1);
   bottom: calc(var(--layered-offset) * -1);
+  background-position: calc(var(--layered-offset) * -1) calc(var(--layered-offset) * -1);
 }
 
 .layered-card--tr-bl::before {
@@ -244,22 +252,26 @@ body.washi-ivory::before {
 .layered-card--tr-bl::after {
   bottom: calc(var(--layered-offset) * -1);
   left: calc(var(--layered-offset) * -1);
+  background-position: var(--layered-offset) calc(var(--layered-offset) * -1);
 }
 
 .layered-card--vermillion {
   --layered-accent: var(--color-vermillion);
+  --layered-accent-wash: rgba(166, 94, 80, 0.84);
   --layered-under-mask: url("img/washi-tear-02.png");
   --layered-accent-mask: url("img/washi-tear-03.png");
 }
 
 .layered-card--gold {
   --layered-accent: var(--color-gold);
+  --layered-accent-wash: rgba(185, 154, 99, 0.84);
   --layered-under-mask: url("img/washi-tear-03.png");
   --layered-accent-mask: url("img/washi-tear-01.png");
 }
 
 .layered-card--olive {
   --layered-accent: var(--color-olive);
+  --layered-accent-wash: rgba(104, 120, 91, 0.84);
   --layered-under-mask: url("img/washi-tear-01.png");
   --layered-accent-mask: url("img/washi-tear-02.png");
 }
@@ -331,13 +343,14 @@ body.washi-ivory::before {
 .washi-stone-stage {
   position: relative;
   isolation: isolate;
-  background-color: var(--washi-base-stone);
+  --course-tear-height: clamp(36px, 4vw, 56px);
+  background-color: transparent;
 }
 
 .washi-stone-stage::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: calc(var(--course-tear-height) - 1px) 0;
   z-index: 0;
   background-color: var(--washi-base-stone);
   background-image:
@@ -346,11 +359,51 @@ body.washi-ivory::before {
     var(--washi-texture-stone);
   background-repeat: no-repeat, no-repeat, repeat-y;
   background-size: 100% 100%, 100% 100%, var(--washi-size-stone);
-  background-position: center, center, top center;
+  background-position: center, center, center calc(var(--course-tear-height) * -1);
   opacity: var(--washi-opacity-stage);
   filter: blur(0.15px);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
   pointer-events: none;
+}
+
+.course-torn-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--course-tear-height);
+  z-index: 0;
+  background-color: var(--washi-base-stone);
+  background-image:
+    linear-gradient(135deg, rgba(250, 248, 243, 0.18), rgba(81, 64, 57, 0.04)),
+    linear-gradient(var(--washi-overlay-stage), var(--washi-overlay-stage)),
+    var(--washi-texture-stone);
+  background-repeat: no-repeat, no-repeat, repeat-y;
+  background-size: 100% 100%, 100% 100%, var(--washi-size-stone);
+  background-position: center, center, center calc(var(--course-tear-height) * -1);
+  opacity: var(--washi-opacity-stage);
+  -webkit-mask-image: var(--course-edge-mask);
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-position: top center;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: var(--course-edge-mask);
+  mask-size: 100% 100%;
+  mask-position: top center;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.course-torn-edge--top {
+  top: 0;
+  --course-edge-mask: url("img/washi-tear-02.png");
+  transform: scaleY(-1);
+}
+
+.course-torn-edge--bottom {
+  bottom: 0;
+  --course-edge-mask: url("img/washi-tear-01.png");
+}
+
+.washi-stone-stage > .course-layout {
+  padding-top: calc(var(--course-tear-height) + 12px);
 }
 
 #access::after {
