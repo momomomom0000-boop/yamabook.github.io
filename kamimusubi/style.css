@@ -216,7 +216,7 @@ body.washi-ivory::before {
 #greeting .washi-torn-stack::after,
 #dishes .washi-torn-stack::before,
 #dishes .washi-torn-stack::after {
-  --layered-tear-height: clamp(30px, 3.5vw, 44px);
+  --layered-tear-height: clamp(56px, 8.8vw, 94px);
   -webkit-mask-image: linear-gradient(#000, #000), var(--layered-tear-mask);
   -webkit-mask-size: 100% calc(100% - var(--layered-tear-height) + 2px), 100% var(--layered-tear-height);
   -webkit-mask-position: top center, bottom center;
@@ -278,6 +278,8 @@ body.washi-ivory::before {
   border-bottom-right-radius: 0 !important;
   --washi-tear-mask: url("img/washi-tear-01.png");
   --washi-tear-height: clamp(54px, 8.5vw, 88px);
+  --washi-tear-safe-gap: 24px;
+  padding-bottom: calc(var(--washi-tear-height) + var(--washi-tear-safe-gap)) !important;
   -webkit-mask-image: linear-gradient(#000, #000), var(--washi-tear-mask);
   -webkit-mask-size: 100% calc(100% - var(--washi-tear-height) + 2px), 100% var(--washi-tear-height);
   -webkit-mask-position: top center, bottom center;
@@ -316,6 +318,16 @@ body.washi-ivory::before {
 @media (min-width: 768px) {
   .layered-card {
     --layered-offset: 20px;
+  }
+
+  .washi-torn-bottom {
+    --washi-tear-safe-gap: 40px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 767.98px) {
+  .washi-torn-bottom {
+    --washi-tear-safe-gap: 32px;
   }
 }
 
@@ -596,10 +608,32 @@ body.washi-ivory::before {
    ご挨拶セクション
    ========================================================= */
 .greeting-section {
-  padding: 48px 24px;
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 48px 16px 64px;
   background-color: var(--color-ivory);
   color: var(--color-darkbrown);
   font-family: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+}
+
+#dishes {
+  padding-right: 16px;
+  padding-left: 16px;
+}
+
+@media (min-width: 640px) and (max-width: 1099.98px) {
+  #dishes {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+
+@media (min-width: 1100px) {
+  #dishes {
+    padding-right: 40px;
+    padding-left: 40px;
+  }
 }
 
 .greeting-card-frame {
@@ -612,7 +646,7 @@ body.washi-ivory::before {
   z-index: 10;
   isolation: isolate;
   --torn-paper-bg: var(--color-beige);
-  padding: 36px 48px;
+  padding: 36px 48px 0;
   background-color: var(--color-beige);
   border: 1px solid rgba(185, 154, 99, 0.35);
   border-radius: 2px;
@@ -1293,9 +1327,13 @@ body.washi-ivory::before {
   }
 }
 
-@media (min-width: 768px) and (max-width: 1099px) {
+@media (min-width: 768px) and (max-width: 1099.98px) {
+  .greeting-section {
+    padding: 64px 24px 96px;
+  }
+
   .greeting-card {
-    padding: 32px 36px;
+    padding: 32px 36px 0;
   }
 
   .greeting-body {
@@ -1320,13 +1358,13 @@ body.washi-ivory::before {
 /* =========================================================
    レスポンシブ制御（スマホ：767px以下）
    ========================================================= */
-@media (max-width: 767px) {
+@media (max-width: 767.98px) {
   .greeting-section {
-    padding: 32px 16px;
+    padding: 48px 16px 64px;
   }
 
   .greeting-card {
-    padding: 24px 20px 28px;
+    padding: 24px 20px 0;
   }
 
   .greeting-header {
@@ -1407,6 +1445,19 @@ body.washi-ivory::before {
     padding-right: 0;
   }
 }
+
+@media (min-width: 640px) and (max-width: 767.98px) {
+  .greeting-section {
+    padding: 64px 24px 96px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .greeting-section {
+    padding: 80px 40px 112px;
+  }
+}
+
 /* 店主ニキータのイラスト拡大調整（周囲の黒背景トリミング用） */
 .owner-avatar-block .asset-img {
   transform: scale(1.75);
