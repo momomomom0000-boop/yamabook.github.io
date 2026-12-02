@@ -2,7 +2,7 @@
 
 :root {
   --color-ivory: #FAF8F3;
-  --color-beige: #E9DCCB;
+  --color-beige: #ECE0CD;
   --color-darkbrown: #514039;
   --color-gold: #B99A63;
   --color-darkgold: #786832;
@@ -12,9 +12,12 @@
   --washi-texture-main: url("img/brand-paper-grain02.jpg");
   --washi-texture-stone: url("img/brand-paper-grain01.jpg");
   --washi-texture-wrinkled: url("img/brand-paper-grain03.jpg");
+  --washi-img-main: url("img/brand-paper-grain03.jpg");
+  --washi-img-sub: url("img/brand-paper-grain04.jpg");
+  --washi-tile-size: 460px auto;
   --footer-bg-image: url("img/food-sake-footer-16x9.jpeg.jpg");
   --washi-base-ivory: #FAF8F3;
-  --washi-base-beige: #EFE5D7;
+  --washi-base-beige: #ECE0CD;
   --washi-base-stone: #D6CEC0;
   --washi-overlay-main: rgba(250, 248, 243, 0.78);
   --washi-overlay-stage: rgba(214, 206, 192, 0.52);
@@ -97,13 +100,7 @@ body.washi-ivory::before {
 .washi-beige {
   position: relative;
   isolation: isolate;
-  background-color: var(--washi-base-beige);
-  background-image:
-    linear-gradient(145deg, rgba(250, 248, 243, 0.55) 0%, rgba(233, 220, 203, 0.85) 60%, rgba(222, 206, 185, 0.9) 100%),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter2)' opacity='0.05'/%3E%3C/svg%3E");
-  background-repeat: no-repeat, repeat;
-  background-size: 100% 100%, 200px 200px;
-  background-position: center, center;
+  --torn-paper-bg: var(--washi-base-beige);
 }
 
 .washi-olive {
@@ -115,9 +112,9 @@ body.washi-ivory::before {
     url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter4'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter4)' opacity='0.06'/%3E%3C/svg%3E");
 }
 
-.washi-beige::before,
-.greeting-card::before,
 #menuCarouselDialog::before,
+#accessCarouselDialog::before,
+#courseCarouselDialog::before,
 #inviteShareModal > div::before {
   content: "";
   position: absolute;
@@ -135,13 +132,14 @@ body.washi-ivory::before {
 .washi-beige > *,
 .greeting-card > *,
 #menuCarouselDialog > *,
+#accessCarouselDialog > *,
+#courseCarouselDialog > *,
 #inviteShareModal > div > * {
   position: relative;
   z-index: 1;
 }
 
-.washi-olive::before,
-.dishes-backplate::before {
+.washi-olive::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -155,8 +153,170 @@ body.washi-ivory::before {
   pointer-events: none;
 }
 
-.dishes-backplate:not(.washi-olive)::before {
-  background-image: linear-gradient(rgba(185, 154, 99, 0.18), rgba(185, 154, 99, 0.18)), var(--washi-texture-wrinkled);
+/* =========================================================
+   和紙テクスチャ（紙面の凹凸＋長い繊維の風合い）
+   ========================================================= */
+.greeting-card,
+.washi-beige {
+  background-color: var(--color-beige, #ECE0CD);
+  background-image:
+    linear-gradient(rgba(236, 224, 205, 0.84), rgba(236, 224, 205, 0.84)),
+    var(--washi-img-main);
+  background-repeat: repeat, repeat;
+  background-size: 100% 100%, var(--washi-tile-size);
+  background-position: center, top left;
+  background-blend-mode: normal, multiply;
+}
+
+/* =========================================================
+   和紙3層レイヤーカード（ご挨拶・お品書き共通）
+   ========================================================= */
+.layered-card {
+  position: relative;
+  z-index: 0;
+  --layered-offset: 13px;
+}
+
+.layered-card::before,
+.layered-card::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.layered-card::before {
+  z-index: -1;
+  background-color: #F7F3EB;
+  background-image:
+    linear-gradient(rgba(247, 243, 235, 0.45), rgba(247, 243, 235, 0.45)),
+    var(--washi-img-sub);
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 420px auto;
+  background-blend-mode: normal, multiply;
+  border: 1px solid rgba(185, 154, 99, 0.35);
+  --layered-tear-mask: var(--layered-under-mask);
+}
+
+.layered-card::after {
+  z-index: -2;
+  background-color: var(--layered-accent, var(--color-vermillion));
+  background-image:
+    linear-gradient(180deg, transparent 88%, rgba(250, 248, 243, 0.68) 100%),
+    var(--washi-img-sub);
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 420px auto;
+  background-blend-mode: normal, multiply;
+  --layered-tear-mask: var(--layered-accent-mask);
+}
+
+#greeting .washi-torn-stack::before,
+#greeting .washi-torn-stack::after,
+#dishes .washi-torn-stack::before,
+#dishes .washi-torn-stack::after {
+  --layered-tear-height: clamp(30px, 3.5vw, 44px);
+  -webkit-mask-image: linear-gradient(#000, #000), var(--layered-tear-mask);
+  -webkit-mask-size: 100% calc(100% - var(--layered-tear-height) + 2px), 100% var(--layered-tear-height);
+  -webkit-mask-position: top center, bottom center;
+  -webkit-mask-repeat: no-repeat, no-repeat;
+  -webkit-mask-composite: source-over;
+  mask-image: linear-gradient(#000, #000), var(--layered-tear-mask);
+  mask-size: 100% calc(100% - var(--layered-tear-height) + 2px), 100% var(--layered-tear-height);
+  mask-position: top center, bottom center;
+  mask-repeat: no-repeat, no-repeat;
+  mask-composite: add;
+}
+
+.layered-card--tl-br::before {
+  top: calc(var(--layered-offset) * -1);
+  left: calc(var(--layered-offset) * -1);
+}
+
+.layered-card--tl-br::after {
+  right: calc(var(--layered-offset) * -1);
+  bottom: calc(var(--layered-offset) * -1);
+}
+
+.layered-card--tr-bl::before {
+  top: calc(var(--layered-offset) * -1);
+  right: calc(var(--layered-offset) * -1);
+}
+
+.layered-card--tr-bl::after {
+  bottom: calc(var(--layered-offset) * -1);
+  left: calc(var(--layered-offset) * -1);
+}
+
+.layered-card--vermillion {
+  --layered-accent: var(--color-vermillion);
+  --layered-under-mask: url("img/washi-tear-02.png");
+  --layered-accent-mask: url("img/washi-tear-03.png");
+}
+
+.layered-card--gold {
+  --layered-accent: var(--color-gold);
+  --layered-under-mask: url("img/washi-tear-03.png");
+  --layered-accent-mask: url("img/washi-tear-01.png");
+}
+
+.layered-card--olive {
+  --layered-accent: var(--color-olive);
+  --layered-under-mask: url("img/washi-tear-01.png");
+  --layered-accent-mask: url("img/washi-tear-02.png");
+}
+
+/* =========================================================
+   手でちぎった和紙の下辺（カード全体を透過PNGでマスク）
+   ========================================================= */
+.washi-torn-bottom {
+  position: relative;
+  overflow: visible !important;
+  border-bottom: none !important;
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  --washi-tear-mask: url("img/washi-tear-01.png");
+  --washi-tear-height: clamp(54px, 8.5vw, 88px);
+  -webkit-mask-image: linear-gradient(#000, #000), var(--washi-tear-mask);
+  -webkit-mask-size: 100% calc(100% - var(--washi-tear-height) + 2px), 100% var(--washi-tear-height);
+  -webkit-mask-position: top center, bottom center;
+  -webkit-mask-repeat: no-repeat, no-repeat;
+  -webkit-mask-composite: source-over;
+  mask-image: linear-gradient(#000, #000), var(--washi-tear-mask);
+  mask-size: 100% calc(100% - var(--washi-tear-height) + 2px), 100% var(--washi-tear-height);
+  mask-position: top center, bottom center;
+  mask-repeat: no-repeat, no-repeat;
+  mask-composite: add;
+}
+
+.washi-torn--1 {
+  --washi-tear-mask: url("img/washi-tear-01.png");
+  --washi-tear-height: clamp(54px, 8.5vw, 88px);
+}
+
+.washi-torn--2 {
+  --washi-tear-mask: url("img/washi-tear-02.png");
+  --washi-tear-height: clamp(44px, 6.8vw, 70px);
+}
+
+.washi-torn--3 {
+  --washi-tear-mask: url("img/washi-tear-03.png");
+  --washi-tear-height: clamp(58px, 9.2vw, 94px);
+}
+
+.greeting-card.washi-torn-bottom {
+  --torn-paper-bg: var(--color-beige, #ECE0CD);
+}
+
+.washi-beige.washi-torn-bottom {
+  --torn-paper-bg: var(--color-beige, #ECE0CD);
+}
+
+@media (min-width: 768px) {
+  .layered-card {
+    --layered-offset: 20px;
+  }
 }
 
 .washi-stone-stage {
@@ -442,30 +602,20 @@ body.washi-ivory::before {
   font-family: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
 }
 
-.greeting-card {
-  position: relative;
-  isolation: isolate;
+.greeting-card-frame {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 36px 48px;
-  background-color: var(--color-beige);
-  border-radius: 2px;
 }
 
-.greeting-card::after {
-  content: "";
-  position: absolute;
-  top: 130px;
-  right: -18px;
-  z-index: 2;
-  width: 18px;
-  height: calc(100% - 130px);
-  border-radius: 0 2px 0 0;
-  background-color: var(--color-vermillion);
-  background-image: linear-gradient(rgba(166, 94, 80, 0.92), rgba(166, 94, 80, 0.92)), var(--washi-texture-wrinkled);
-  background-repeat: no-repeat, repeat;
-  background-size: 100% 100%, var(--washi-size-wrinkled);
-  background-position: center;
+.greeting-card {
+  position: relative;
+  z-index: 10;
+  isolation: isolate;
+  --torn-paper-bg: var(--color-beige);
+  padding: 36px 48px;
+  background-color: var(--color-beige);
+  border: 1px solid rgba(185, 154, 99, 0.35);
+  border-radius: 2px;
 }
 
 .greeting-header {
@@ -503,69 +653,86 @@ body.washi-ivory::before {
   position: relative;
   flex: 0 0 48%;
   max-width: 48%;
-  padding: 14px 16px 22px 24px;
+  padding: 20px 24px 30px 32px;
 }
 
 .deco-plate {
   position: absolute;
   border-radius: 2px;
-  overflow: hidden;
+  overflow: visible;
   pointer-events: none;
-}
-
-.deco-plate::before,
-.deco-right-tab::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: var(--washi-texture-wrinkled);
-  background-repeat: repeat;
-  background-size: var(--washi-size-wrinkled);
-  background-position: center;
-  mix-blend-mode: multiply;
-  opacity: var(--washi-opacity-accent);
-  pointer-events: none;
+  --deco-tear-height: clamp(14px, 2.4vw, 24px);
+  -webkit-mask-image: linear-gradient(#000, #000), var(--deco-tear-mask);
+  -webkit-mask-size: 100% calc(100% - var(--deco-tear-height) + 2px), 100% var(--deco-tear-height);
+  -webkit-mask-position: top center, bottom center;
+  -webkit-mask-repeat: no-repeat, no-repeat;
+  -webkit-mask-composite: source-over;
+  mask-image: linear-gradient(#000, #000), var(--deco-tear-mask);
+  mask-size: 100% calc(100% - var(--deco-tear-height) + 2px), 100% var(--deco-tear-height);
+  mask-position: top center, bottom center;
+  mask-repeat: no-repeat, no-repeat;
+  mask-composite: add;
 }
 
 .deco-top-left {
   top: 0;
-  left: 10px;
+  left: 6px;
   z-index: 1;
-  width: 55%;
-  height: 45%;
+  width: 64%;
+  height: 52%;
+  --deco-tear-mask: url("img/washi-tear-02.png");
   background-color: var(--washi-base-beige);
-  background-image: linear-gradient(rgba(233, 220, 203, 0.84), rgba(233, 220, 203, 0.84)), var(--washi-texture-wrinkled);
+  background-image: linear-gradient(rgba(233, 220, 203, 0.84), rgba(233, 220, 203, 0.84)), var(--washi-img-sub);
   background-repeat: no-repeat, repeat;
-  background-size: 100% 100%, var(--washi-size-wrinkled);
+  background-size: 100% 100%, 420px auto;
   background-position: center;
   border: 1px solid rgba(185, 154, 99, 0.35);
 }
 
 .deco-bottom-left {
-  bottom: 4px;
+  bottom: 14px;
   left: 0;
   z-index: 1;
-  width: 68%;
-  height: 56%;
+  width: 76%;
+  height: 64%;
+  --deco-tear-mask: url("img/washi-tear-03.png");
   background-color: var(--color-olive);
-  background-image: linear-gradient(rgba(104, 120, 91, 0.86), rgba(104, 120, 91, 0.86)), var(--washi-texture-wrinkled);
+  background-image:
+    linear-gradient(rgba(104, 120, 91, 0.86), rgba(104, 120, 91, 0.86)),
+    var(--washi-img-sub);
   background-repeat: no-repeat, repeat;
-  background-size: 100% 100%, var(--washi-size-wrinkled);
+  background-size: 100% 100%, 420px auto;
   background-position: center;
 }
 
 .deco-right-tab {
-  top: 24%;
-  right: 4px;
+  top: 18%;
+  right: 0;
   z-index: 1;
-  width: 24px;
-  height: 36%;
+  width: 34px;
+  height: 48%;
+  --deco-tear-mask: url("img/washi-tear-01.png");
   border-radius: 0 2px 2px 0;
   background-color: var(--color-vermillion);
-  background-image: linear-gradient(rgba(166, 94, 80, 0.88), rgba(166, 94, 80, 0.88)), var(--washi-texture-wrinkled);
+  background-image:
+    linear-gradient(rgba(166, 94, 80, 0.88), rgba(166, 94, 80, 0.88)),
+    var(--washi-img-sub);
   background-repeat: no-repeat, repeat;
-  background-size: 100% 100%, var(--washi-size-wrinkled);
+  background-size: 100% 100%, 420px auto;
   background-position: center;
+}
+
+.deco-plate::after,
+.deco-right-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--deco-tear-height);
+  z-index: 2;
+  background: linear-gradient(180deg, transparent, rgba(250, 248, 243, 0.44));
+  pointer-events: none;
 }
 
 .shop-photo-frame {
@@ -823,6 +990,7 @@ body.washi-ivory::before {
 }
 
 .carousel-thumbs {
+  position: relative;
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
@@ -914,6 +1082,10 @@ body.washi-ivory::before {
 }
 
 .menu-index-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   min-height: 44px;
   padding: 0 12px;
   border-radius: 4px;
@@ -929,6 +1101,16 @@ body.washi-ivory::before {
 
 .menu-index-toggle:hover {
   background-color: var(--color-beige);
+}
+
+.menu-index-toggle__icon {
+  display: block;
+  flex: none;
+}
+
+.menu-index-toggle[aria-expanded="false"] .icon-close,
+.menu-index-toggle[aria-expanded="true"] .icon-bars {
+  display: none;
 }
 
 .menu-index-overlay {
@@ -953,6 +1135,13 @@ body.washi-ivory::before {
   font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--color-darkbrown);
+}
+
+.menu-index-note {
+  margin: 0 0 16px;
+  font-size: 12px;
+  line-height: 1.75;
+  color: rgba(81, 64, 57, 0.82);
 }
 
 .menu-index-groups {
@@ -1007,6 +1196,79 @@ body.washi-ivory::before {
 }
 
 /* =========================================================
+   行き方案内スライドショーモーダル
+   ========================================================= */
+.access-carousel-main-box {
+  max-height: 42vh;
+}
+
+.access-step-thumb {
+  min-height: 44px;
+  padding: 6px 8px;
+  border-radius: 2px;
+  border: 1px solid rgba(185, 154, 99, 0.55);
+  background-color: var(--color-ivory);
+  color: var(--color-darkbrown);
+  font-family: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.access-step-thumb:hover {
+  border-color: var(--color-vermillion);
+  background-color: var(--color-beige);
+}
+
+.access-step-thumb.is-current {
+  background-color: var(--color-vermillion);
+  border-color: var(--color-vermillion);
+  color: var(--color-ivory);
+}
+
+.course-modal-menu-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 20px;
+  row-gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.course-modal-menu-list > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.course-modal-menu-num {
+  flex: none;
+  font-family: "Jost", sans-serif;
+  color: var(--color-darkgold);
+  font-weight: 600;
+}
+
+.course-modal-menu-list > li.is-highlight {
+  grid-column: 1 / -1;
+  background-color: rgba(166, 94, 80, 0.08);
+  border-left: 3px solid var(--color-vermillion);
+  padding: 6px 10px;
+  border-radius: 2px;
+}
+
+.course-modal-menu-choice-list {
+  margin-top: 2px;
+}
+
+/* =========================================================
    レスポンシブ制御（タブレット：768px〜1099px）
    ========================================================= */
 @media (min-width: 640px) {
@@ -1016,17 +1278,24 @@ body.washi-ivory::before {
 
   .carousel-thumbs {
     grid-template-columns: repeat(6, minmax(0, 1fr));
+    max-height: 152px;
+    overflow-y: auto;
+    padding-right: 4px;
+    overscroll-behavior: contain;
+  }
+
+  .access-carousel-main-box {
+    max-height: 48vh;
+  }
+
+  .access-step-thumb {
+    font-size: 12px;
   }
 }
 
 @media (min-width: 768px) and (max-width: 1099px) {
   .greeting-card {
     padding: 32px 36px;
-  }
-
-  .greeting-card::after {
-    right: -12px;
-    width: 12px;
   }
 
   .greeting-body {
@@ -1060,11 +1329,6 @@ body.washi-ivory::before {
     padding: 24px 20px 28px;
   }
 
-  /* 右端の朱色ラインが画面幅からはみ出るのを防止 */
-  .greeting-card::after {
-    display: none;
-  }
-
   .greeting-header {
     flex-direction: column;
     align-items: flex-start;
@@ -1092,7 +1356,7 @@ body.washi-ivory::before {
     flex: none;
     width: 100%;
     max-width: 100%;
-    padding: 10px 12px 16px 16px;
+    padding: 14px 16px 24px 22px;
   }
 
   /* 縦書きを解除し、キャッチコピー → 本文 → 署名の順に上から表示 */
@@ -1147,4 +1411,135 @@ body.washi-ivory::before {
 .owner-avatar-block .asset-img {
   transform: scale(1.75);
   object-fit: cover;
+}
+
+/* =========================================================
+   アコーディオン開閉アニメーション（飲み放題・駅からの行き方）
+   ========================================================= */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.34s cubic-bezier(0.25, 1, 0.5, 1),
+    opacity 0.24s ease,
+    visibility 0s linear 0.34s;
+}
+
+.accordion-panel.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.32s ease 0.06s,
+    visibility 0s linear 0s;
+}
+
+.accordion-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.accordion-panel-inner > * {
+  transform: translateY(-6px);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-panel.is-open .accordion-panel-inner > * {
+  transform: translateY(0);
+}
+
+.accordion-icon,
+#drinksAccordionIcon,
+#walkingAccordionIcon {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[aria-expanded="true"] .accordion-icon,
+[aria-expanded="true"] #drinksAccordionIcon,
+[aria-expanded="true"] #walkingAccordionIcon {
+  transform: rotate(180deg);
+}
+
+/* =========================================================
+   モーダル開閉・ボタンマイクロインタラクション
+   ========================================================= */
+.modal-overlay {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.is-open {
+  opacity: 1;
+}
+
+.modal-dialog {
+  opacity: 0;
+  transform: translateY(14px) scale(0.975);
+  transition:
+    opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.modal-overlay.is-open .modal-dialog {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.open-menu-btn__icon {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.open-menu-btn:hover .open-menu-btn__icon {
+  transform: rotate(90deg);
+}
+
+/* =========================================================
+   グローバルナビゲーション リンク下線アニメーション
+   ========================================================= */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  left: 0;
+  height: 1.5px;
+  background-color: var(--color-vermillion);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link::after,
+  .accordion-panel,
+  .accordion-panel.is-open,
+  .accordion-panel-inner > *,
+  .accordion-icon,
+  #drinksAccordionIcon,
+  #walkingAccordionIcon,
+  .modal-overlay,
+  .modal-dialog,
+  .open-menu-btn__icon {
+    transition: none;
+  }
+
+  .modal-dialog {
+    transform: none;
+  }
 }

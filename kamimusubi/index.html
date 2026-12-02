@@ -169,7 +169,7 @@
       },
     };
   </script>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20260401" />
 </head>
 <body class="washi-ivory text-[#514039]">
   <!-- 共通SVGシンボル定義 -->
@@ -195,32 +195,39 @@
   <!-- =========================================================
        グローバルナビゲーション
        ========================================================= -->
-  <header class="sticky top-0 z-30 bg-[#FAF8F3]/95 backdrop-blur-md border-b border-[#E9DCCB]">
-    <nav aria-label="メインナビゲーション" class="max-w-5xl mx-auto px-4 sm:px-6 md:px-10 py-2.5 flex items-center justify-between gap-3">
+  <header class="sticky top-0 z-30 bg-[#FAF8F3]/95 backdrop-blur-md border-b border-[#E9DCCB] px-4 md:px-6">
+    <nav aria-label="メインナビゲーション" class="max-w-[1080px] w-full mx-auto py-2.5 flex items-center justify-between gap-4">
       <a
         href="#hero"
         aria-label="居酒屋 神結 トップへ"
-        class="inline-flex items-center min-h-[44px] min-w-[44px] shrink-0 group"
+        class="inline-flex items-center gap-1.5 min-h-[44px] min-w-[44px] shrink-0 transition-opacity hover:opacity-80"
       >
-        <span class="font-mincho text-lg sm:text-xl font-medium tracking-[0.22em] -mr-[0.22em] text-[#514039] transition-opacity group-hover:opacity-80">
-          神結
-        </span>
-        <svg class="w-11 h-9 -ml-1.5 shrink-0 transition-opacity group-hover:opacity-80" viewBox="0 0 202.74 160.83" aria-hidden="true" focusable="false">
-          <use href="#kamimusubi-logo4"></use>
-        </svg>
+        <img
+          src="logo/logo_yoko-blown.svg"
+          alt="居酒屋 神結"
+          class="block h-7 sm:h-8 w-auto object-contain"
+          decoding="async"
+        />
+        <img
+          src="logo/icon_kamimusubi_darkbrown_bold.svg"
+          alt=""
+          aria-hidden="true"
+          class="block h-10 sm:h-11 w-auto object-contain -translate-y-[1px]"
+          decoding="async"
+        />
       </a>
 
-      <div class="hidden md:flex items-center gap-6 text-sm font-medium tracking-wider text-[#514039]">
-        <a href="#greeting" class="min-h-[44px] inline-flex items-center px-1 hover:text-[#A65E50] transition font-mincho">
+      <div class="hidden md:flex items-center md:gap-8 lg:gap-12 text-sm font-medium tracking-[0.18em] text-[#514039]">
+        <a href="#greeting" class="nav-link min-h-[44px] inline-flex items-center px-1.5 hover:text-[#A65E50] transition font-mincho">
           ご挨拶
         </a>
-        <a href="#dishes" class="min-h-[44px] inline-flex items-center px-1 hover:text-[#A65E50] transition font-mincho">
+        <a href="#dishes" class="nav-link min-h-[44px] inline-flex items-center px-1.5 hover:text-[#A65E50] transition font-mincho">
           酒と料理
         </a>
-        <a href="#course" class="min-h-[44px] inline-flex items-center px-1 hover:text-[#A65E50] transition font-mincho">
+        <a href="#course" class="nav-link min-h-[44px] inline-flex items-center px-1.5 hover:text-[#A65E50] transition font-mincho">
           宴会コース
         </a>
-        <a href="#access" class="min-h-[44px] inline-flex items-center px-1 hover:text-[#A65E50] transition font-mincho">
+        <a href="#access" class="nav-link min-h-[44px] inline-flex items-center px-1.5 hover:text-[#A65E50] transition font-mincho">
           店舗案内
         </a>
       </div>
@@ -353,7 +360,8 @@
          SECTION 02: ご挨拶
          ========================================================= -->
     <section class="greeting-section" id="greeting">
-      <div class="greeting-card">
+      <div class="greeting-card-frame layered-card layered-card--tl-br layered-card--vermillion washi-torn-stack">
+        <div class="greeting-card washi-torn-bottom washi-torn--1">
         <div class="section-heading-row greeting-header">
           <svg class="section-heading-watermark" viewBox="0 0 202.74 160.83" aria-hidden="true" focusable="false">
             <use href="#kamimusubi-logo4"></use>
@@ -422,6 +430,7 @@
         </div>
 
         <hr class="greeting-divider bottom" />
+        </div>
       </div>
     </section>
 
@@ -446,13 +455,8 @@
         </div>
 
         <!-- ブロック①【料理】 -->
-        <div class="mt-10 sm:mt-12 md:mt-14 relative">
-          <div
-            aria-hidden="true"
-            class="dishes-backplate hidden md:block absolute -right-4 -top-5 w-[86%] h-[92%] rounded-[2px] border border-[#B99A63]/45 bg-[#FAF8F3]/75"
-          ></div>
-
-          <div class="relative z-10 md:w-[94%] washi-beige rounded-[2px] border border-[#B99A63]/40 p-4 sm:p-6 md:p-10">
+        <div class="mt-10 sm:mt-12 md:mt-14 layered-card layered-card--tr-bl layered-card--gold washi-torn-stack md:w-[94%]">
+          <div class="relative z-10 washi-beige washi-torn-bottom washi-torn--2 rounded-[2px] border border-[#B99A63]/40 p-4 sm:p-6 md:p-10">
             <div class="max-w-3xl mb-8 sm:mb-10">
               <div class="w-fit max-w-full">
                 <h3 class="font-mincho text-lg sm:text-xl md:text-2xl font-bold text-[#514039] tracking-[0.12em] leading-snug">
@@ -555,17 +559,8 @@
         </div>
 
         <!-- ブロック②【酒】 -->
-        <div class="mt-14 sm:mt-18 md:mt-24 relative">
-          <div
-            aria-hidden="true"
-            class="dishes-backplate washi-olive hidden md:block absolute left-6 right-0 -bottom-5 h-6"
-          ></div>
-          <div
-            aria-hidden="true"
-            class="dishes-backplate hidden md:block absolute left-0 -top-3 w-[70%] h-16 border border-[#68785B]/35 bg-[#FAF8F3]/80"
-          ></div>
-
-          <div class="relative z-10 md:mr-6 washi-beige rounded-[2px] border border-[#B99A63]/45 p-4 sm:p-6 md:p-10">
+        <div class="mt-14 sm:mt-18 md:mt-24 layered-card layered-card--tl-br layered-card--olive washi-torn-stack md:mr-6">
+          <div class="relative z-10 washi-beige washi-torn-bottom washi-torn--3 rounded-[2px] border border-[#B99A63]/45 p-4 sm:p-6 md:p-10">
             <div class="max-w-3xl mb-8 sm:mb-10">
               <div class="w-fit max-w-full">
                 <h3 class="font-mincho text-lg sm:text-xl md:text-2xl font-bold text-[#514039] tracking-[0.12em] leading-snug">
@@ -718,9 +713,9 @@
             <button
               type="button"
               data-open-carousel="0"
-              class="inline-flex items-center justify-center gap-2.5 min-h-[44px] px-7 sm:px-8 py-3 rounded-[4px] bg-[#68785B] text-[#FAF8F3] font-mincho text-sm md:text-base font-semibold tracking-[0.16em] hover:opacity-90 active:scale-[0.99] transition"
+              class="open-menu-btn inline-flex items-center justify-center gap-2.5 min-h-[44px] px-7 sm:px-8 py-3 rounded-[4px] bg-[#68785B] text-[#FAF8F3] font-mincho text-sm md:text-base font-semibold tracking-[0.16em] hover:opacity-90 active:scale-[0.99] transition"
             >
-              <span class="font-jost text-lg leading-none" aria-hidden="true">＋</span>
+              <span class="open-menu-btn__icon font-jost text-lg leading-none" aria-hidden="true">＋</span>
               <span>もっとお品書きをみる</span>
             </button>
           </div>
@@ -758,9 +753,11 @@
               <article class="bg-[#E9DCCB]/95 rounded-[2px] border border-[#B99A63]/65 p-4 md:p-5 flex flex-col justify-between min-w-0">
                 <div class="flex flex-col flex-1">
                   <div class="bg-[#FAF8F3] p-2 rounded-[2px] border border-[#B99A63]/45 shrink-0">
-                    <div class="asset-box blur-backdrop-box aspect-[4/3]">
-                      <img src="img/course1-3×4.png" alt="わいわい満喫コース全7品のお料理盛り合わせ" class="asset-img" loading="lazy" decoding="async" />
-                    </div>
+                    <button type="button" data-course-index="0" aria-label="わいわい満喫コース の写真を拡大表示" class="course-photo-trigger collage-trigger block w-full text-left">
+                      <div class="asset-box blur-backdrop-box aspect-[4/3]">
+                        <img src="img/course1-3×4.png" alt="わいわい満喫コース全7品のお料理盛り合わせ" class="asset-img" loading="lazy" decoding="async" />
+                      </div>
+                    </button>
                   </div>
 
                   <div data-equal-target class="mt-4 pt-3 border-b border-[#514039]/15 pb-3.5">
@@ -803,9 +800,11 @@
 
                 <div class="flex flex-col flex-1">
                   <div class="bg-[#FAF8F3] p-2 rounded-[2px] border border-[#B99A63]/45 shrink-0">
-                    <div class="asset-box blur-backdrop-box aspect-[4/3]">
-                      <img src="img/course2-3×4.png" alt="よくばり満足コース全8品のお料理盛り合わせ" class="asset-img" loading="lazy" decoding="async" />
-                    </div>
+                    <button type="button" data-course-index="1" aria-label="よくばり満足コース の写真を拡大表示" class="course-photo-trigger collage-trigger block w-full text-left">
+                      <div class="asset-box blur-backdrop-box aspect-[4/3]">
+                        <img src="img/course2-3×4.png" alt="よくばり満足コース全8品のお料理盛り合わせ" class="asset-img" loading="lazy" decoding="async" />
+                      </div>
+                    </button>
                   </div>
 
                   <div data-equal-target class="mt-4 pt-3 border-b border-[#514039]/15 pb-3.5">
@@ -833,14 +832,20 @@
                       <li class="flex items-start gap-2"><span class="font-jost text-xs text-[#786832] font-semibold">03.</span><span>お野菜のナムル</span></li>
                       <li class="flex items-start gap-2"><span class="font-jost text-xs text-[#786832] font-semibold">04.</span><span>手羽中甘辛揚げ</span></li>
                       <li class="flex items-start gap-2"><span class="font-jost text-xs text-[#786832] font-semibold">05.</span><span>ポテトフライ</span></li>
-                      <li class="course-featured flex items-start gap-2">
+                      <li class="course-featured !mt-2 !p-3 flex items-start gap-2">
                         <span class="font-jost text-xs text-[#A65E50] font-bold shrink-0">06.</span>
-                        <div>
-                          <strong class="font-semibold text-[#A65E50]">選べる一品</strong>
-                          <span class="block text-xs text-[#514039]/90">サバの和風マリネ ／ 若鶏のフリッター チリソース炒め</span>
+                        <div class="min-w-0">
+                          <div class="flex flex-wrap items-center gap-1.5">
+                            <strong class="font-semibold text-[#A65E50]">選べる一品</strong>
+                            <span class="inline-block px-1.5 py-0.5 rounded-[2px] bg-[#A65E50]/10 text-[#A65E50] text-[10px] font-medium leading-none">2種から1品選択</span>
+                          </div>
+                          <ul class="mt-1 space-y-0.5 text-xs text-[#514039]/90">
+                            <li>・サバの和風マリネ</li>
+                            <li>・若鶏のフリッター チリソース炒め</li>
+                          </ul>
                         </div>
                       </li>
-                      <li class="flex items-start gap-2"><span class="font-jost text-xs text-[#786832] font-semibold">07.</span><span>チャーハン または 海鮮焼きそば</span></li>
+                      <li class="!mt-2 flex items-start gap-2"><span class="font-jost text-xs text-[#786832] font-semibold">07.</span><span>チャーハン または 海鮮焼きそば</span></li>
                       <li class="flex items-start gap-2"><span class="font-jost text-xs text-[#786832] font-semibold">08.</span><span>〆のスープ</span></li>
                     </ol>
                   </div>
@@ -851,9 +856,11 @@
               <article class="bg-[#E9DCCB]/95 rounded-[2px] border border-[#B99A63]/65 p-4 md:p-5 flex flex-col justify-between min-w-0">
                 <div class="flex flex-col flex-1">
                   <div class="bg-[#FAF8F3] p-2 rounded-[2px] border border-[#B99A63]/45 shrink-0">
-                    <div class="asset-box blur-backdrop-box aspect-[4/3]">
-                      <img src="img/course3-3×4.png" alt="神結おすすめ贅沢コース全9品のお料理盛り合わせ" class="asset-img" loading="lazy" decoding="async" />
-                    </div>
+                    <button type="button" data-course-index="2" aria-label="神結おすすめ贅沢コース の写真を拡大表示" class="course-photo-trigger collage-trigger block w-full text-left">
+                      <div class="asset-box blur-backdrop-box aspect-[4/3]">
+                        <img src="img/course3-3×4.png" alt="神結おすすめ贅沢コース全9品のお料理盛り合わせ" class="asset-img" loading="lazy" decoding="async" />
+                      </div>
+                    </button>
                   </div>
 
                   <div data-equal-target class="mt-4 pt-3 border-b border-[#514039]/15 pb-3.5">
@@ -881,22 +888,26 @@
                       <li class="flex items-start gap-2"><span class="font-jost text-xs text-[#786832] font-semibold">03.</span><span>お野菜のナムル</span></li>
                       <li class="flex items-start gap-2"><span class="font-jost text-xs text-[#786832] font-semibold">04.</span><span>手羽中甘辛揚げ</span></li>
                       <li class="flex items-start gap-2"><span class="font-jost text-xs text-[#786832] font-semibold">05.</span><span>ポテトフライ</span></li>
-                      <li class="course-featured">
-                        <div class="space-y-2">
-                          <div class="flex items-start gap-2">
-                            <span class="font-jost text-xs text-[#A65E50] font-bold shrink-0">06.</span>
-                            <span>
-                              <strong class="font-semibold text-[#A65E50]">選べる一品</strong>
-                              <span class="block text-xs text-[#514039]/90">サバの和風マリネ ／ 若鶏のフリッター チリソース炒め</span>
-                            </span>
+                      <li class="course-featured !mt-2 !p-3 flex items-start gap-2">
+                        <span class="font-jost text-xs text-[#A65E50] font-bold shrink-0">06.</span>
+                        <div class="min-w-0">
+                          <div class="flex flex-wrap items-center gap-1.5">
+                            <strong class="font-semibold text-[#A65E50]">選べる一品</strong>
+                            <span class="inline-block px-1.5 py-0.5 rounded-[2px] bg-[#A65E50]/10 text-[#A65E50] text-[10px] font-medium leading-none">2種から1品選択</span>
                           </div>
-                          <div class="flex items-start gap-2">
-                            <span class="font-jost text-xs text-[#A65E50] font-bold shrink-0">07.</span>
-                            <strong class="font-semibold text-[#A65E50]">ピリ辛ジャージャーpizza</strong>
-                          </div>
+                          <ul class="mt-1 space-y-0.5 text-xs text-[#514039]/90">
+                            <li>・サバの和風マリネ</li>
+                            <li>・若鶏のフリッター チリソース炒め</li>
+                          </ul>
                         </div>
                       </li>
-                      <li class="flex items-start gap-2"><span class="font-jost text-xs text-[#786832] font-semibold">08.</span><span>チャーハン または 海鮮焼きそば</span></li>
+                      <li class="course-featured !mt-2 !p-3 !border-l-[#B99A63] flex items-start gap-2">
+                        <span class="font-jost text-xs text-[#786832] font-bold shrink-0">07.</span>
+                        <div class="min-w-0">
+                          <strong class="font-semibold text-[#786832]">ピリ辛ジャージャーpizza</strong>
+                        </div>
+                      </li>
+                      <li class="!mt-2 flex items-start gap-2"><span class="font-jost text-xs text-[#786832] font-semibold">08.</span><span>チャーハン または 海鮮焼きそば</span></li>
                       <li class="flex items-start gap-2"><span class="font-jost text-xs text-[#786832] font-semibold">09.</span><span>〆のスープ</span></li>
                     </ol>
                   </div>
@@ -933,37 +944,41 @@
                 class="w-full min-h-[44px] px-2 flex items-center justify-between gap-3 text-left font-mincho text-xs sm:text-sm font-bold text-[#514039] rounded-[2px] hover:bg-[#FAF8F3]/60 transition cursor-pointer"
               >
                 <span>飲み放題対象ドリンクを見る（生ビール・サワー・焼酎・ソフトドリンクほか）</span>
-                <span id="drinksAccordionIcon" class="font-sans text-sm font-bold text-[#A65E50] shrink-0" aria-hidden="true">↓</span>
+                <span id="drinksAccordionIcon" class="accordion-icon font-sans text-sm font-bold text-[#A65E50] shrink-0" aria-hidden="true">↓</span>
               </button>
-              <div id="drinksAccordionPanel" class="hidden mt-2 bg-[#FAF8F3]/85 border border-[#B99A63]/35 rounded-[2px] p-4 sm:p-5">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 font-sans text-xs sm:text-[13px] text-[#514039]">
-                  <div class="border-b border-[#514039]/15 pb-3">
-                    <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">ビール</h4>
-                    <p>ザ・モルツ</p>
-                  </div>
-                  <div class="border-b border-[#514039]/15 pb-3">
-                    <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">ハイボール</h4>
-                    <p>角ハイボール、ジムビーム ハイボール</p>
-                  </div>
-                  <div class="border-b border-[#514039]/15 pb-3">
-                    <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">サワー・お茶ハイ</h4>
-                    <p class="leading-relaxed">レモンサワー、グレープフルーツサワー、ゆずサワー、白桃サワー、巨峰サワー、カシスサワー、アセロラサワー、りんごサワー、マンゴーサワー、あんずサワー、烏龍ハイ、緑茶ハイ、紅茶ハイ、アセロラハイ</p>
-                  </div>
-                  <div class="border-b border-[#514039]/15 pb-3">
-                    <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">焼酎</h4>
-                    <p>焼酎（ロック・水割）</p>
-                  </div>
-                  <div class="border-b border-[#514039]/15 pb-3">
-                    <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">ワイン</h4>
-                    <p>ワイン（赤・白）</p>
-                  </div>
-                  <div class="border-b border-[#514039]/15 pb-3">
-                    <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">カクテル</h4>
-                    <p class="leading-relaxed">カシスソーダ、カシスオレンジ、カシスグレープフルーツ、カシスウーロン、ファジーネーブル、ピーチフィズ、アセロラピーチ、カンパリオレンジ、ジンライム、アセロラウォッカ、ライチオレンジ、ライチグレープフルーツ</p>
-                  </div>
-                  <div class="sm:col-span-2 pt-0.5">
-                    <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">ソフトドリンク</h4>
-                    <p class="leading-relaxed">ウーロン茶、オレンジ、グレープフルーツ、カシス、アセロラ、マンゴー、アイスティー</p>
+              <div id="drinksAccordionPanel" class="accordion-panel" aria-hidden="true">
+                <div class="accordion-panel-inner">
+                  <div class="mt-2 bg-[#FAF8F3]/85 border border-[#B99A63]/35 rounded-[2px] p-4 sm:p-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 font-sans text-xs sm:text-[13px] text-[#514039]">
+                      <div class="border-b border-[#514039]/15 pb-3">
+                        <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">ビール</h4>
+                        <p>ザ・モルツ</p>
+                      </div>
+                      <div class="border-b border-[#514039]/15 pb-3">
+                        <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">ハイボール</h4>
+                        <p>角ハイボール、ジムビーム ハイボール</p>
+                      </div>
+                      <div class="border-b border-[#514039]/15 pb-3">
+                        <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">サワー・お茶ハイ</h4>
+                        <p class="leading-relaxed">レモンサワー、グレープフルーツサワー、ゆずサワー、白桃サワー、巨峰サワー、カシスサワー、アセロラサワー、りんごサワー、マンゴーサワー、あんずサワー、烏龍ハイ、緑茶ハイ、紅茶ハイ、アセロラハイ</p>
+                      </div>
+                      <div class="border-b border-[#514039]/15 pb-3">
+                        <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">焼酎</h4>
+                        <p>焼酎（ロック・水割）</p>
+                      </div>
+                      <div class="border-b border-[#514039]/15 pb-3">
+                        <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">ワイン</h4>
+                        <p>ワイン（赤・白）</p>
+                      </div>
+                      <div class="border-b border-[#514039]/15 pb-3">
+                        <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">カクテル</h4>
+                        <p class="leading-relaxed">カシスソーダ、カシスオレンジ、カシスグレープフルーツ、カシスウーロン、ファジーネーブル、ピーチフィズ、アセロラピーチ、カンパリオレンジ、ジンライム、アセロラウォッカ、ライチオレンジ、ライチグレープフルーツ</p>
+                      </div>
+                      <div class="sm:col-span-2 pt-0.5">
+                        <h4 class="font-mincho font-bold text-[#514039] border-b border-[#B99A63]/60 pb-1 mb-2">ソフトドリンク</h4>
+                        <p class="leading-relaxed">ウーロン茶、オレンジ、グレープフルーツ、カシス、アセロラ、マンゴー、アイスティー</p>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1137,7 +1152,7 @@
                 </span>
                 <span
                   id="walkingAccordionIcon"
-                  class="font-sans text-sm font-bold text-[#A65E50] shrink-0"
+                  class="accordion-icon font-sans text-sm font-bold text-[#A65E50] shrink-0"
                   aria-hidden="true"
                 >
                   ↓
@@ -1146,14 +1161,24 @@
 
               <div
                 id="walkingAccordionPanel"
-                class="hidden border-t border-[#B99A63]/45 bg-[#FAF8F3]/90 p-4 sm:p-6 space-y-5"
+                class="accordion-panel"
+                aria-hidden="true"
               >
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                <div class="accordion-panel-inner">
+                  <div class="border-t border-[#B99A63]/45 bg-[#FAF8F3]/90 p-4 sm:p-6 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                   <!-- ① -->
                   <div class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/45 p-3">
-                    <div class="asset-box blur-backdrop-box aspect-[4/3] mb-2.5">
-                      <img src="img/accesss1.png" alt="鶴間駅改札を出て東口案内表示へ進む様子" class="asset-img" loading="lazy" decoding="async" />
-                    </div>
+                    <button
+                      type="button"
+                      data-access-index="0"
+                      aria-label="① 東口から出る の写真を拡大表示"
+                      class="access-photo-trigger collage-trigger block w-full text-left mb-2.5"
+                    >
+                      <div class="asset-box blur-backdrop-box aspect-[4/3]">
+                        <img src="img/accesss1.png" alt="鶴間駅改札を出て東口案内表示へ進む様子" class="asset-img" loading="lazy" decoding="async" />
+                      </div>
+                    </button>
                     <h4 class="font-mincho text-sm font-bold text-[#514039]">
                       ① 東口から出る
                     </h4>
@@ -1164,9 +1189,16 @@
 
                   <!-- ② -->
                   <div class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/45 p-3">
-                    <div class="asset-box blur-backdrop-box aspect-[4/3] mb-2.5">
-                      <img src="img/accesss2.png" alt="駅構内通路を右へ曲がり出口方面へ進む様子" class="asset-img" loading="lazy" decoding="async" />
-                    </div>
+                    <button
+                      type="button"
+                      data-access-index="1"
+                      aria-label="② 右を曲がる の写真を拡大表示"
+                      class="access-photo-trigger collage-trigger block w-full text-left mb-2.5"
+                    >
+                      <div class="asset-box blur-backdrop-box aspect-[4/3]">
+                        <img src="img/accesss2.png" alt="駅構内通路を右へ曲がり出口方面へ進む様子" class="asset-img" loading="lazy" decoding="async" />
+                      </div>
+                    </button>
                     <h4 class="font-mincho text-sm font-bold text-[#514039]">
                       ② 右を曲がる
                     </h4>
@@ -1177,9 +1209,16 @@
 
                   <!-- ③ -->
                   <div class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/45 p-3">
-                    <div class="asset-box blur-backdrop-box aspect-[4/3] mb-2.5">
-                      <img src="img/access3.png" alt="30km制限標識付近の歩道から交差点を左へ曲がる目印" class="asset-img" loading="lazy" decoding="async" />
-                    </div>
+                    <button
+                      type="button"
+                      data-access-index="2"
+                      aria-label="③ 交差点を左へ の写真を拡大表示"
+                      class="access-photo-trigger collage-trigger block w-full text-left mb-2.5"
+                    >
+                      <div class="asset-box blur-backdrop-box aspect-[4/3]">
+                        <img src="img/access3.png" alt="30km制限標識付近の歩道から交差点を左へ曲がる目印" class="asset-img" loading="lazy" decoding="async" />
+                      </div>
+                    </button>
                     <h4 class="font-mincho text-sm font-bold text-[#514039]">
                       ③ 交差点を左へ
                     </h4>
@@ -1190,9 +1229,16 @@
 
                   <!-- ④ -->
                   <div class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/45 p-3">
-                    <div class="asset-box blur-backdrop-box aspect-[4/3] mb-2.5">
-                      <img src="img/access4.png" alt="ローソンの看板が見える歩道を直進するルート" class="asset-img" loading="lazy" decoding="async" />
-                    </div>
+                    <button
+                      type="button"
+                      data-access-index="3"
+                      aria-label="④ 直進する の写真を拡大表示"
+                      class="access-photo-trigger collage-trigger block w-full text-left mb-2.5"
+                    >
+                      <div class="asset-box blur-backdrop-box aspect-[4/3]">
+                        <img src="img/access4.png" alt="ローソンの看板が見える歩道を直進するルート" class="asset-img" loading="lazy" decoding="async" />
+                      </div>
+                    </button>
                     <h4 class="font-mincho text-sm font-bold text-[#514039]">
                       ④ 直進する
                     </h4>
@@ -1203,9 +1249,16 @@
 
                   <!-- ⑤ -->
                   <div class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/45 p-3">
-                    <div class="asset-box blur-backdrop-box aspect-[4/3] mb-2.5">
-                      <img src="img/access5.png" alt="そのまま通りに沿って直進する歩道の風景" class="asset-img" loading="lazy" decoding="async" />
-                    </div>
+                    <button
+                      type="button"
+                      data-access-index="4"
+                      aria-label="⑤ 直進する の写真を拡大表示"
+                      class="access-photo-trigger collage-trigger block w-full text-left mb-2.5"
+                    >
+                      <div class="asset-box blur-backdrop-box aspect-[4/3]">
+                        <img src="img/access5.png" alt="そのまま通りに沿って直進する歩道の風景" class="asset-img" loading="lazy" decoding="async" />
+                      </div>
+                    </button>
                     <h4 class="font-mincho text-sm font-bold text-[#514039]">
                       ⑤ 直進する
                     </h4>
@@ -1216,15 +1269,24 @@
 
                   <!-- ⑥ -->
                   <div class="bg-[#FAF8F3] rounded-[2px] border border-[#B99A63]/45 p-3">
-                    <div class="asset-box blur-backdrop-box aspect-[4/3] mb-2.5">
-                      <img src="img/access6.png" alt="神結の垂れ幕が目印の居酒屋 神結の店舗入り口" class="asset-img" loading="lazy" decoding="async" />
-                    </div>
+                    <button
+                      type="button"
+                      data-access-index="5"
+                      aria-label="⑥ 到着 の写真を拡大表示"
+                      class="access-photo-trigger collage-trigger block w-full text-left mb-2.5"
+                    >
+                      <div class="asset-box blur-backdrop-box aspect-[4/3]">
+                        <img src="img/access6.png" alt="神結の垂れ幕が目印の居酒屋 神結の店舗入り口" class="asset-img" loading="lazy" decoding="async" />
+                      </div>
+                    </button>
                     <h4 class="font-mincho text-sm font-bold text-[#514039]">
                       ⑥ 到着
                     </h4>
                     <p class="font-sans text-xs text-[#514039]/90 leading-relaxed mt-1">
                       「神結」の垂れ幕と入り口が見えたら到着です。道に迷われた際はお気軽にお電話（080-6843-1212）ください。
                     </p>
+                  </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1395,12 +1457,12 @@
   <!-- 神結をシェアする：共有リンクポップアップ -->
   <div
     id="inviteShareModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#514039]/55 backdrop-blur-[2px] p-4"
+    class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-[#514039]/55 backdrop-blur-[2px] p-4"
     role="dialog"
     aria-modal="true"
     aria-labelledby="inviteModalTitle"
   >
-    <div class="w-full max-w-md rounded-[2px] bg-[#FAF8F3] border border-[#B99A63]/70 p-5 sm:p-6 text-[#514039]">
+    <div class="modal-dialog w-full max-w-md rounded-[2px] bg-[#FAF8F3] border border-[#B99A63]/70 p-5 sm:p-6 text-[#514039]">
       <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#514039]/15">
         <h2 id="inviteModalTitle" class="font-mincho text-base sm:text-lg font-bold tracking-wider">
           神結をシェアする
@@ -1426,9 +1488,9 @@
           href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fkami-musubi.com%2F"
           target="_blank"
           rel="noopener noreferrer"
-          class="min-h-[44px] flex items-center justify-center py-2.5 px-1.5 rounded-[4px] bg-[#E9DCCB]/80 border border-[#B99A63]/50 text-center font-sans text-xs font-semibold leading-tight text-[#514039] hover:bg-[#E9DCCB] transition"
+          class="min-h-[44px] flex items-center justify-center py-2.5 px-2 rounded-[4px] bg-[#E9DCCB]/80 border border-[#B99A63]/50 text-center font-sans text-xs font-semibold text-[#514039] hover:bg-[#E9DCCB] transition"
         >
-          Facebookで共有する
+          Facebookで共有
         </a>
         <a
           id="shareXLink"
@@ -1483,11 +1545,11 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="carouselModalTitle"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#514039]/75 backdrop-blur-sm p-3 sm:p-6"
+    class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-[#514039]/75 backdrop-blur-sm p-3 sm:p-6"
   >
     <div
       id="menuCarouselDialog"
-      class="washi-ivory w-full max-w-5xl rounded-[2px] border-2 border-[#B99A63] overflow-hidden flex flex-col max-h-[92vh]"
+      class="modal-dialog washi-ivory w-full max-w-5xl rounded-[2px] border-2 border-[#B99A63] overflow-hidden flex flex-col max-h-[92vh]"
     >
       <div class="bg-[#E9DCCB]/85 border-b border-[#B99A63]/45 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
@@ -1508,7 +1570,25 @@
             aria-label="お品書き一覧を開く"
             class="menu-index-toggle font-mincho"
           >
-            ≡ 一覧
+            <svg
+              class="menu-index-toggle__icon"
+              viewBox="0 0 18 18"
+              width="15"
+              height="15"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <g class="icon-bars" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <line x1="2.5" y1="4.5" x2="15.5" y2="4.5" />
+                <line x1="2.5" y1="9" x2="15.5" y2="9" />
+                <line x1="2.5" y1="13.5" x2="15.5" y2="13.5" />
+              </g>
+              <g class="icon-close" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <line x1="4" y1="4" x2="14" y2="14" />
+                <line x1="14" y1="4" x2="4" y2="14" />
+              </g>
+            </svg>
+            <span class="menu-index-toggle__label">一覧</span>
           </button>
           <button
             type="button"
@@ -1531,6 +1611,9 @@
         >
           <div class="menu-index-panel">
             <h3 class="menu-index-title font-mincho">お品書き一覧</h3>
+            <p class="menu-index-note font-sans">
+              苦手な食材やお好みのご相談も気軽にどうぞ。<span class="block sm:inline">※掲載のないお料理や、その日の仕入れによる日替わりのおすすめ品もご用意しています。気になるメニューはお気軽にスタッフまでお声がけください。</span>
+            </p>
             <div id="menuIndexList" class="menu-index-groups"></div>
           </div>
         </div>
@@ -1590,6 +1673,174 @@
             ※写真帖に掲載のないお料理や、その日の仕入れによる日替わりのおすすめ品もご用意しています。気になるメニューはお気軽にスタッフまでお声がけください。
           </p>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       鶴間駅からの行き方 案内（スライドショーモーダル）
+       ========================================================= -->
+  <div
+    id="accessCarouselModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="accessModalTitle"
+    class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-[#514039]/75 backdrop-blur-sm p-3 sm:p-6"
+  >
+    <div
+      id="accessCarouselDialog"
+      class="modal-dialog washi-ivory w-full max-w-4xl rounded-[2px] border-2 border-[#B99A63] overflow-hidden flex flex-col max-h-[92vh]"
+    >
+      <div class="bg-[#E9DCCB]/85 border-b border-[#B99A63]/45 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <h2 id="accessModalTitle" class="font-mincho text-base sm:text-xl font-bold text-[#514039]">
+            鶴間駅からの行き方 案内
+          </h2>
+          <span id="accessSlideCounter" class="font-jost text-xs sm:text-sm font-semibold text-[#A65E50] shrink-0">
+            1 / 6
+          </span>
+        </div>
+
+        <button
+          type="button"
+          id="closeAccessModalBtn"
+          aria-label="行き方案内ポップアップを閉じる"
+          class="w-11 h-11 rounded-full bg-[#514039] text-[#FAF8F3] flex items-center justify-center hover:bg-[#A65E50] transition text-base font-jost shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="relative p-3 sm:p-6 overflow-y-auto flex-1">
+        <div class="relative bg-[#E9DCCB]/25 rounded-[2px] border border-[#B99A63]/20 p-3 sm:p-6">
+          <div id="accessCarouselStage" class="carousel-stage">
+            <button
+              type="button"
+              data-access-step="-1"
+              aria-label="前の案内へ"
+              class="carousel-nav-button carousel-prev w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#FAF8F3] text-[#514039] border border-[#B99A63] flex items-center justify-center hover:bg-[#514039] hover:text-[#FAF8F3] transition font-jost text-lg"
+            >
+              ‹
+            </button>
+
+            <!-- 行き方スライド画像表示枠 -->
+            <div class="asset-box blur-backdrop-box access-carousel-main-box flex-1 w-full min-w-0 relative aspect-[4/3] sm:aspect-[16/10]">
+              <img
+                id="accessCarouselImage"
+                alt=""
+                class="asset-img transition-opacity duration-300"
+              />
+            </div>
+
+            <button
+              type="button"
+              data-access-step="1"
+              aria-label="次の案内へ"
+              class="carousel-nav-button carousel-next w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#FAF8F3] text-[#514039] border border-[#B99A63] flex items-center justify-center hover:bg-[#514039] hover:text-[#FAF8F3] transition font-jost text-lg"
+            >
+              ›
+            </button>
+          </div>
+
+          <div class="mt-3 sm:mt-4">
+            <h3 id="accessItemTitle" class="font-mincho text-lg sm:text-2xl font-bold text-[#514039] tracking-wider">
+              ① 東口から出る
+            </h3>
+            <p id="accessItemDesc" class="font-sans text-xs sm:text-sm text-[#514039]/90 leading-relaxed mt-1.5">
+              改札を出て、案内表示の「東口（East Exit）」方面へ進みます。
+            </p>
+          </div>
+        </div>
+
+        <div id="accessStepThumbs" class="access-step-thumbs grid grid-cols-3 sm:grid-cols-6 gap-2 mt-3 sm:mt-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       宴会コース（スライドショーモーダル）
+       ========================================================= -->
+  <div
+    id="courseCarouselModal"
+    class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-[#514039]/75 backdrop-blur-sm p-3 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="courseModalTitle"
+  >
+    <div
+      id="courseCarouselDialog"
+      class="modal-dialog washi-ivory w-full max-w-4xl rounded-[2px] border-2 border-[#B99A63] overflow-hidden flex flex-col max-h-[92vh]"
+    >
+      <div class="bg-[#E9DCCB]/85 border-b border-[#B99A63]/45 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <h2 id="courseModalTitle" class="font-mincho text-base sm:text-xl font-bold text-[#514039]">
+            宴会コースのご案内
+          </h2>
+          <span id="courseSlideCounter" class="font-jost text-xs sm:text-sm font-semibold text-[#A65E50] shrink-0">
+            1 / 3
+          </span>
+        </div>
+
+        <button
+          type="button"
+          id="closeCourseModalBtn"
+          aria-label="宴会コースポップアップを閉じる"
+          class="w-11 h-11 rounded-full bg-[#514039] text-[#FAF8F3] flex items-center justify-center hover:bg-[#A65E50] transition text-base font-jost shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="relative p-3 sm:p-6 overflow-y-auto flex-1">
+        <div class="relative bg-[#E9DCCB]/25 rounded-[2px] border border-[#B99A63]/20 p-3 sm:p-6">
+          <div id="courseCarouselStage" class="carousel-stage">
+            <button
+              type="button"
+              data-course-step="-1"
+              aria-label="前のコースへ"
+              class="carousel-nav-button carousel-prev w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#FAF8F3] text-[#514039] border border-[#B99A63] flex items-center justify-center hover:bg-[#514039] hover:text-[#FAF8F3] transition font-jost text-lg"
+            >
+              ‹
+            </button>
+
+            <div class="asset-box blur-backdrop-box access-carousel-main-box flex-1 w-full min-w-0 relative aspect-[4/3] sm:aspect-[16/10]">
+              <img
+                id="courseCarouselImage"
+                alt=""
+                class="asset-img transition-opacity duration-300"
+              />
+            </div>
+
+            <button
+              type="button"
+              data-course-step="1"
+              aria-label="次のコースへ"
+              class="carousel-nav-button carousel-next w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#FAF8F3] text-[#514039] border border-[#B99A63] flex items-center justify-center hover:bg-[#514039] hover:text-[#FAF8F3] transition font-jost text-lg"
+            >
+              ›
+            </button>
+          </div>
+
+          <div class="mt-3 sm:mt-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 id="courseItemTitle" class="font-mincho text-lg sm:text-2xl font-bold text-[#514039] tracking-wider"></h3>
+              <p id="courseItemPrice" class="font-mincho text-sm sm:text-base font-bold text-[#A65E50] shrink-0"></p>
+            </div>
+            <p id="courseItemDesc" class="font-sans text-xs sm:text-sm text-[#514039]/90 leading-relaxed mt-1.5"></p>
+            <div class="mt-4 border-t border-[#B99A63]/35 pt-3.5">
+              <h4 id="courseItemMenuHeading" class="font-mincho text-xs sm:text-sm font-bold text-[#514039] tracking-widest mb-2.5">
+                【お料理内容・全7品】
+              </h4>
+              <div
+                id="courseItemMenuList"
+                class="course-modal-menu-box bg-[#FAF8F3]/90 border border-[#B99A63]/45 rounded-[2px] p-3.5 sm:p-4"
+                aria-labelledby="courseItemMenuHeading"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="courseStepThumbs" class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3 sm:mt-4"></div>
       </div>
     </div>
   </div>

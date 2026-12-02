@@ -10,7 +10,11 @@ const SITE_URL = 'https://kami-musubi.com/';
 const SELECTORS = {
   assetBoxes: '.asset-box',
   menuTriggers: '.collage-trigger[data-menu-id]',
+  accessTriggers: '.access-photo-trigger[data-access-index]',
   menuModal: '#menuCarouselModal',
+  accessModal: '#accessCarouselModal',
+  courseModal: '#courseCarouselModal',
+  courseTriggers: '.course-photo-trigger[data-course-index]',
   inviteModal: '#inviteShareModal',
   equalGroups: '[data-equal-group]',
   focusable: 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
@@ -237,7 +241,115 @@ const MENU_CATEGORY_LABELS = {
   meal: 'ご飯・〆'
 };
 
+// 鶴間駅からの行き方スライドデータ
+const ACCESS_SLIDES = [
+  {
+    img: 'img/accesss1.png',
+    alt: '鶴間駅改札を出て東口案内表示へ進む様子',
+    title: '① 東口から出る',
+    desc: '改札を出て、案内表示の「東口（East Exit）」方面へ進みます。'
+  },
+  {
+    img: 'img/accesss2.png',
+    alt: '駅構内通路を右へ曲がり出口方面へ進む様子',
+    title: '② 右を曲がる',
+    desc: '通路を右へ曲がり、階段や地上出口方面へ進みます。'
+  },
+  {
+    img: 'img/access3.png',
+    alt: '30km制限標識付近の歩道から交差点を左へ曲がる目印',
+    title: '③ 交差点を左へ',
+    desc: '歩道を進み、交差点を左へ曲がります。'
+  },
+  {
+    img: 'img/access4.png',
+    alt: 'ローソンの看板が見える歩道を直進するルート',
+    title: '④ 直進する',
+    desc: 'ローソンの看板などがある通り沿いをそのまま直進します。'
+  },
+  {
+    img: 'img/access5.png',
+    alt: 'そのまま通りに沿って直進する歩道の風景',
+    title: '⑤ 直進する',
+    desc: 'さらにそのまま通りに沿って直進します。'
+  },
+  {
+    img: 'img/access6.png',
+    alt: '神結の垂れ幕が目印の居酒屋 神結の店舗入り口',
+    title: '⑥ 到着',
+    desc: '「神結」の垂れ幕と入り口が見えたら到着です。道に迷われた際はお気軽にお電話（080-6843-1212）ください。'
+  }
+];
+
+// 宴会コーススライドデータ
+const COURSE_SLIDES = [
+  {
+    title: 'わいわい満喫コース',
+    price: '2,500円（税込）・全7品',
+    dishCountLabel: '全7品',
+    img: 'img/course1-3×4.png',
+    alt: 'わいわい満喫コース全7品のお料理盛り合わせ',
+    desc: '気軽な飲み会やお食事会におすすめの定番コース。',
+    menu: [
+      '洋風前菜3点盛り',
+      '和風つきだし',
+      'お野菜のナムル',
+      '手羽中甘辛揚げ',
+      'ポテトフライ',
+      'チャーハン または 海鮮焼きそば',
+      '〆のスープ'
+    ]
+  },
+  {
+    title: 'よくばり満足コース',
+    price: '3,000円（税込）・全8品（★一番人気）',
+    dishCountLabel: '全8品',
+    img: 'img/course2-3×4.png',
+    alt: 'よくばり満足コース全8品のお料理盛り合わせ',
+    desc: '迷ったらこちら。選べるメインの一品が付いた一番人気のコースです。',
+    menu: [
+      '洋風前菜3点盛り',
+      '和風つきだし',
+      'お野菜のナムル',
+      '手羽中甘辛揚げ',
+      'ポテトフライ',
+      {
+        type: 'choice',
+        title: '選べる一品（2種から1品選択）',
+        options: ['サバの和風マリネ', '若鶏のフリッター チリソース炒め']
+      },
+      'チャーハン または 海鮮焼きそば',
+      '〆のスープ'
+    ]
+  },
+  {
+    title: '神結おすすめ贅沢コース',
+    price: '3,500円（税込）・全9品',
+    dishCountLabel: '全9品',
+    img: 'img/course3-3×4.png',
+    alt: '神結おすすめ贅沢コース全9品のお料理盛り合わせ',
+    desc: '選べる一品に特製ピザまで付いた、しっかり食べて飲みたい夜にぴったりのコースです。',
+    menu: [
+      '洋風前菜3点盛り',
+      '和風つきだし',
+      'お野菜のナムル',
+      '手羽中甘辛揚げ',
+      'ポテトフライ',
+      {
+        type: 'choice',
+        title: '選べる一品（2種から1品選択）',
+        options: ['サバの和風マリネ', '若鶏のフリッター チリソース炒め']
+      },
+      { type: 'highlight', title: 'ピリ辛ジャージャーpizza' },
+      'チャーハン または 海鮮焼きそば',
+      '〆のスープ'
+    ]
+  }
+];
+
 let currentSlideIndex = 0;
+let currentAccessIndex = 0;
+let currentCourseIndex = 0;
 let lastFocusedElement = null;
 
 /**
@@ -353,6 +465,8 @@ function initResponsiveAutoAdjust() {
     document.querySelectorAll(SELECTORS.equalGroups).forEach((group) => observer.observe(group));
     const carouselMain = document.querySelector('.carousel-main-box');
     if (carouselMain) observer.observe(carouselMain);
+    const accessCarouselMain = document.querySelector('.access-carousel-main-box');
+    if (accessCarouselMain) observer.observe(accessCarouselMain);
   }
 
   window.addEventListener('resize', scheduleSync, { passive: true });
@@ -368,13 +482,34 @@ function getFocusableElements(container) {
   );
 }
 
+/** OSの視差効果軽減設定が有効かを判定します。 */
+function prefersReducedMotion() {
+  return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
 /** モーダルを開き、フォーカスを移動します。 */
 function openModalElement(modal, focusTarget) {
   if (!modal) return;
+  if (modal._closeTimer) {
+    clearTimeout(modal._closeTimer);
+    modal._closeTimer = null;
+  }
+  if (modal._openRaf) {
+    cancelAnimationFrame(modal._openRaf);
+    modal._openRaf = null;
+  }
+
   lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   modal.classList.remove('hidden');
   modal.classList.add('flex');
   document.body.style.overflow = 'hidden';
+
+  modal._openRaf = requestAnimationFrame(() => {
+    modal._openRaf = requestAnimationFrame(() => {
+      modal._openRaf = null;
+      modal.classList.add('is-open');
+    });
+  });
 
   const target = focusTarget || getFocusableElements(modal)[0];
   if (target) {
@@ -384,15 +519,31 @@ function openModalElement(modal, focusTarget) {
 
 /** モーダルを閉じ、元の要素へフォーカスを復帰します。 */
 function closeModalElement(modal) {
-  if (!modal || modal.classList.contains('hidden')) return;
-  modal.classList.add('hidden');
-  modal.classList.remove('flex');
+  if (!modal || modal.classList.contains('hidden') || modal._closeTimer) return;
+  if (modal._openRaf) {
+    cancelAnimationFrame(modal._openRaf);
+    modal._openRaf = null;
+  }
+
+  modal.classList.remove('is-open');
   document.body.style.overflow = '';
 
   if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
     lastFocusedElement.focus();
   }
   lastFocusedElement = null;
+
+  const finalizeClose = () => {
+    modal._closeTimer = null;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  };
+
+  if (prefersReducedMotion()) {
+    finalizeClose();
+  } else {
+    modal._closeTimer = setTimeout(finalizeClose, 320);
+  }
 }
 
 /** 写真帖モーダルを指定した位置から開きます。 */
@@ -430,7 +581,10 @@ function setMenuIndexOpen(isOpen) {
   overlay.setAttribute('aria-hidden', String(!isOpen));
   toggle.setAttribute('aria-expanded', String(isOpen));
   toggle.setAttribute('aria-label', isOpen ? 'お品書き一覧を閉じる' : 'お品書き一覧を開く');
-  toggle.textContent = isOpen ? '✕ 閉じる' : '≡ 一覧';
+  const label = toggle.querySelector('.menu-index-toggle__label');
+  if (label) {
+    label.textContent = isOpen ? '閉じる' : '一覧';
+  }
   if (isOpen) {
     const currentItem = overlay.querySelector('.menu-index-item.is-current');
     if (currentItem) currentItem.scrollIntoView({ block: 'nearest' });
@@ -559,12 +713,25 @@ function syncCarouselThumbs() {
   });
 
   const currentThumb = thumbsWrap.querySelector('.carousel-thumb.is-current');
-  if (currentThumb) {
-    currentThumb.scrollIntoView({
-      behavior: 'smooth',
-      block: 'nearest',
-      inline: 'nearest'
-    });
+  if (currentThumb && thumbsWrap.clientHeight > 0) {
+    const thumbTop = currentThumb.offsetTop;
+    const thumbBottom = thumbTop + currentThumb.offsetHeight;
+    const viewTop = thumbsWrap.scrollTop;
+    const viewBottom = viewTop + thumbsWrap.clientHeight;
+
+    let targetScrollTop = null;
+    if (thumbTop < viewTop) {
+      targetScrollTop = Math.max(0, thumbTop - 4);
+    } else if (thumbBottom > viewBottom) {
+      targetScrollTop = thumbBottom - thumbsWrap.clientHeight + 4;
+    }
+
+    if (targetScrollTop !== null) {
+      thumbsWrap.scrollTo({
+        top: targetScrollTop,
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+      });
+    }
   }
 }
 
@@ -572,12 +739,15 @@ function syncCarouselThumbs() {
 function stepCarousel(delta) {
   if (!MENU_SLIDES.length) return;
   currentSlideIndex = (currentSlideIndex + delta + MENU_SLIDES.length) % MENU_SLIDES.length;
+  const dialogScrollArea = document.querySelector('#menuCarouselDialog .overflow-y-auto');
+  if (dialogScrollArea && dialogScrollArea.scrollTop > 0) {
+    dialogScrollArea.scrollTop = 0;
+  }
   renderCarouselSlide();
 }
 
-/** 写真帖のタッチ操作でスライドを切り替えます。 */
-function initCarouselSwipe() {
-  const stage = document.querySelector('.carousel-stage');
+/** ステージ要素に水平スワイプ操作をバインドします。 */
+function bindHorizontalSwipe(stage, onStep) {
   if (!stage) return;
 
   let touchStart = null;
@@ -603,12 +773,18 @@ function initCarouselSwipe() {
     const deltaY = touch.clientY - start.y;
     if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
 
-    stepCarousel(deltaX < 0 ? 1 : -1);
+    onStep(deltaX < 0 ? 1 : -1);
   }, { passive: true });
 
   stage.addEventListener('touchcancel', () => {
     touchStart = null;
   }, { passive: true });
+}
+
+/** 写真帖のタッチ操作でスライドを切り替えます。 */
+function initCarouselSwipe() {
+  const stage = document.querySelector('#menuCarouselModal .carousel-stage');
+  bindHorizontalSwipe(stage, stepCarousel);
 }
 
 /** 選択されたサムネイルの位置へ移動します。 */
@@ -669,18 +845,18 @@ function renderCarouselSlide() {
 }
 
 /** 共通アコーディオン開閉初期化 */
-function initAccordion(btnId, panelId, iconId) {
+function initAccordion(btnId, panelId, _iconId) {
   const btn = document.getElementById(btnId);
   const panel = document.getElementById(panelId);
-  const icon = document.getElementById(iconId);
   if (!btn || !panel) return;
 
   btn.addEventListener('click', () => {
-    const isOpen = !panel.classList.contains('hidden');
-    panel.classList.toggle('hidden', isOpen);
-    btn.setAttribute('aria-expanded', String(!isOpen));
-    if (icon) icon.textContent = isOpen ? '↓' : '↑';
-    if (!isOpen) {
+    const isOpen = panel.classList.contains('is-open');
+    const nextOpen = !isOpen;
+    panel.classList.toggle('is-open', nextOpen);
+    btn.setAttribute('aria-expanded', String(nextOpen));
+    panel.setAttribute('aria-hidden', String(!nextOpen));
+    if (nextOpen) {
       requestAnimationFrame(syncAssetBoxes);
     }
   });
@@ -731,6 +907,306 @@ function initMenuCarouselControls() {
   document.querySelectorAll('#carouselCategoryTabs [data-category]').forEach((tab) => {
     tab.addEventListener('click', () => jumpToCategory(tab.dataset.category));
   });
+}
+
+/** 行き方案内ステップ切替ボタン一覧を生成します。 */
+function renderAccessStepThumbs() {
+  const wrap = document.getElementById('accessStepThumbs');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+
+  ACCESS_SLIDES.forEach((slide, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'access-step-thumb';
+    btn.dataset.accessThumbIndex = String(idx);
+    btn.textContent = slide.title;
+    btn.setAttribute('aria-label', `${slide.title} を表示`);
+    btn.addEventListener('click', () => jumpAccessCarousel(idx));
+    wrap.appendChild(btn);
+  });
+}
+
+/** 行き方案内ステップ切替ボタンの選択状態を同期します。 */
+function syncAccessStepThumbs() {
+  const wrap = document.getElementById('accessStepThumbs');
+  if (!wrap) return;
+
+  wrap.querySelectorAll('.access-step-thumb').forEach((btn, idx) => {
+    const isCurrent = idx === currentAccessIndex;
+    btn.classList.toggle('is-current', isCurrent);
+    if (isCurrent) {
+      btn.setAttribute('aria-current', 'true');
+    } else {
+      btn.removeAttribute('aria-current');
+    }
+  });
+}
+
+/** 現在の行き方スライド内容を反映します。 */
+function renderAccessSlide() {
+  const item = ACCESS_SLIDES[currentAccessIndex];
+  if (!item) return;
+
+  const mainImg = document.getElementById('accessCarouselImage');
+  const mainBox = mainImg ? mainImg.closest('.asset-box') : null;
+  const srcVal = (item.img || '').trim();
+
+  if (mainImg) {
+    if (srcVal) {
+      mainImg.setAttribute('src', srcVal);
+    } else {
+      mainImg.removeAttribute('src');
+    }
+    mainImg.alt = item.alt;
+  }
+  if (mainBox && mainImg) {
+    mainBox.classList.toggle('has-image', srcVal !== '');
+    updateBlurBackdropState(mainBox, mainImg, srcVal);
+  }
+
+  const titleEl = document.getElementById('accessItemTitle');
+  const descEl = document.getElementById('accessItemDesc');
+  const counterEl = document.getElementById('accessSlideCounter');
+
+  if (titleEl) titleEl.textContent = item.title;
+  if (descEl) descEl.textContent = item.desc;
+  if (counterEl) counterEl.textContent = `${currentAccessIndex + 1} / ${ACCESS_SLIDES.length}`;
+
+  syncAccessStepThumbs();
+}
+
+/** 行き方案内モーダルを指定インデックスから開きます。 */
+function openAccessCarousel(index = 0) {
+  if (!ACCESS_SLIDES.length) return;
+  currentAccessIndex = Math.max(0, Math.min(index, ACCESS_SLIDES.length - 1));
+
+  const modal = document.querySelector(SELECTORS.accessModal);
+  const closeBtn = document.getElementById('closeAccessModalBtn');
+  openModalElement(modal, closeBtn);
+  renderAccessSlide();
+}
+
+/** 行き方案内モーダルを閉じます。 */
+function closeAccessCarousel() {
+  const modal = document.querySelector(SELECTORS.accessModal);
+  closeModalElement(modal);
+}
+
+/** 行き方スライドを前後に移動します。 */
+function stepAccessCarousel(delta) {
+  if (!ACCESS_SLIDES.length) return;
+  currentAccessIndex = (currentAccessIndex + delta + ACCESS_SLIDES.length) % ACCESS_SLIDES.length;
+  renderAccessSlide();
+}
+
+/** 行き方スライドを指定位置へ移動します。 */
+function jumpAccessCarousel(pos) {
+  if (!Number.isInteger(pos) || pos < 0 || pos >= ACCESS_SLIDES.length) return;
+  currentAccessIndex = pos;
+  renderAccessSlide();
+}
+
+/** 行き方写真トリガー・スライドショーモーダル操作を初期化します。 */
+function initAccessCarouselControls() {
+  document.querySelectorAll(SELECTORS.accessTriggers).forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const idx = Number(trigger.getAttribute('data-access-index')) || 0;
+      openAccessCarousel(idx);
+    });
+  });
+
+  document.querySelectorAll('[data-access-step]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const delta = Number(btn.getAttribute('data-access-step')) || 0;
+      if (delta !== 0) stepAccessCarousel(delta);
+    });
+  });
+
+  const modal = document.querySelector(SELECTORS.accessModal);
+  const closeBtn = document.getElementById('closeAccessModalBtn');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeAccessCarousel);
+  }
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeAccessCarousel();
+    });
+  }
+
+  const stage = document.getElementById('accessCarouselStage');
+  bindHorizontalSwipe(stage, stepAccessCarousel);
+}
+
+/** 宴会コース切替ボタン一覧を生成します。 */
+function renderCourseStepThumbs() {
+  const wrap = document.getElementById('courseStepThumbs');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+
+  COURSE_SLIDES.forEach((slide, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'access-step-thumb';
+    btn.dataset.courseThumbIndex = String(idx);
+    btn.textContent = slide.title;
+    btn.setAttribute('aria-label', `${slide.title} を表示`);
+    btn.addEventListener('click', () => jumpCourseCarousel(idx));
+    wrap.appendChild(btn);
+  });
+}
+
+/** 宴会コース切替ボタンの選択状態を同期します。 */
+function syncCourseStepThumbs() {
+  const wrap = document.getElementById('courseStepThumbs');
+  if (!wrap) return;
+
+  wrap.querySelectorAll('.access-step-thumb').forEach((btn, idx) => {
+    const isCurrent = idx === currentCourseIndex;
+    btn.classList.toggle('is-current', isCurrent);
+    if (isCurrent) {
+      btn.setAttribute('aria-current', 'true');
+    } else {
+      btn.removeAttribute('aria-current');
+    }
+  });
+}
+
+/** 現在の宴会コース内容を反映します。 */
+function renderCourseSlide() {
+  const item = COURSE_SLIDES[currentCourseIndex];
+  if (!item) return;
+
+  const mainImg = document.getElementById('courseCarouselImage');
+  const mainBox = mainImg ? mainImg.closest('.asset-box') : null;
+  const srcVal = (item.img || '').trim();
+
+  if (mainImg) {
+    if (srcVal) {
+      mainImg.setAttribute('src', srcVal);
+    } else {
+      mainImg.removeAttribute('src');
+    }
+    mainImg.alt = item.alt;
+  }
+  if (mainBox && mainImg) {
+    mainBox.classList.toggle('has-image', srcVal !== '');
+    updateBlurBackdropState(mainBox, mainImg, srcVal);
+  }
+
+  const titleEl = document.getElementById('courseItemTitle');
+  const priceEl = document.getElementById('courseItemPrice');
+  const descEl = document.getElementById('courseItemDesc');
+  const menuHeadingEl = document.getElementById('courseItemMenuHeading');
+  const menuListEl = document.getElementById('courseItemMenuList');
+  const counterEl = document.getElementById('courseSlideCounter');
+
+  if (titleEl) titleEl.textContent = item.title;
+  if (priceEl) priceEl.textContent = item.price;
+  if (descEl) descEl.textContent = item.desc;
+  if (menuHeadingEl) menuHeadingEl.textContent = `【お料理内容・${item.dishCountLabel}】`;
+  if (menuListEl) {
+    menuListEl.innerHTML = '';
+    const menuList = document.createElement('ol');
+    menuList.className = 'course-modal-menu-list';
+    item.menu.forEach((dish, idx) => {
+      const listItem = document.createElement('li');
+      if (typeof dish !== 'string') listItem.classList.add('is-highlight');
+      const number = document.createElement('span');
+      number.className = 'course-modal-menu-num';
+      number.textContent = `${String(idx + 1).padStart(2, '0')}.`;
+      listItem.appendChild(number);
+
+      if (typeof dish === 'string') {
+        const name = document.createElement('span');
+        name.textContent = dish;
+        listItem.appendChild(name);
+      } else {
+        const details = document.createElement('div');
+        const heading = document.createElement('strong');
+        heading.textContent = dish.title;
+        details.appendChild(heading);
+        if (dish.type === 'choice') {
+          const options = document.createElement('ul');
+          options.className = 'course-modal-menu-choice-list';
+          dish.options.forEach((option) => {
+            const optionItem = document.createElement('li');
+            optionItem.textContent = `・${option}`;
+            options.appendChild(optionItem);
+          });
+          details.appendChild(options);
+        }
+        listItem.appendChild(details);
+      }
+      menuList.appendChild(listItem);
+    });
+    menuListEl.appendChild(menuList);
+  }
+  if (counterEl) counterEl.textContent = `${currentCourseIndex + 1} / ${COURSE_SLIDES.length}`;
+
+  syncCourseStepThumbs();
+}
+
+/** 宴会コースモーダルを指定インデックスから開きます。 */
+function openCourseCarousel(index = 0) {
+  if (!COURSE_SLIDES.length) return;
+  currentCourseIndex = Math.max(0, Math.min(index, COURSE_SLIDES.length - 1));
+
+  const modal = document.querySelector(SELECTORS.courseModal);
+  const closeBtn = document.getElementById('closeCourseModalBtn');
+  openModalElement(modal, closeBtn);
+  renderCourseSlide();
+}
+
+/** 宴会コースモーダルを閉じます。 */
+function closeCourseCarousel() {
+  const modal = document.querySelector(SELECTORS.courseModal);
+  closeModalElement(modal);
+}
+
+/** 宴会コースを前後に移動します。 */
+function stepCourseCarousel(delta) {
+  if (!COURSE_SLIDES.length) return;
+  currentCourseIndex = (currentCourseIndex + delta + COURSE_SLIDES.length) % COURSE_SLIDES.length;
+  renderCourseSlide();
+}
+
+/** 宴会コースを指定位置へ移動します。 */
+function jumpCourseCarousel(pos) {
+  if (!Number.isInteger(pos) || pos < 0 || pos >= COURSE_SLIDES.length) return;
+  currentCourseIndex = pos;
+  renderCourseSlide();
+}
+
+/** 宴会コース写真トリガー・スライドショーモーダル操作を初期化します。 */
+function initCourseCarouselControls() {
+  document.querySelectorAll(SELECTORS.courseTriggers).forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const idx = Number(trigger.getAttribute('data-course-index')) || 0;
+      openCourseCarousel(idx);
+    });
+  });
+
+  document.querySelectorAll('[data-course-step]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const delta = Number(btn.getAttribute('data-course-step')) || 0;
+      if (delta !== 0) stepCourseCarousel(delta);
+    });
+  });
+
+  const modal = document.querySelector(SELECTORS.courseModal);
+  const closeBtn = document.getElementById('closeCourseModalBtn');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeCourseCarousel);
+  }
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeCourseCarousel();
+    });
+  }
+
+  const stage = document.getElementById('courseCarouselStage');
+  bindHorizontalSwipe(stage, stepCourseCarousel);
 }
 
 /** 「神結をシェアする」共有モーダル初期化 */
@@ -834,6 +1310,24 @@ document.addEventListener('keydown', (e) => {
     return;
   }
 
+  const accessModal = document.querySelector(SELECTORS.accessModal);
+  if (accessModal && !accessModal.classList.contains('hidden')) {
+    if (e.key === 'Escape') closeAccessCarousel();
+    if (e.key === 'ArrowLeft') stepAccessCarousel(-1);
+    if (e.key === 'ArrowRight') stepAccessCarousel(1);
+    trapFocusInModal(e, accessModal);
+    return;
+  }
+
+  const courseModal = document.querySelector(SELECTORS.courseModal);
+  if (courseModal && !courseModal.classList.contains('hidden')) {
+    if (e.key === 'Escape') closeCourseCarousel();
+    if (e.key === 'ArrowLeft') stepCourseCarousel(-1);
+    if (e.key === 'ArrowRight') stepCourseCarousel(1);
+    trapFocusInModal(e, courseModal);
+    return;
+  }
+
   const inviteModal = document.querySelector(SELECTORS.inviteModal);
   if (inviteModal && !inviteModal.classList.contains('hidden')) {
     if (e.key === 'Escape') closeModalElement(inviteModal);
@@ -850,6 +1344,12 @@ window.addEventListener('DOMContentLoaded', () => {
   renderCarouselThumbs();
   renderCarouselSlide();
   initMenuCarouselControls();
+  renderAccessStepThumbs();
+  renderAccessSlide();
+  initAccessCarouselControls();
+  renderCourseStepThumbs();
+  renderCourseSlide();
+  initCourseCarouselControls();
   initAccordion('walkingAccordionBtn', 'walkingAccordionPanel', 'walkingAccordionIcon');
   initAccordion('drinksAccordionBtn', 'drinksAccordionPanel', 'drinksAccordionIcon');
   initInviteShareModal();
