@@ -206,12 +206,11 @@ body.washi-ivory::before {
 .layered-card::after {
   z-index: -2;
   background-color: var(--layered-accent, var(--color-vermillion));
-  background-image:
-    linear-gradient(var(--layered-accent-wash), var(--layered-accent-wash)),
-    var(--washi-img-main);
-  background-repeat: no-repeat, repeat;
-  background-size: 100% 100%, var(--washi-tile-size);
-  background-blend-mode: normal, multiply;
+  background-image: var(--washi-img-main);
+  background-repeat: repeat;
+  background-size: var(--washi-tile-size);
+  background-blend-mode: multiply;
+  filter: blur(0.6px);
   --layered-tear-mask: var(--layered-accent-mask);
 }
 
@@ -664,7 +663,7 @@ body.washi-ivory::before {
   max-width: 64rem;
   margin-inline: auto;
   padding: 48px 16px 64px;
-  background-color: var(--color-ivory);
+  background-color: transparent;
   color: var(--color-darkbrown);
   font-family: "Zen Old Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
 }
