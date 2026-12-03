@@ -116,11 +116,11 @@
   }
 }
   </script>
-  <!-- Preconnect & Google Fonts: Shippori Mincho / Noto Sans JP / Jost -->
+  <!-- Preconnect & Google Fonts: Kaisei Decol / Hina Mincho / Zen Old Mincho / Zen Kaku Gothic New / Josefin Sans -->
   <link crossorigin="" href="https://cdn.tailwindcss.com" rel="preconnect"/>
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&amp;family=Noto+Sans+JP:wght@400;500;700&amp;family=Shippori+Mincho:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@400;500;700&amp;family=Hina+Mincho&amp;family=Zen+Old+Mincho:wght@400;500;600;700;900&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;family=Josefin+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
   <script src="https://cdn.tailwindcss.com">
   </script>
   <script>
@@ -138,15 +138,17 @@
         washi: '#F7F5EE',
       },
       fontFamily: {
-        mincho: ['"Shippori Mincho"', '"Hiragino Mincho ProN"', '"Yu Mincho"', 'serif'],
-        sans: ['"Noto Sans JP"', '"Hiragino Kaku Gothic ProN"', 'sans-serif'],
-        jost: ['"Jost"', 'sans-serif'],
+        decol: ['"Kaisei Decol"', '"Hina Mincho"', 'serif'],
+        mincho: ['"Hina Mincho"', 'serif'],
+        oldmincho: ['"Zen Old Mincho"', '"Yu Mincho"', '"Hiragino Mincho ProN"', 'serif'],
+        sans: ['"Zen Kaku Gothic New"', '"Hiragino Kaku Gothic ProN"', 'sans-serif'],
+        jost: ['"Josefin Sans"', 'sans-serif'],
       },
     },
   },
 };
   </script>
-  <link href="style.css?v=20261202-6" rel="stylesheet"/>
+  <link href="style.css?v=20261203-1" rel="stylesheet"/>
  </head>
  <body class="washi-ivory text-[#514039]">
   <!-- 共通SVGシンボル定義 -->
@@ -216,14 +218,22 @@
   </header>
   <main class="overflow-x-clip">
    <!-- =========================================================
-         SECTION 01: HERO（3×3正方形グリッド＋中央ロゴ専用枠）
+        SECTION 01: HERO（PC：7×3フルブリードグリッド ／ SP：3×3グリッド＋中央ロゴ専用枠）
          ========================================================= -->
-   <section class="relative px-4 sm:px-6 md:px-10 pt-6 sm:pt-8 md:pt-10" id="hero">
+   <section class="relative pt-6 sm:pt-8 md:pt-10 overflow-x-clip" id="hero">
     <h1 class="sr-only">
      居酒屋 神結（かみむすび）｜鶴間の和食・創作料理・厳選日本酒
     </h1>
-    <div class="relative max-w-4xl mx-auto">
-     <div class="grid grid-cols-3 gap-1.5 sm:gap-2.5 md:gap-3.5 rounded-[2px] overflow-hidden p-1.5 sm:p-2 bg-[#E9DCCB]/75 border border-[#B99A63]/40">
+    <div class="px-4 sm:px-6 md:px-0">
+     <div class="hero-bleed-grid grid grid-cols-3 md:grid-cols-7 gap-1.5 sm:gap-2.5 md:gap-3.5 rounded-[2px] md:rounded-none overflow-hidden p-1.5 sm:p-2 bg-[#E9DCCB]/75 border border-[#B99A63]/40 md:border-x-0">
+      <!-- 1段目・左端（見切れ枠） -->
+      <div aria-hidden="true" class="asset-box aspect-square hidden md:flex">
+       <img alt="" class="asset-img" decoding="async" src="img/hero- addition-1x1 (24).jpg"/>
+      </div>
+      <!-- 1段目・左2（追加枠） -->
+      <div class="asset-box aspect-square hidden md:flex">
+       <img alt="香ばしく焼き上げた白レバー串" class="asset-img" decoding="async" src="img/hero- addition-1x1 (6).jpg"/>
+      </div>
       <!-- 1（上段・左） -->
       <div class="asset-box aspect-square">
        <img alt="升に置いたグラスへ日本酒を注ぐ様子" class="asset-img" decoding="async" fetchpriority="high" src="img/hero-twilight-lamp-sake3-1x1.jpg"/>
@@ -235,6 +245,22 @@
       <!-- 3（上段・右） -->
       <div class="asset-box aspect-square">
        <img alt="山法師や天狗舞など日本酒のラベルが並ぶ様子" class="asset-img" decoding="async" src="img/sake-rabel.jpg"/>
+      </div>
+      <!-- 1段目・右2（追加枠） -->
+      <div class="asset-box aspect-square hidden md:flex">
+       <img alt="揚げたてのとうもろこしの天ぷら" class="asset-img" decoding="async" src="img/hero- addition-1x1 (16).jpg"/>
+      </div>
+      <!-- 1段目・右端（見切れ枠） -->
+      <div aria-hidden="true" class="asset-box aspect-square hidden md:flex">
+       <img alt="" class="asset-img" decoding="async" src="img/hero- addition-1x1 (26).jpg"/>
+      </div>
+      <!-- 2段目・左端（見切れ枠） -->
+      <div class="asset-box aspect-square hidden md:flex">
+       <img alt="薬味を添えた馬刺し" class="asset-img" decoding="async" src="img/hero- addition-1x1 (19).jpg"/>
+      </div>
+      <!-- 2段目・左2（追加枠） -->
+      <div class="asset-box aspect-square hidden md:flex">
+       <img alt="信州の地酒 澤の花の一升瓶と酒器" class="asset-img" decoding="async" src="img/hero- addition-1x1 (5).jpg"/>
       </div>
       <!-- 4（二段目・左） -->
       <div class="asset-box aspect-square">
@@ -252,6 +278,22 @@
       <div class="asset-box aspect-square">
        <img alt="豊香や常山など厳選した日本酒の一升瓶" class="asset-img" decoding="async" src="img/hero-twilight-lamp-sake1x1.jpg"/>
       </div>
+      <!-- 2段目・右2（追加枠） -->
+      <div class="asset-box aspect-square hidden md:flex">
+       <img alt="刻み海苔と大根おろしを乗せたおろし明太うどん" class="asset-img" decoding="async" src="img/hero- addition-1x1 (17).jpg"/>
+      </div>
+      <!-- 2段目・右端（見切れ枠） -->
+      <div class="asset-box aspect-square hidden md:flex">
+       <img alt="カリッと揚げたとり皮フリッターとハイボール" class="asset-img" decoding="async" src="img/hero- addition-1x1 (12).jpg"/>
+      </div>
+      <!-- 3段目・左端（見切れ枠） -->
+      <div aria-hidden="true" class="asset-box aspect-square hidden md:flex">
+       <img alt="" class="asset-img" decoding="async" src="img/hero- addition-1x1 (21).jpg"/>
+      </div>
+      <!-- 3段目・左2（追加枠） -->
+      <div class="asset-box aspect-square hidden md:flex">
+       <img alt="店内に飾られたフィギュアコレクション" class="asset-img" decoding="async" src="img/hero- addition-1x1 (2).jpg"/>
+      </div>
       <!-- 7（三段目・左） -->
       <div class="asset-box aspect-square">
        <img alt="レモンと氷を浮かべた角ハイボール" class="asset-img" decoding="async" src="img/hero-twilight-lamp-highball1x1.jpg"/>
@@ -264,10 +306,18 @@
       <div class="asset-box aspect-square">
        <img alt="トマトや海老、ブロッコリーを盛り付けた和風冷やしサラダうどん" class="asset-img" decoding="async" src="img/hero-twilight-lamp-salada16x9.jpg"/>
       </div>
+      <!-- 3段目・右2（追加枠） -->
+      <div class="asset-box aspect-square hidden md:flex">
+       <img alt="カウンターに並ぶ焼酎ボトル" class="asset-img" decoding="async" src="img/hero- addition-1x1 (18).jpg"/>
+      </div>
+      <!-- 3段目・右端（見切れ枠） -->
+      <div aria-hidden="true" class="asset-box aspect-square hidden md:flex">
+       <img alt="" class="asset-img" decoding="async" src="img/hero- addition-1x1 (23).jpg"/>
+      </div>
      </div>
     </div>
     <!-- HERO直下の基本情報バー -->
-    <div class="max-w-4xl mx-auto mt-5 pt-4 border-t border-[#B99A63]/35 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs sm:text-[13px] text-[#514039] font-mincho tracking-wider">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 mt-5 pt-4 md:mt-3 md:pt-2.5 border-t border-[#B99A63]/35 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs sm:text-[13px] text-[#514039] font-mincho tracking-wider">
      <span>
       小田急江ノ島線「鶴間駅」徒歩5〜6分
      </span>
@@ -302,7 +352,7 @@
         <use href="#kamimusubi-logo4">
         </use>
        </svg>
-       <h2 class="greeting-heading section-heading-title">
+       <h2 class="greeting-heading section-heading-title font-decol">
         ご挨拶
        </h2>
        <div class="section-heading-copy">
@@ -378,7 +428,7 @@
        <use href="#kamimusubi-logo4">
        </use>
       </svg>
-      <h2 class="section-heading-title font-mincho font-semibold text-[#514039]">
+      <h2 class="section-heading-title font-mincho font-semibold text-[#514039] font-decol">
        お品書き
       </h2>
       <div class="section-heading-copy">
@@ -599,7 +649,7 @@
        </p>
       </div>
       <div class="mt-4">
-       <p class="font-mincho text-base md:text-xl font-bold text-[#514039] tracking-wider leading-relaxed">
+       <p class="font-mincho font-decol text-base md:text-xl font-bold text-[#514039] tracking-wider leading-relaxed">
         「夜ごはんだけでも、気軽にどうぞ。」
        </p>
        <p class="font-mincho text-sm md:text-base font-semibold text-[#A65E50] tracking-[0.18em] mt-2">
@@ -638,7 +688,7 @@
        <use href="#kamimusubi-logo4">
        </use>
       </svg>
-      <h2 class="section-heading-title font-mincho font-semibold text-[#514039]">
+      <h2 class="section-heading-title font-mincho font-semibold text-[#514039] font-decol">
        宴会コース
       </h2>
       <div class="section-heading-copy">
@@ -664,7 +714,7 @@
            </button>
           </div>
           <div class="mt-4 pt-3 border-b border-[#514039]/15 pb-3.5" data-equal-target="">
-           <h3 class="font-mincho text-lg md:text-xl font-bold text-[#514039] tracking-wider">
+           <h3 class="font-mincho font-decol text-lg md:text-xl font-bold text-[#514039] tracking-wider">
             わいわい満喫コース
            </h3>
            <div class="mt-2 flex items-baseline gap-1.5 text-[#514039]">
@@ -766,7 +816,7 @@
            </button>
           </div>
           <div class="mt-4 pt-3 border-b border-[#514039]/15 pb-3.5" data-equal-target="">
-           <h3 class="font-mincho text-lg md:text-xl font-bold text-[#514039] tracking-wider">
+           <h3 class="font-mincho font-decol text-lg md:text-xl font-bold text-[#514039] tracking-wider">
             よくばり満足コース
            </h3>
            <div class="mt-2 flex items-baseline gap-1.5 text-[#514039]">
@@ -886,7 +936,7 @@
            </button>
           </div>
           <div class="mt-4 pt-3 border-b border-[#514039]/15 pb-3.5" data-equal-target="">
-           <h3 class="font-mincho text-lg md:text-xl font-bold text-[#514039] tracking-wider">
+           <h3 class="font-mincho font-decol text-lg md:text-xl font-bold text-[#514039] tracking-wider">
             神結おすすめ贅沢コース
            </h3>
            <div class="mt-2 flex items-baseline gap-1.5 text-[#514039]">
@@ -1019,7 +1069,7 @@
          生ビール付き！
         </span>
        </div>
-       <p class="font-mincho text-base sm:text-lg md:text-xl font-bold text-[#514039] leading-snug">
+       <p class="font-mincho font-decol text-base sm:text-lg md:text-xl font-bold text-[#514039] leading-snug">
         各コースに
         <span class="font-jost text-2xl md:text-3xl text-[#A65E50] font-semibold">
          ＋2,000
@@ -1142,7 +1192,7 @@
        <use href="#kamimusubi-logo4">
        </use>
       </svg>
-      <h2 class="section-heading-title font-mincho font-semibold text-[#514039]">
+      <h2 class="section-heading-title font-mincho font-semibold text-[#514039] font-decol">
        店舗案内
       </h2>
       <div class="section-heading-copy">
@@ -1298,7 +1348,7 @@
              <h4 class="font-mincho text-sm font-bold text-[#514039]">
               ① 東口から出る
              </h4>
-             <p class="font-sans text-xs text-[#514039]/90 leading-relaxed mt-1">
+             <p class="font-oldmincho text-xs text-[#514039]/90 leading-relaxed mt-1">
               改札を出て、案内表示の「東口（East Exit）」方面へ進みます。
              </p>
             </div>
@@ -1312,7 +1362,7 @@
              <h4 class="font-mincho text-sm font-bold text-[#514039]">
               ② 右を曲がる
              </h4>
-             <p class="font-sans text-xs text-[#514039]/90 leading-relaxed mt-1">
+             <p class="font-oldmincho text-xs text-[#514039]/90 leading-relaxed mt-1">
               通路を右へ曲がり、階段や地上出口方面へ進みます。
              </p>
             </div>
@@ -1326,7 +1376,7 @@
              <h4 class="font-mincho text-sm font-bold text-[#514039]">
               ③ 交差点を左へ
              </h4>
-             <p class="font-sans text-xs text-[#514039]/90 leading-relaxed mt-1">
+             <p class="font-oldmincho text-xs text-[#514039]/90 leading-relaxed mt-1">
               歩道を進み、交差点を左へ曲がります。
              </p>
             </div>
@@ -1340,7 +1390,7 @@
              <h4 class="font-mincho text-sm font-bold text-[#514039]">
               ④ 直進する
              </h4>
-             <p class="font-sans text-xs text-[#514039]/90 leading-relaxed mt-1">
+             <p class="font-oldmincho text-xs text-[#514039]/90 leading-relaxed mt-1">
               ローソンの看板などがある通り沿いをそのまま直進します。
              </p>
             </div>
@@ -1354,7 +1404,7 @@
              <h4 class="font-mincho text-sm font-bold text-[#514039]">
               ⑤ 直進する
              </h4>
-             <p class="font-sans text-xs text-[#514039]/90 leading-relaxed mt-1">
+             <p class="font-oldmincho text-xs text-[#514039]/90 leading-relaxed mt-1">
               さらにそのまま通りに沿って直進します。
              </p>
             </div>
@@ -1368,7 +1418,7 @@
              <h4 class="font-mincho text-sm font-bold text-[#514039]">
               ⑥ 到着
              </h4>
-             <p class="font-sans text-xs text-[#514039]/90 leading-relaxed mt-1">
+             <p class="font-oldmincho text-xs text-[#514039]/90 leading-relaxed mt-1">
               「神結」の垂れ幕と入り口が見えたら到着です。道に迷われた際はお気軽にお電話（080-6843-1212）ください。
              </p>
             </div>
@@ -1481,7 +1531,7 @@
   <div aria-labelledby="inviteModalTitle" aria-modal="true" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-[#514039]/55 backdrop-blur-[2px] p-4" id="inviteShareModal" role="dialog">
    <div class="modal-dialog w-full max-w-md rounded-[2px] bg-[#FAF8F3] border border-[#B99A63]/70 p-5 sm:p-6 text-[#514039]">
     <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#514039]/15">
-     <h2 class="font-mincho text-base sm:text-lg font-bold tracking-wider" id="inviteModalTitle">
+     <h2 class="font-mincho text-base sm:text-lg font-bold tracking-wider font-decol" id="inviteModalTitle">
       神結をシェアする
      </h2>
      <button aria-label="閉じる" class="w-11 h-11 rounded-full border border-[#514039]/25 flex items-center justify-center text-sm text-[#514039]/90 hover:bg-[#E9DCCB]/60 transition" id="closeInviteModalBtn" type="button">
@@ -1526,7 +1576,7 @@
    <div class="modal-dialog washi-ivory w-full max-w-5xl rounded-[2px] border-2 border-[#B99A63] overflow-hidden flex flex-col max-h-[92vh]" id="menuCarouselDialog">
     <div class="bg-[#E9DCCB]/85 border-b border-[#B99A63]/45 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
      <div class="flex items-center gap-3 min-w-0">
-      <h2 class="font-mincho text-base sm:text-xl font-bold text-[#514039]" id="carouselModalTitle">
+      <h2 class="font-mincho text-base sm:text-xl font-bold text-[#514039] font-decol" id="carouselModalTitle">
        神結のお品書き 写真帖
       </h2>
       <span class="font-jost text-xs sm:text-sm font-semibold text-[#A65E50] shrink-0" id="carouselSlideCounter">
@@ -1590,7 +1640,7 @@
        </button>
       </div>
       <div class="mt-3 sm:mt-4">
-       <h3 class="font-mincho text-lg sm:text-2xl font-bold text-[#514039] tracking-wider" id="carouselItemTitle">
+       <h3 class="font-mincho text-lg sm:text-2xl font-bold text-[#514039] tracking-wider font-decol" id="carouselItemTitle">
         若鶏の唐揚げ
        </h3>
        <p class="font-sans text-xs sm:text-sm text-[#514039]/90 leading-relaxed mt-1.5" id="carouselItemDesc">
@@ -1626,7 +1676,7 @@
    <div class="modal-dialog washi-ivory w-full max-w-4xl rounded-[2px] border-2 border-[#B99A63] overflow-hidden flex flex-col max-h-[92vh]" id="accessCarouselDialog">
     <div class="bg-[#E9DCCB]/85 border-b border-[#B99A63]/45 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
      <div class="flex items-center gap-3 min-w-0">
-      <h2 class="font-mincho text-base sm:text-xl font-bold text-[#514039]" id="accessModalTitle">
+      <h2 class="font-mincho text-base sm:text-xl font-bold text-[#514039] font-decol" id="accessModalTitle">
        鶴間駅からの行き方 案内
       </h2>
       <span class="font-jost text-xs sm:text-sm font-semibold text-[#A65E50] shrink-0" id="accessSlideCounter">
@@ -1652,7 +1702,7 @@
        </button>
       </div>
       <div class="mt-3 sm:mt-4">
-       <h3 class="font-mincho text-lg sm:text-2xl font-bold text-[#514039] tracking-wider" id="accessItemTitle">
+       <h3 class="font-mincho text-lg sm:text-2xl font-bold text-[#514039] tracking-wider font-decol" id="accessItemTitle">
         ① 東口から出る
        </h3>
        <p class="font-sans text-xs sm:text-sm text-[#514039]/90 leading-relaxed mt-1.5" id="accessItemDesc">
@@ -1672,7 +1722,7 @@
    <div class="modal-dialog washi-ivory w-full max-w-4xl rounded-[2px] border-2 border-[#B99A63] overflow-hidden flex flex-col max-h-[92vh]" id="courseCarouselDialog">
     <div class="bg-[#E9DCCB]/85 border-b border-[#B99A63]/45 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
      <div class="flex items-center gap-3 min-w-0">
-      <h2 class="font-mincho text-base sm:text-xl font-bold text-[#514039]" id="courseModalTitle">
+      <h2 class="font-mincho text-base sm:text-xl font-bold text-[#514039] font-decol" id="courseModalTitle">
        宴会コースのご案内
       </h2>
       <span class="font-jost text-xs sm:text-sm font-semibold text-[#A65E50] shrink-0" id="courseSlideCounter">
@@ -1698,7 +1748,7 @@
       </div>
       <div class="mt-3 sm:mt-4">
        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3 class="font-mincho text-lg sm:text-2xl font-bold text-[#514039] tracking-wider" id="courseItemTitle">
+        <h3 class="font-mincho text-lg sm:text-2xl font-bold text-[#514039] tracking-wider font-decol" id="courseItemTitle">
         </h3>
         <p class="font-mincho text-sm sm:text-base font-bold text-[#A65E50] shrink-0" id="courseItemPrice">
         </p>

@@ -52,7 +52,7 @@ body {
   overflow-x: clip;
   background-color: var(--color-ivory);
   color: var(--color-darkbrown);
-  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -580,6 +580,33 @@ body.washi-ivory::before {
 }
 
 /* =========================================================
+   HERO ワイドグリッド（PC：画面横いっぱい＋左右端見切れ）
+   ========================================================= */
+@media (min-width: 768px) {
+  #hero {
+    padding-top: 16px;
+    padding-bottom: 24px;
+  }
+
+  .hero-bleed-grid {
+    position: relative;
+    left: 50%;
+    width: 112vw;
+    height: clamp(460px, calc(100svh - 140px), 740px);
+    max-width: none;
+    transform: translateX(-50%);
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero-bleed-grid > .asset-box,
+  .hero-bleed-grid > .hero-logo-tile {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+/* =========================================================
    HERO 中央ロゴタイル（ivory和紙背景＋和柄額縁フレーム＋フルロゴ）
    ========================================================= */
 .hero-logo-tile {
@@ -665,7 +692,7 @@ body.washi-ivory::before {
   padding: 48px 16px 64px;
   background-color: transparent;
   color: var(--color-darkbrown);
-  font-family: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-family: "Zen Old Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
 }
 
 #dishes {
@@ -1131,7 +1158,7 @@ body.washi-ivory::before {
 .carousel-thumb-number {
   position: relative;
   z-index: 1;
-  font-family: "Jost", sans-serif;
+  font-family: "Josefin Sans", sans-serif;
   font-size: 12px;
   font-weight: 600;
   color: var(--color-darkbrown);
@@ -1241,7 +1268,7 @@ body.washi-ivory::before {
 
 .menu-index-category-title {
   margin: 0 0 8px;
-  font-family: "Shippori Mincho", serif;
+  font-family: "Hina Mincho", serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -1261,7 +1288,7 @@ body.washi-ivory::before {
   border: 1px solid rgba(185, 154, 99, 0.45);
   background-color: var(--color-beige);
   color: var(--color-darkbrown);
-  font-family: "Noto Sans JP", sans-serif;
+  font-family: "Zen Kaku Gothic New", sans-serif;
   font-size: 12px;
   font-weight: 500;
   text-align: left;
@@ -1298,7 +1325,7 @@ body.washi-ivory::before {
   border: 1px solid rgba(185, 154, 99, 0.55);
   background-color: var(--color-ivory);
   color: var(--color-darkbrown);
-  font-family: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-family: "Hina Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
   font-size: 11px;
   font-weight: 600;
   line-height: 1.3;
@@ -1340,7 +1367,7 @@ body.washi-ivory::before {
 
 .course-modal-menu-num {
   flex: none;
-  font-family: "Jost", sans-serif;
+  font-family: "Josefin Sans", sans-serif;
   color: var(--color-darkgold);
   font-weight: 600;
 }
@@ -1697,4 +1724,38 @@ body.washi-ivory::before {
   .modal-dialog {
     transform: none;
   }
+}
+
+.font-decol,
+.section-heading-title {
+  font-family: "Kaisei Decol", "Hina Mincho", serif;
+}
+
+.font-decol.font-mincho {
+  font-family: "Kaisei Decol", "Hina Mincho", serif;
+}
+
+.font-decol {
+  letter-spacing: 0.05em;
+}
+
+.section-heading-title {
+  letter-spacing: 0.24em;
+}
+
+.vertical-catch,
+.vertical-catch.font-mincho {
+  font-family: "Kaisei Decol", "Hina Mincho", serif;
+  letter-spacing: 0.14em;
+}
+
+.greeting-signature,
+.vertical-paragraphs {
+  font-family: "Zen Old Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+}
+
+.font-jost,
+.carousel-thumb-number,
+.course-modal-menu-num {
+  font-variant-numeric: lining-nums;
 }
