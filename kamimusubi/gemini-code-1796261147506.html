@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEROレイアウト A/B比較｜居酒屋 神結</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F3',
+            beige: '#E9DCCB',
+            darkbrown: '#514039',
+            gold: '#B99A63',
+            darkgold: '#786832',
+            vermillion: '#A65E50',
+            olive: '#68785B',
+            washi: '#F7F5EE',
+          },
+          fontFamily: {
+            mincho: ['"Shippori Mincho"', '"Hiragino Mincho ProN"', '"Yu Mincho"', 'serif'],
+            sans: ['"Noto Sans JP"', '"Hiragino Kaku Gothic ProN"', 'sans-serif'],
+            jost: ['"Jost"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="style.css?v=20261202-6" />
+  <style>
+    /* 後から写真を入れる用の仮枠スタイル */
+    .placeholder-slot {
+      position: relative;
+      background-color: rgba(233, 220, 203, 0.55);
+      border: 1px dashed rgba(185, 154, 99, 0.75);
+    }
+    .placeholder-slot.is-tint-vermillion {
+      background-color: rgba(166, 94, 80, 0.22);
+    }
+    .placeholder-slot.is-tint-olive {
+      background-color: rgba(104, 120, 91, 0.22);
+    }
+    .placeholder-slot.has-image {
+      border: none;
+    }
+    .placeholder-slot.has-image .slot-label {
+      display: none;
+    }
+    .slot-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-family: "Jost", "Noto Sans JP", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: rgba(81, 64, 57, 0.72);
+      pointer-events: none;
+      text-align: center;
+      padding: 4px;
+    }
+
+    /* B案：PCで画面横いっぱい＋左右端が見切れるワイドグリッド */
+    @media (min-width: 768px) {
+      .hero-b-bleed-grid {
+        width: 112vw;
+        max-width: none;
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+  </style>
+</head>
+<body class="washi-ivory text-[#514039]">
+
+  <!-- 比較切替コントロールバー（確認用） -->
+  <div class="bg-[#514039] text-[#FAF8F3] px-4 py-2 text-xs flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+    <span class="font-mincho tracking-wider opacity-90">HERO PCレイアウト比較：</span>
+    <button type="button" data-mode="a" class="mode-btn px-3 py-1 rounded-[2px] bg-[#A65E50] text-[#FAF8F3] font-bold transition">
+      A案（ヘッダー幅揃え・15マス）
+    </button>
+    <button type="button" data-mode="b" class="mode-btn px-3 py-1 rounded-[2px] bg-[#FAF8F3]/15 text-[#FAF8F3] hover:bg-[#FAF8F3]/25 transition">
+      B案（画面横いっぱい・端見切れ）
+    </button>
+    <button type="button" data-mode="both" class="mode-btn px-3 py-1 rounded-[2px] bg-[#FAF8F3]/15 text-[#FAF8F3] hover:bg-[#FAF8F3]/25 transition">
+      上下に並べて表示
+    </button>
+  </div>
+
+  <!-- 共通ヘッダー（左端「神結」との揃い確認用） -->
+  <header class="sticky top-0 z-30 bg-[#FAF8F3]/95 backdrop-blur-md border-b border-[#E9DCCB] px-4 md:px-6">
+    <nav aria-label="メインナビゲーション" class="max-w-[1080px] w-full mx-auto py-2.5 flex items-center justify-between gap-4">
+      <a href="#hero-a" class="inline-flex items-center gap-1.5 min-h-[44px] min-w-[44px] shrink-0">
+        <img src="logo/logo_yoko-blown.svg" alt="居酒屋 神結" class="block h-7 sm:h-8 w-auto object-contain" />
+        <img src="logo/icon_kamimusubi_darkbrown_bold.svg" alt="" aria-hidden="true" class="block h-10 sm:h-11 w-auto object-contain -translate-y-[1px]" />
+      </a>
+      <div class="hidden md:flex items-center md:gap-8 lg:gap-12 text-sm font-medium tracking-[0.18em] text-[#514039]">
+        <span class="font-mincho">ご挨拶</span>
+        <span class="font-mincho">酒と料理</span>
+        <span class="font-mincho">宴会コース</span>
+        <span class="font-mincho">店舗案内</span>
+      </div>
+      <div class="flex items-center shrink-0">
+        <span class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-[4px] bg-[#A65E50] text-[#FAF8F3] text-xs sm:text-sm font-medium">
+          <span class="font-jost tracking-wider">080-6843-1212</span>
+        </span>
+      </div>
+    </nav>
+  </header>
+
+  <main class="overflow-x-clip pb-20">
+
+    <!-- =========================================================
+         A案：ヘッダー左「神結」〜右端に揃えた 5列×3段（15マス）構成
+         ※スマホ（768px未満）は従来の3列×3段（9マス）を維持
+         ========================================================= -->
+    <section id="plan-a" class="relative px-4 md:px-6 pt-6 sm:pt-8 md:pt-10">
+      <div class="max-w-[1080px] w-full mx-auto">
+        <p class="mb-2 text-xs font-mincho text-[#A65E50] font-bold tracking-wider">
+          【A案】ヘッダー左右端（max-w-[1080px]）揃え ／ PC：5列×3段（15マス）
+        </p>
+
+        <div class="grid grid-cols-3 md:grid-cols-5 gap-1.5 sm:gap-2.5 md:gap-3 rounded-[2px] overflow-hidden p-1.5 sm:p-2 bg-[#E9DCCB]/75 border border-[#B99A63]/40">
+          <!-- 1段目 -->
+          <div class="asset-box placeholder-slot aspect-square hidden md:flex">
+            <img src="" alt="" class="asset-img" />
+            <span class="slot-label"><strong>SLOT 01</strong><span>左上（追加枠）</span></span>
+          </div>
+          <div class="asset-box aspect-square">
+            <img src="img/hero-twilight-lamp-sake3-1x1.jpg" alt="日本酒を注ぐ様子" class="asset-img" />
+          </div>
+          <div class="asset-box aspect-square">
+            <img src="img/hero-twilight-lamp-sashimi1x1.jpg" alt="お刺身盛り合わせ" class="asset-img" />
+          </div>
+          <div class="asset-box aspect-square">
+            <img src="img/sake-rabel.jpg" alt="日本酒のラベル" class="asset-img" />
+          </div>
+          <div class="asset-box placeholder-slot aspect-square hidden md:flex">
+            <img src="" alt="" class="asset-img" />
+            <span class="slot-label"><strong>SLOT 02</strong><span>右上（追加枠）</span></span>
+          </div>
+
+          <!-- 2段目 -->
+          <div class="asset-box placeholder-slot aspect-square hidden md:flex">
+            <img src="" alt="" class="asset-img" />
+            <span class="slot-label"><strong>SLOT 03</strong><span>左中（追加枠）</span></span>
+          </div>
+          <div class="asset-box aspect-square">
+            <img src="img/hero-twilight-lamp-daikon-1x1.jpg" alt="大根のバターステーキ" class="asset-img" />
+          </div>
+          <!-- 中央ロゴ専用マス（15マスの中央＝8番目） -->
+          <div class="hero-logo-tile aspect-square rounded-[2px] flex items-center justify-center">
+            <div class="hero-logo-frame">
+              <div class="hero-logo-inner">
+                <img src="logo/logo_kamimusubi_full_darkbrown.svg" alt="居酒屋 神結 それでも私は酒を呑む" class="hero-logo-img" />
+              </div>
+            </div>
+          </div>
+          <div class="asset-box aspect-square">
+            <img src="img/hero-twilight-lamp-sake1x1.jpg" alt="厳選日本酒の一升瓶" class="asset-img" />
+          </div>
+          <div class="asset-box placeholder-slot aspect-square hidden md:flex">
+            <img src="" alt="" class="asset-img" />
+            <span class="slot-label"><strong>SLOT 04</strong><span>右中（追加枠）</span></span>
+          </div>
+
+          <!-- 3段目 -->
+          <div class="asset-box placeholder-slot aspect-square hidden md:flex">
+            <img src="" alt="" class="asset-img" />
+            <span class="slot-label"><strong>SLOT 05</strong><span>左下（追加枠）</span></span>
+          </div>
+          <div class="asset-box aspect-square">
+            <img src="img/hero-twilight-lamp-highball1x1.jpg" alt="角ハイボール" class="asset-img" />
+          </div>
+          <div class="asset-box aspect-square">
+            <img src="img/hero-twilight-lamp-teba1x1.jpeg.jpg" alt="手羽中甘辛揚げ" class="asset-img" />
+          </div>
+          <div class="asset-box aspect-square">
+            <img src="img/hero-twilight-lamp-salada16x9.jpg" alt="和風冷やしサラダうどん" class="asset-img" />
+          </div>
+          <div class="asset-box placeholder-slot aspect-square hidden md:flex">
+            <img src="" alt="" class="asset-img" />
+            <span class="slot-label"><strong>SLOT 06</strong><span>右下（追加枠）</span></span>
+          </div>
+        </div>
+
+        <!-- HERO直下の基本情報バー -->
+        <div class="mt-5 pt-4 border-t border-[#B99A63]/35 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs sm:text-[13px] text-[#514039] font-mincho tracking-wider">
+          <span>小田急江ノ島線「鶴間駅」徒歩5〜6分</span>
+          <span aria-hidden="true" class="text-[#786832]">／</span>
+          <span>営業時間 17:00〜24:30（L.O. 24:00）</span>
+          <span aria-hidden="true" class="text-[#786832]">／</span>
+          <span>水曜定休</span>
+          <span aria-hidden="true" class="text-[#786832]">／</span>
+          <span>喫煙可</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         B案：画面横いっぱい（左右端が見切れてもOK）のワイド構成
+         PC：7列×3段（21マス・左右端は画面端で見切れ）
+         ========================================================= -->
+    <section id="plan-b" class="hidden relative pt-6 sm:pt-8 md:pt-10 overflow-x-clip">
+      <div class="max-w-[1080px] w-full mx-auto px-4 md:px-6 mb-2">
+        <p class="text-xs font-mincho text-[#68785B] font-bold tracking-wider">
+          【B案】画面横いっぱい（フルブリード・左右端見切れ） ／ PC：7列×3段（21マス）
+        </p>
+      </div>
+
+      <div class="px-4 md:px-0">
+        <div class="hero-b-bleed-grid grid grid-cols-3 md:grid-cols-7 gap-1.5 sm:gap-2.5 md:gap-3 p-1.5 sm:p-2 bg-[#E9DCCB]/75 border-y border-[#B99A63]/40">
+          <!-- 1段目（7マス） -->
+          <div class="asset-box placeholder-slot is-tint-vermillion aspect-square hidden md:flex">
+            <img src="" alt="" class="asset-img" />
+            <span class="slot-label"><strong>EXT 01</strong><span>左端（見切れ枠）</span></span>
+          </div>
+          <div class="asset-box placeholder-slot aspect-square hidden md:flex">
+            <img src="" alt="" class="asset-img" />
+            <span class="slot-label"><strong>SLOT 01</strong><span>左上（追加枠）</span></span>
+          </div>
+          <div class="asset-box aspect-square">
+            <img src="img/hero-twilight-lamp-sake3-1x1.jpg" alt="日本酒を注ぐ様子" class="asset-img" />
+          </div>
+          <div class="asset-box aspect-square">
+            <img src="img/hero-twilight-lamp-sashimi1x1.jpg" alt="お刺身盛り合わせ" class="asset-img" />
+          </div>
+          <div class="asset-box aspect-square">
+            <img src="img/sake-rabel.jpg" alt="日本酒のラベル" class="asset-img" />
+          </div>
+          <div class="asset-box placeholder-slot aspect-square hidden md:flex">
+            <img src="" alt="" class="asset-img" />
+            <span class="slot-label"><strong>SLOT 02</strong><span>右上（追加枠）</span></span>
+          </div>
+          <div class="asset-box placeholder-slot aspect-square hidden md:flex">
+            <img src="" alt="" class="asset-img" />
+            <span class="slot-label"><strong>EXT 02</strong><span>右端（見切れ枠）</span></span>
+          </div>
+
+          <!-- 2段目（7マス） -->
+          <div class="asset-box placeholder-slot aspect-square hidden md:flex">
+            <img src="" alt="" class="asset-img" />
+            <span class="slot-label"><strong>EXT 03</strong><span>左端（見切れ枠）</span></span>
+          </div>
+          <div class="asset-box placeholder-slot aspect-square hidden md:flex">
+            <img src="" alt="" class="asset-img" />
+            <span class="slot-label"><strong>SLOT 03</strong><span>左中（追加枠）</span></span>
+          </div>
+          <div class="asset-box aspect-square">
+            <img src="img/hero-twilight-lamp-daikon-1x1.jpg" alt="大根のバターステーキ" class="asset-img" />
+          </div>
+          <!-- 中央ロゴ専用マス（21マスの中央＝11番目） -->
+          <div class="hero-logo-tile aspect-square rounded-[2px] flex items-center justify-center">
+            <div class="hero-logo-frame">
+              <div class="hero-logo-inner">
+                <img src="logo/logo_kamimusubi_full_darkbrown.svg" alt="居酒屋 神結 それでも私は酒を呑む" class="hero-logo-img" />
+              </div>
+            </div>
+          </div>
+          <div class="asset-box aspect-square">
+            <img src="img/hero-twilight-lamp-sake1x1.jpg" alt="厳選日本酒の一升瓶" class="asset-img" />
+          </div>
+          <div class="asset-box placeholder-slot aspect-square hidden md:flex">
+            <img src="" alt="" class="asset-img" />
+            <span class="slot-label"><strong>SLOT 04</strong><span>右中（追加枠）</span></span>
+          </div>
+          <div class="asset-box placeholder-slot aspect-square hidden md:flex">
+            <img src="" alt="" class="asset-img" />
+            <span class="slot-label"><strong>EXT 04</strong><span>右端（見切れ枠）</span></span>
+          </div>
+
+          <!-- 3段目（7マス） -->
+          <div class="asset-box placeholder-slot is-tint-olive aspect-square hidden md:flex">
+            <img src="" alt="" class="asset-img" />
+            <span class="slot-label"><strong>EXT 05</strong><span>左端（見切れ枠）</span></span>
+          </div>
+          <div class="asset-box placeholder-slot aspect-square hidden md:flex">
+            <img src="" alt="" class="asset-img" />
+            <span class="slot-label"><strong>SLOT 05</strong><span>左下（追加枠）</span></span>
+          </div>
+          <div class="asset-box aspect-square">
+            <img src="img/hero-twilight-lamp-highball1x1.jpg" alt="角ハイボール" class="asset-img" />
+          </div>
+          <div class="asset-box aspect-square">
+            <img src="img/hero-twilight-lamp-teba1x1.jpeg.jpg" alt="手羽中甘辛揚げ" class="asset-img" />
+          </div>
+          <div class="asset-box aspect-square">
+            <img src="img/hero-twilight-lamp-salada16x9.jpg" alt="和風冷やしサラダうどん" class="asset-img" />
+          </div>
+          <div class="asset-box placeholder-slot aspect-square hidden md:flex">
+            <img src="" alt="" class="asset-img" />
+            <span class="slot-label"><strong>SLOT 06</strong><span>右下（追加枠）</span></span>
+          </div>
+          <div class="asset-box placeholder-slot aspect-square hidden md:flex">
+            <img src="" alt="" class="asset-img" />
+            <span class="slot-label"><strong>EXT 06</strong><span>右端（見切れ枠）</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO直下の基本情報バー -->
+      <div class="max-w-4xl mx-auto px-4 mt-5 pt-4 border-t border-[#B99A63]/35 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs sm:text-[13px] text-[#514039] font-mincho tracking-wider">
+        <span>小田急江ノ島線「鶴間駅」徒歩5〜6分</span>
+        <span aria-hidden="true" class="text-[#786832]">／</span>
+        <span>営業時間 17:00〜24:30（L.O. 24:00）</span>
+        <span aria-hidden="true" class="text-[#786832]">／</span>
+        <span>水曜定休</span>
+        <span aria-hidden="true" class="text-[#786832]">／</span>
+        <span>喫煙可</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script defer src="script.js"></script>
+  <script>
+    // A/B比較モード切替スクリプト
+    document.querySelectorAll('.mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.mode;
+        const planA = document.getElementById('plan-a');
+        const planB = document.getElementById('plan-b');
+
+        planA.classList.toggle('hidden', mode === 'b');
+        planB.classList.toggle('hidden', mode === 'a');
+
+        document.querySelectorAll('.mode-btn').forEach((b) => {
+          const active = b.dataset.mode === mode;
+          b.classList.toggle('bg-[#A65E50]', active);
+          b.classList.toggle('font-bold', active);
+          b.classList.toggle('bg-[#FAF8F3]/15', !active);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
