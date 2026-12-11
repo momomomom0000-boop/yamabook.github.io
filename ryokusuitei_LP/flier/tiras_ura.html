@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>緑水亭｜A4チラシ（裏面）滞在プラン詳細・タイムライン・ご予約案内</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F4F1EA;
+      --surface-light: #FCFBF7;
+      --surface-mist: #ECE7DC;
+      --ink-sumi: #1E2421;
+      --ink-muted: #555C57;
+      --primary-ai: #2B4C59;
+      --accent-koke: #6E7F59;
+      --line-hair: #D5CFC2;
+
+      --font-serif: 'Fraunces', 'Zen Old Mincho', serif;
+      --font-sans: 'Zen Kaku Gothic New', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink-sumi);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .pc-br {
+      display: inline;
+    }
+
+    /* 画面プレビュー用ラッパー */
+    .preview-stage {
+      min-height: 100vh;
+      padding: 24px 16px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .preview-note {
+      width: 100%;
+      max-width: 210mm;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .btn-print {
+      appearance: none;
+      border: 1px solid var(--primary-ai);
+      background-color: var(--primary-ai);
+      color: var(--surface-light);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      padding: 7px 14px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background-color: #213B45;
+    }
+
+    .btn-print:active {
+      transform: translateY(1px);
+    }
+
+    /* A4 縦シート（210mm x 297mm） */
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      max-width: 100%;
+      background-color: var(--surface-light);
+      box-shadow: 0 18px 44px rgba(30, 36, 33, 0.12);
+      padding: 13mm 15.5mm 12mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4.5mm;
+      position: relative;
+    }
+
+    /* 1. 上部ヘッダー（引き締めたコンパクト構成） */
+    .back-header {
+      border-bottom: 1px solid var(--line-hair);
+      padding-bottom: 2.8mm;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4mm;
+    }
+
+    .header-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8mm;
+    }
+
+    .eyebrow-label {
+      font-family: var(--font-serif);
+      font-size: 6.4pt;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--accent-koke);
+      text-transform: uppercase;
+    }
+
+    .back-main-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 12.2pt;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.38;
+      color: var(--ink-sumi);
+    }
+
+    .header-sub-pill {
+      font-size: 6.6pt;
+      font-weight: 500;
+      color: var(--primary-ai);
+      white-space: nowrap;
+      border-left: 1px solid var(--line-hair);
+      padding-left: 3.5mm;
+    }
+
+    /* 2. 中段メイングリッド（左：共感チェック＋写真＋締め ／ 右：23時間滞在タイムライン） */
+    .middle-grid {
+      display: grid;
+      grid-template-columns: 74mm 1fr;
+      gap: 5mm;
+      align-items: stretch;
+      flex: 1;
+    }
+
+    /* 左カラム：お悩み共感リスト＆客室ワークイメージ */
+    .empathy-column {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--bg-paper);
+      border: 1px solid var(--line-hair);
+      padding: 4mm;
+      gap: 3mm;
+    }
+
+    .empathy-top {
+      display: flex;
+      flex-direction: column;
+      gap: 2.8mm;
+    }
+
+    .empathy-head {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: var(--primary-ai);
+      padding-bottom: 2mm;
+      border-bottom: 1px solid var(--line-hair);
+      letter-spacing: 0.04em;
+      line-height: 1.4;
+    }
+
+    .empathy-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2.8mm;
+    }
+
+    .empathy-list li {
+      position: relative;
+      padding-left: 4.5mm;
+      font-size: 7.2pt;
+      line-height: 1.52;
+      color: var(--ink-sumi);
+    }
+
+    .empathy-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 700;
+      color: var(--accent-koke);
+    }
+
+    .empathy-visual {
+      width: 100%;
+      flex: 1;
+      min-height: 44mm;
+      max-height: 54mm;
+      background-color: var(--surface-mist);
+      border: 1px solid var(--line-hair);
+      overflow: hidden;
+    }
+
+    .empathy-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .empathy-closing {
+      margin: 0;
+      padding: 2.6mm 3mm;
+      background-color: var(--surface-light);
+      border-left: 2.5px solid var(--primary-ai);
+      font-family: var(--font-serif);
+      font-size: 7.5pt;
+      font-weight: 600;
+      line-height: 1.52;
+      color: var(--primary-ai);
+    }
+
+    /* 右カラム：23時間滞在タイムライン */
+    .timeline-column {
+      background-color: var(--surface-light);
+      border: 1px solid var(--line-hair);
+      padding: 4mm 4.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .timeline-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line-hair);
+      padding-bottom: 2mm;
+      margin-bottom: 2.4mm;
+    }
+
+    .timeline-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 9.2pt;
+      font-weight: 600;
+      color: var(--ink-sumi);
+      letter-spacing: 0.03em;
+    }
+
+    .timeline-badge {
+      font-family: var(--font-serif);
+      font-size: 6pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--accent-koke);
+      border: 1px solid var(--accent-koke);
+      padding: 0.6mm 2mm;
+    }
+
+    .timeline-steps {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2.2mm;
+      padding-left: 3.5mm;
+      flex: 1;
+    }
+
+    .timeline-steps::before {
+      content: "";
+      position: absolute;
+      left: 1.1mm;
+      top: 1.5mm;
+      bottom: 1.5mm;
+      width: 1px;
+      background-color: var(--line-hair);
+    }
+
+    .timeline-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4mm;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -3.15mm;
+      top: 1.3mm;
+      width: 1.8mm;
+      height: 1.8mm;
+      border-radius: 50%;
+      background-color: var(--primary-ai);
+      border: 1.5px solid var(--surface-light);
+      box-shadow: 0 0 0 1px var(--primary-ai);
+    }
+
+    .timeline-item.is-highlight::before {
+      background-color: var(--accent-koke);
+      box-shadow: 0 0 0 1px var(--accent-koke);
+    }
+
+    .timeline-time-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 2mm;
+      font-size: 7.6pt;
+      font-weight: 700;
+      color: var(--primary-ai);
+      line-height: 1.32;
+    }
+
+    .timeline-item.is-highlight .timeline-time-heading {
+      color: var(--accent-koke);
+    }
+
+    .timeline-time-num {
+      font-family: var(--font-serif);
+      font-size: 8pt;
+      letter-spacing: 0.04em;
+    }
+
+    .timeline-desc {
+      margin: 0;
+      font-size: 6.9pt;
+      line-height: 1.44;
+      color: var(--ink-muted);
+    }
+
+    .timeline-photo-frame {
+      margin-top: 1.2mm;
+      width: 100%;
+      height: 19mm;
+      background-color: var(--surface-mist);
+      border: 1px solid var(--line-hair);
+      overflow: hidden;
+    }
+
+    .timeline-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* 追加セクション：働く大人の「こもれる環境スペック」ストリップ */
+    .spec-strip {
+      background-color: var(--bg-paper);
+      border: 1px solid var(--line-hair);
+      padding: 2.4mm 3.8mm;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3.5mm;
+    }
+
+    .spec-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5mm;
+      padding-right: 2mm;
+      border-right: 1px solid var(--line-hair);
+    }
+
+    .spec-cell:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .spec-label {
+      font-size: 5.8pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent-koke);
+      text-transform: uppercase;
+    }
+
+    .spec-value {
+      font-family: var(--font-serif);
+      font-size: 7.4pt;
+      font-weight: 600;
+      color: var(--primary-ai);
+      line-height: 1.3;
+    }
+
+    .spec-note {
+      font-size: 6.2pt;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    /* 3. 下段グリッド（左：プラン詳細＆3大特典 / 右：アクセス＆公式予約QR） */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 67mm;
+      gap: 5mm;
+      align-items: stretch;
+    }
+
+    .plan-box {
+      border: 1px solid var(--primary-ai);
+      background-color: var(--surface-light);
+      padding: 3.8mm 4.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2.2mm;
+    }
+
+    .plan-header-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1mm;
+    }
+
+    .plan-tag {
+      align-self: flex-start;
+      background-color: var(--primary-ai);
+      color: var(--surface-light);
+      font-size: 6.4pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 0.7mm 2.2mm;
+    }
+
+    .plan-name {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 9.6pt;
+      font-weight: 600;
+      color: var(--ink-sumi);
+      line-height: 1.35;
+    }
+
+    .plan-price-line {
+      display: flex;
+      align-items: baseline;
+      gap: 2mm;
+      margin: 0;
+    }
+
+    .plan-price-amount {
+      font-family: var(--font-serif);
+      font-size: 14.2pt;
+      font-weight: 600;
+      color: var(--primary-ai);
+      letter-spacing: 0.02em;
+    }
+
+    .plan-price-note {
+      font-size: 6.8pt;
+      color: var(--ink-muted);
+    }
+
+    .benefits-panel {
+      background-color: var(--bg-paper);
+      border: 1px solid var(--line-hair);
+      padding: 2.6mm 3.2mm;
+      display: flex;
+      flex-direction: column;
+      gap: 1.3mm;
+    }
+
+    .benefits-title {
+      margin: 0;
+      font-size: 7pt;
+      font-weight: 700;
+      color: var(--accent-koke);
+      letter-spacing: 0.06em;
+    }
+
+    .benefits-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1mm;
+      font-size: 6.8pt;
+      line-height: 1.42;
+      color: var(--ink-sumi);
+    }
+
+    .benefits-list strong {
+      color: var(--primary-ai);
+    }
+
+    .access-cta-column {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 3mm;
+    }
+
+    .access-card {
+      border: 1px solid var(--line-hair);
+      background-color: var(--surface-light);
+      padding: 3mm 3.5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8mm;
+      flex: 1;
+    }
+
+    .access-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 7.8pt;
+      font-weight: 600;
+      color: var(--ink-sumi);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .access-title span {
+      font-family: var(--font-sans);
+      font-size: 6.3pt;
+      font-weight: 500;
+      color: var(--accent-koke);
+    }
+
+    .access-map-svg {
+      width: 100%;
+      height: 23mm;
+      background-color: var(--bg-paper);
+      border: 1px solid var(--line-hair);
+      display: block;
+    }
+
+    .access-address {
+      margin: 0;
+      font-size: 6.4pt;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .cta-box {
+      background-color: var(--primary-ai);
+      color: var(--surface-light);
+      padding: 3mm 3.5mm;
+      display: flex;
+      align-items: center;
+      gap: 3mm;
+    }
+
+    .qr-frame {
+      width: 15.5mm;
+      height: 15.5mm;
+      background-color: var(--surface-light);
+      padding: 1.2mm;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cta-text-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6mm;
+    }
+
+    .cta-en {
+      font-family: var(--font-serif);
+      font-size: 5.8pt;
+      letter-spacing: 0.16em;
+      color: #C7D3C0;
+      text-transform: uppercase;
+    }
+
+    .cta-heading {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 8.2pt;
+      font-weight: 600;
+      line-height: 1.32;
+      color: var(--surface-light);
+    }
+
+    .cta-url {
+      font-size: 6.2pt;
+      letter-spacing: 0.04em;
+      color: rgba(252, 251, 247, 0.8);
+    }
+
+    /* 4. 最下部フッター帯 */
+    .flyer-footer {
+      border-top: 1px solid var(--line-hair);
+      padding-top: 2.5mm;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4mm;
+      font-size: 7.4pt;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .footer-brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 2.2mm;
+      color: var(--ink-sumi);
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 8.2pt;
+    }
+
+    .footer-brand-sep {
+      color: var(--line-hair);
+    }
+
+    /* 画面幅が狭いときのレスポンシブ調整 */
+    @media (max-width: 820px) {
+      .pc-br {
+        display: none;
+      }
+
+      .preview-stage {
+        padding: 16px 12px 36px;
+      }
+
+      .a4-sheet {
+        width: 100%;
+        min-height: auto;
+        padding: 20px 16px 18px;
+        gap: 18px;
+      }
+
+      .back-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .header-sub-pill {
+        border-left: none;
+        padding-left: 0;
+        font-size: 11px;
+        white-space: normal;
+      }
+
+      .back-main-title {
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      .middle-grid,
+      .bottom-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .spec-strip {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 12px;
+      }
+
+      .spec-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--line-hair);
+        padding-right: 0;
+        padding-bottom: 8px;
+      }
+
+      .spec-cell:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .spec-value {
+        font-size: 13px;
+      }
+
+      .spec-note {
+        font-size: 11px;
+      }
+
+      .empathy-column,
+      .timeline-column,
+      .plan-box,
+      .access-card {
+        padding: 14px;
+      }
+
+      .empathy-head,
+      .timeline-title,
+      .plan-name {
+        font-size: 14px;
+      }
+
+      .empathy-list li,
+      .timeline-desc,
+      .benefits-list,
+      .access-address {
+        font-size: 12px;
+      }
+
+      .timeline-time-heading {
+        font-size: 12.5px;
+      }
+
+      .timeline-time-num {
+        font-size: 13px;
+      }
+
+      .timeline-photo-frame {
+        height: 120px;
+      }
+
+      .empathy-visual {
+        height: 170px;
+        min-height: 0;
+        max-height: none;
+      }
+
+      .plan-price-amount {
+        font-size: 20px;
+      }
+
+      .access-map-svg {
+        height: 110px;
+      }
+
+      .cta-box {
+        padding: 12px 14px;
+      }
+
+      .qr-frame {
+        width: 64px;
+        height: 64px;
+      }
+
+      .cta-heading {
+        font-size: 13.5px;
+      }
+
+      .flyer-footer {
+        font-size: 11px;
+        padding-top: 12px;
+      }
+    }
+
+    /* 印刷（A4）設定 */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background-color: var(--surface-light);
+        width: 210mm;
+        height: 297mm;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .preview-stage {
+        padding: 0;
+        gap: 0;
+        min-height: auto;
+      }
+
+      .preview-note {
+        display: none !important;
+      }
+
+      .a4-sheet {
+        width: 210mm;
+        min-height: 297mm;
+        height: 297mm;
+        box-shadow: none;
+        padding: 13mm 15.5mm 12mm;
+        page-break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-stage">
+    <div class="preview-note">
+      <span>A4 縦（210mm × 297mm）チラシ裏面レイアウト</span>
+      <button type="button" class="btn-print" onclick="window.print()">A4で印刷 / PDF保存</button>
+    </div>
+
+    <article class="a4-sheet" aria-label="緑水亭 チラシ A4 裏面">
+      <!-- ① 上部見出し（引き締めたコンパクト構成） -->
+      <header class="back-header">
+        <div class="header-title-group">
+          <span class="eyebrow-label">WORK &amp; REST IN YUGAWARA</span>
+          <h1 class="back-main-title">通知を切って、湯河原へ。思考を整える平日。</h1>
+        </div>
+        <div class="header-sub-pill">13:00 IN 〜 翌12:00 OUT</div>
+      </header>
+
+      <!-- ② 中段：左（共感チェック＋写真＋締め） ／ 右（23時間滞在タイムライン） -->
+      <section class="middle-grid" aria-label="おすすめの過ごし方と滞在スケジュール">
+        <!-- 左カラム -->
+        <div class="empathy-column">
+          <div class="empathy-top">
+            <h2 class="empathy-head">こんな平日の夜、思い当たりませんか？</h2>
+            <ul class="empathy-list">
+              <li>チャットと画面に追われ、オフの時間になっても思考がクールダウンしない</li>
+              <li>近くのカフェやコワーキングだと、長居の気まずさや雑音で集中が途切れる</li>
+              <li>ひとり旅で温泉宿を探すと、2名〜の条件や割高な料金で諦めがち</li>
+              <li>そろそろキーボードから手を離し、静かな畳の上で深呼吸したい</li>
+            </ul>
+          </div>
+
+          <div class="empathy-visual">
+            <img src="img/特徴.jpg" alt="緑水亭の静かな和室での仕事風景">
+          </div>
+
+          <p class="empathy-closing">
+            環境をまるごと変えてしまえば、仕事の進み方も、帰りの足取りもきっと変わる。
+          </p>
+        </div>
+
+        <!-- 右カラム -->
+        <div class="timeline-column">
+          <div class="timeline-header">
+            <h2 class="timeline-title">湯河原リモート滞在の1日（最大23時間ステイ）</h2>
+            <span class="timeline-badge">TIMELINE</span>
+          </div>
+
+          <div class="timeline-steps">
+            <div class="timeline-item">
+              <div class="timeline-time-heading">
+                <span class="timeline-time-num">13:00</span>
+                <span>ちょっと早めのチェックイン</span>
+              </div>
+              <p class="timeline-desc">着いたらすぐ光Wi-Fiにつないで、まずは温かいお茶をひと口。午後の集中タイムへ。</p>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-time-heading">
+                <span class="timeline-time-num">17:30</span>
+                <span>画面を閉じて、源泉掛け流しへ</span>
+              </div>
+              <p class="timeline-desc">夕暮れの湯船に浸かれば、溜まった画面疲れも今日のタスクもすっとほどけていく。</p>
+              <div class="timeline-photo-frame" aria-label="源泉掛け流し温泉イメージ">
+                <img src="img/アートボード 1.jpg" alt="湯気の立つ木造の源泉掛け流し温泉">
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-time-heading">
+                <span class="timeline-time-num">19:00</span>
+                <span>夕食（季節の会席料理）</span>
+              </div>
+              <p class="timeline-desc">地元の旬と地酒を味わいながら、夜は思い切ってスマホも仕事も手放す時間。</p>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-time-heading">
+                <span class="timeline-time-num">21:30</span>
+                <span>夜のゆるい時間・特製夜食</span>
+              </div>
+              <p class="timeline-desc">静かな部屋でページをめくるもよし、企画を練るもよし。お腹がすいたら板長特製おにぎりを。</p>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-time-heading">
+                <span class="timeline-time-num">翌 08:00</span>
+                <span>朝風呂＆炊きたて和朝食</span>
+              </div>
+              <p class="timeline-desc">朝の光と温泉で頭をすっきりさせたら、炊きたてご飯でエネルギーチャージ。</p>
+            </div>
+
+            <div class="timeline-item is-highlight">
+              <div class="timeline-time-heading">
+                <span class="timeline-time-num">翌 12:00</span>
+                <span>ゆったりレイトチェックアウト</span>
+              </div>
+              <p class="timeline-desc">午前のオンラインミーティングを終えてから荷造り。お昼どきに軽やかに帰路へ。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 追加セクション：働く大人の「こもれる環境スペック」 -->
+      <section class="spec-strip" aria-label="通信・客室・温泉スペック">
+        <div class="spec-cell">
+          <span class="spec-label">NETWORK</span>
+          <span class="spec-value">全室高速光Wi-Fi（下り150Mbps+）</span>
+          <span class="spec-note">客室別回線・Web会議もスムーズ</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">ROOM &amp; GEAR</span>
+          <span class="spec-value">純和室個室＋モニター等4点無料貸出</span>
+          <span class="spec-note">外付けモニター・膝上デスク・電源タップ・ライト</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">ONSEN</span>
+          <span class="spec-value">弱アルカリ性・源泉掛け流し</span>
+          <span class="spec-note">24時間入浴可（清掃時除く）・目と肩をリセット</span>
+        </div>
+      </section>
+
+      <!-- ③ 下段：左（プラン詳細＆3大特典） ／ 右（アクセス地図＆予約QR） -->
+      <section class="bottom-grid" aria-label="宿泊プラン詳細とご予約案内">
+        <!-- プラン＆3大特典 -->
+        <div class="plan-box">
+          <div class="plan-header-row">
+            <span class="plan-tag">平日・1日3室限定プラン</span>
+            <h2 class="plan-name">働く大人の「ひとり湯河原リモート」1泊2食付</h2>
+            <p class="plan-price-line">
+              <span class="plan-price-amount">24,200円〜</span>
+              <span class="plan-price-note">（1名1室利用・税込・入湯税別）</span>
+            </p>
+          </div>
+
+          <div class="benefits-panel">
+            <h3 class="benefits-title">【公式サイト直接予約・3つの限定特典】</h3>
+            <ul class="benefits-list">
+              <li><strong>① 最大23時間ステイ：</strong>通常15:00イン／10:00アウトを「13:00イン／翌12:00アウト」へ無料延長</li>
+              <li><strong>② リモート快適セット無料貸出：</strong>外付けモニター・膝上デスク・電源タップ・デスクライトを事前にお部屋へ用意</li>
+              <li><strong>③ 板長特製「夜食おにぎり」進呈：</strong>夜更かしや湯上がりに嬉しい、地元梅とじゃこの手作りおにぎりをお部屋へ</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- アクセス＆予約QR -->
+        <div class="access-cta-column">
+          <div class="access-card">
+            <h3 class="access-title">
+              アクセス
+              <span>東京駅から約90分</span>
+            </h3>
+            <svg class="access-map-svg" viewBox="0 0 240 86" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JR湯河原駅から緑水亭までのアクセスマップ">
+              <path d="M0 68 Q75 56 145 64 T240 54" fill="none" stroke="#D5CFC2" stroke-width="5" opacity="0.65"/>
+              <line x1="12" y1="22" x2="108" y2="22" stroke="#1E2421" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="16" y="14" font-size="6.5" fill="#555C57" font-family="'Zen Kaku Gothic New', sans-serif">JR東海道線（東京駅より特急約75分）</text>
+              <rect x="64" y="16" width="38" height="12" rx="1.5" fill="#FCFBF7" stroke="#1E2421" stroke-width="1.2"/>
+              <text x="83" y="24.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="#1E2421" font-family="'Zen Kaku Gothic New', sans-serif">湯河原駅</text>
+              <path d="M83 28 L83 50 L168 50" fill="none" stroke="#6E7F59" stroke-width="1.8"/>
+              <text x="125" y="44" text-anchor="middle" font-size="6.3" font-weight="700" fill="#6E7F59" font-family="'Zen Kaku Gothic New', sans-serif">バス約12分 / タクシー約8分</text>
+              <rect x="168" y="40" width="56" height="20" rx="2" fill="#2B4C59"/>
+              <text x="196" y="52.5" text-anchor="middle" font-size="8" font-weight="700" fill="#FCFBF7" font-family="'Zen Old Mincho', serif" letter-spacing="0.12em">緑水亭</text>
+            </svg>
+            <p class="access-address">
+              〒259-0314 神奈川県足柄下郡湯河原町宮上<br>
+              TEL：0465-62-4126（受付 9:00〜20:00）
+            </p>
+          </div>
+
+          <div class="cta-box">
+            <div class="qr-frame" aria-label="公式サイト予約QRコード">
+              <svg viewBox="0 0 36 36" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <rect width="36" height="36" fill="#FCFBF7"/>
+                <g fill="#1E2421">
+                  <path d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6z"/>
+                  <path d="M24 2h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6z"/>
+                  <path d="M2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2z"/>
+                  <rect x="15" y="3" width="2" height="4"/>
+                  <rect x="19" y="5" width="3" height="2"/>
+                  <rect x="14" y="10" width="4" height="2"/>
+                  <rect x="3" y="15" width="4" height="2"/>
+                  <rect x="10" y="14" width="2" height="5"/>
+                  <rect x="15" y="15" width="6" height="6"/>
+                  <rect x="17" y="17" width="2" height="2" fill="#FCFBF7"/>
+                  <rect x="24" y="15" width="3" height="3"/>
+                  <rect x="30" y="14" width="4" height="2"/>
+                  <rect x="28" y="19" width="6" height="2"/>
+                  <rect x="15" y="24" width="2" height="4"/>
+                  <rect x="19" y="23" width="3" height="3"/>
+                  <rect x="24" y="24" width="4" height="4"/>
+                  <rect x="30" y="25" width="4" height="3"/>
+                  <rect x="14" y="31" width="5" height="3"/>
+                  <rect x="22" y="30" width="4" height="4"/>
+                  <rect x="29" y="31" width="5" height="3"/>
+                </g>
+              </svg>
+            </div>
+            <div class="cta-text-group">
+              <span class="cta-en">OFFICIAL RESERVATION</span>
+              <h3 class="cta-heading">公式限定特典つき<br>空室・日程を見る</h3>
+              <span class="cta-url">ryokusuitei-yugawara.jp</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ④ 最下部フッター帯 -->
+      <footer class="flyer-footer">
+        <div class="footer-brand-mini">
+          <span>創業八十年 湯河原温泉 緑水亭</span>
+          <span class="footer-brand-sep" aria-hidden="true">｜</span>
+          <span style="font-family: var(--font-sans); font-weight: 400; font-size: 7.2pt; color: var(--ink-muted);">YUGAWARA ONSEN RYOKUSUITEI</span>
+        </div>
+        <div>※掲載料金は平日1名1室利用時の最低料金です。時期により変動する場合がございます。</div>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
+```[cite: 9, 10, 11, 12]

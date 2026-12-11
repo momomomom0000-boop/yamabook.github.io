@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>緑水亭｜平日・おひとり様リモートワーク宿泊プラン</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fraunces + Zen Old Mincho / Outfit + Zen Kaku Gothic New -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Outfit:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#F4F1EA] text-[#222222] selection:bg-[#1E352B] selection:text-[#F4F1EA]">
+
+  <!-- ========================================================================
+       グローバルヘッダー（生成り背景 × 深緑アクセント × 極細1px線）
+       ======================================================================== -->
+  <header class="sticky top-0 z-50 bg-[#F4F1EA]/95 backdrop-blur-md border-b border-[#D5CFC2]">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-10 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- 左：旅館ロゴマーク（ワイド版） -->
+      <a href="#top" class="flex items-center group focus:outline-none">
+        <img
+          src="svg/logo_wide_bold.svg"
+          alt="創業80年 湯河原温泉 緑水亭"
+          class="h-11 sm:h-[54px] w-auto object-contain transition-opacity duration-300 group-hover:opacity-80"
+          loading="eager"
+        />
+      </a>
+
+      <!-- 中央〜右：ナビゲーションリンク -->
+      <nav aria-label="グローバルナビゲーション" class="hidden md:flex items-center gap-8 text-xs font-medium tracking-[0.12em] text-[#222222]">
+        <a href="#reasons" class="hover:text-[#8C6239] transition-colors py-2">緑水亭が選ばれる理由</a>
+        <a href="#schedule" class="hover:text-[#8C6239] transition-colors py-2">滞在の1日</a>
+        <a href="#plan" class="hover:text-[#8C6239] transition-colors py-2">プラン詳細</a>
+        <a href="#faq" class="hover:text-[#8C6239] transition-colors py-2">よくある質問</a>
+      </nav>
+
+      <!-- 右端：空室確認ボタン＆SPメニューボタン -->
+      <div class="flex items-center gap-2.5">
+        <a href="#plan" class="inline-flex items-center justify-center px-4 sm:px-5 py-2.5 bg-[#1E352B] hover:bg-[#15261F] text-[#F4F1EA] text-xs font-medium tracking-[0.12em] rounded-[2px] transition-colors">
+          空室を見る
+        </a>
+        <button type="button" id="btn-sp-menu" aria-label="メニューを開く" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 border border-[#D5CFC2] text-[#222222] rounded-[2px]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- SPドロワーナビ -->
+    <div id="sp-nav-drawer" class="hidden md:hidden bg-[#F4F1EA] border-t border-[#D5CFC2] px-6 py-4 space-y-3 text-xs tracking-[0.12em]">
+      <a href="#reasons" class="block py-2 border-b border-[#D5CFC2]/60">緑水亭が選ばれる理由</a>
+      <a href="#schedule" class="block py-2 border-b border-[#D5CFC2]/60">滞在の1日</a>
+      <a href="#plan" class="block py-2 border-b border-[#D5CFC2]/60">プラン詳細</a>
+      <a href="#faq" class="block py-2">よくある質問</a>
+    </div>
+  </header>
+
+  <main id="top">
+  <!-- ======================================================================
+         ① ファーストビュー（FV）：モバイルロゴ最上部配置＆透明感アップ版
+         ====================================================================== -->
+    <section class="relative w-full min-h-[600px] sm:min-h-[680px] lg:min-h-[740px] flex items-center overflow-hidden bg-[#1A211D]">
+      <!-- 背景写真：和室の窓・庭園の緑と紅葉（PC/SPレスポンシブ切替） -->
+      <picture>
+        <source media="(max-width: 767px)" srcset="img/fv_sp.jpg">
+        <img
+          src="img/fv_main.jpg"
+          onerror="this.onerror=null;this.src='https://placehold.co/1920x900/1E352B/F4F1EA?text=RYOKUSUITEI+YUGAWARA';"
+          alt="湯河原の緑と紅葉を望む老舗旅館の窓辺"
+          class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
+        />
+      </picture>
+      <!-- 障子・格子フレームを思わせる建築的オーバーレイ -->
+      <div class="fv-shoji-overlay absolute inset-0"></div>
+
+      <!-- 繊細な建築グリッド線（カンプの障子・窓枠の縦横リズムを再現） -->
+      <div class="pointer-events-none absolute inset-0 max-w-[1360px] mx-auto px-6 sm:px-12 hidden lg:block" aria-hidden="true">
+        <div class="w-full h-full border-x border-[#F4F1EA]/15 grid grid-cols-12">
+          <div class="col-span-6 border-r border-[#F4F1EA]/15"></div>
+          <div class="col-span-6"></div>
+        </div>
+      </div>
+
+      <!-- メインコンテンツコンテナ -->
+      <div class="relative z-10 w-full max-w-[1200px] mx-auto px-6 sm:px-12 pt-10 pb-14 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- モバイル専用FVロゴ（フルロゴ削除・logo_mobile.svgを生成り色でなじませる） -->
+        <div class="lg:hidden mb-1">
+          <img
+            src="svg/logo_mobile.svg"
+            alt="緑水亭"
+            class="logo-mobile-kinari w-[260px] sm:w-[320px] h-auto block opacity-100"
+            loading="eager"
+          />
+        </div>
+
+        <!-- 左カラム：キャッチコピー・サブコピー・信頼バッジ・CTA -->
+        <div class="lg:col-span-8 text-[#F4F1EA]">
+          <p class="inline-flex items-center gap-2.5 text-[11px] sm:text-xs tracking-[0.2em] text-[#F4F1EA]/90 mb-5 border-b border-[#F4F1EA]/35 pb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#C89B6E]"></span>
+            <span>平日限定・1日3室｜おひとり様リモートワーク滞在</span>
+          </p>
+
+          <h1 class="font-heading heading-jp text-3xl sm:text-5xl lg:text-[52px] font-semibold leading-[1.35] tracking-[0.06em] mb-6 drop-shadow-sm">
+            <span class="phrase">疲れたらすぐ温泉。</span><br>
+            <span class="phrase">そんな平日もいいじゃない。</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-[#F4F1EA]/90 leading-[1.95] max-w-[560px] mb-8 font-normal">
+            昔の文豪は缶詰、今の僕らは湯河原でリモートワーク。<br>
+            創業80年の老舗旅館「緑水亭」で始める、ひとり気ままな平日滞在。
+          </p>
+
+          <!-- 3つの信頼バッジ（カンプの3列カード配置を再現） -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-[640px] mb-5">
+            <div class="bg-[#F4F1EA]/95 text-[#222222] px-4 py-3 rounded-[2px] border border-[#D5CFC2] flex items-center gap-2.5">
+              <span class="font-heading text-xs font-semibold text-[#8C6239]">01</span>
+              <span class="text-xs font-medium tracking-[0.05em]">おひとり様専用料金</span>
+            </div>
+            <div class="bg-[#F4F1EA]/95 text-[#222222] px-4 py-3 rounded-[2px] border border-[#D5CFC2] flex items-center gap-2.5">
+              <span class="font-heading text-xs font-semibold text-[#8C6239]">02</span>
+              <span class="text-xs font-medium tracking-[0.05em]">高速光Wi-Fi・電源完備</span>
+            </div>
+            <div class="bg-[#F4F1EA]/95 text-[#222222] px-4 py-3 rounded-[2px] border border-[#D5CFC2] flex items-center gap-2.5">
+              <span class="font-heading text-xs font-semibold text-[#8C6239]">03</span>
+              <span class="text-xs font-medium tracking-[0.05em]">源泉掛け流し×旬の会席</span>
+            </div>
+          </div>
+
+          <!-- メインCTAボタン（カンプの横長CTA帯を再現） -->
+          <div class="max-w-[640px]">
+            <a href="#plan" class="w-full sm:w-auto min-w-[320px] sm:min-w-[440px] inline-flex items-center justify-between px-7 py-4 bg-[#1E352B] hover:bg-[#15261F] text-[#F4F1EA] border border-[#F4F1EA]/30 rounded-[2px] text-sm font-medium tracking-[0.12em] transition-all shadow-lg group">
+              <span>公式限定特典つきで空室を見る</span>
+              <span class="font-body text-base transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </a>
+            <p class="mt-3 text-[11px] sm:text-xs text-[#F4F1EA]/80 tracking-[0.06em]">
+              ※公式Webサイト直接予約限定：最大23時間ステイ＆リモート快適セット無料貸出つき
+            </p>
+          </div>
+        </div>
+
+        <!-- 右カラム（PC専用）：窓枠越しの半透明ロゴ銘板（サイズ調整済み） -->
+        <div class="hidden lg:flex lg:col-span-4 justify-end items-center lg:pr-4">
+          <div class="rounded-[2px]">
+            <img
+              src="svg/logo_tate.svg"
+              alt="湯河原温泉 緑水亭 YUGAWARA EST. 80 YEARS"
+              class="w-[150px] xl:w-[170px] h-auto block rounded-[1px] opacity-85"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ② 共感・課題提起セクション（1920Wカンプ準拠 中央寄せチェックリスト＋極細枠まとめ）
+         ====================================================================== -->
+    <section class="py-20 sm:py-28 px-6 sm:px-12 bg-[#F4F1EA] border-b border-[#D5CFC2]">
+      <div class="max-w-[780px] mx-auto">
+        <div class="text-center mb-12">
+          <span class="block font-body text-[11px] tracking-[0.28em] text-[#8C6239] uppercase mb-3">
+            WORK &amp; REST
+          </span>
+          <h2 class="font-heading heading-jp text-xl sm:text-[26px] font-semibold text-[#222222] leading-[1.65] tracking-[0.06em]">
+            <span class="phrase">毎日モニターと向き合う僕ら、</span><wbr><span class="phrase">そろそろ「環境」を</span><wbr><span class="phrase">変えたい頃かもしれない。</span>
+          </h2>
+        </div>
+
+        <!-- チェックマーク付きリスト -->
+        <ul class="space-y-5 sm:space-y-6 max-w-[600px] mx-auto mb-14 text-sm sm:text-[15px] text-[#222222]">
+          <li class="flex items-start gap-3.5">
+            <span class="w-5 h-5 border border-[#1E352B] rounded-[2px] inline-flex items-center justify-center text-[#1E352B] text-xs font-bold mt-0.5 shrink-0" aria-hidden="true">✓</span>
+            <span class="leading-[1.85]">自宅リモート続きで、仕事が終わっても頭がずっとオンラインのまま</span>
+          </li>
+          <li class="flex items-start gap-3.5">
+            <span class="w-5 h-5 border border-[#1E352B] rounded-[2px] inline-flex items-center justify-center text-[#1E352B] text-xs font-bold mt-0.5 shrink-0" aria-hidden="true">✓</span>
+            <span class="leading-[1.85]">カフェやコワーキングだと、周りの通話や視線が気になって深く潜れない</span>
+          </li>
+          <li class="flex items-start gap-3.5">
+            <span class="w-5 h-5 border border-[#1E352B] rounded-[2px] inline-flex items-center justify-center text-[#1E352B] text-xs font-bold mt-0.5 shrink-0" aria-hidden="true">✓</span>
+            <span class="leading-[1.85]">目も肩も限界。たまにはスマホを置いて、広い空間で足を伸ばしたい</span>
+          </li>
+        </ul>
+
+        <!-- 上下1pxラインで囲んだ締めコピー（カンプの水平罫線ボックスを再現） -->
+        <div class="max-w-[680px] mx-auto py-7 px-4 border-t border-b border-[#8C6239]/50 text-center">
+          <p class="font-heading heading-jp text-base sm:text-[19px] font-semibold text-[#222222] leading-[1.85] tracking-[0.05em]">
+            <span class="phrase">必要なのはガッツリした有給休暇じゃなくて、</span><br class="hidden sm:inline">
+            <span class="phrase">いつもの仕事を</span><wbr><span class="phrase">「心地いい場所」に持ち込むこと</span><wbr><span class="phrase">なんじゃないか。</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ③ コンセプト＆3つの特徴セクション（1920Wカンプ準拠 画像×テキスト交互配置）
+         ====================================================================== -->
+    <section id="reasons" class="py-20 sm:py-28 px-6 sm:px-12 bg-[#F4F1EA] border-b border-[#D5CFC2]">
+      <div class="max-w-[960px] mx-auto">
+        <!-- コンセプト見出し＆リード文 -->
+        <div class="max-w-[740px] mx-auto mb-20 sm:mb-24">
+          <span class="block font-body text-[11px] tracking-[0.28em] text-[#8C6239] uppercase mb-3">
+            CONCEPT &amp; 3 REASONS
+          </span>
+          <h2 class="font-heading heading-jp text-2xl sm:text-[32px] font-semibold text-[#222222] leading-[1.55] tracking-[0.06em] mb-7">
+            <span class="phrase">Wi-Fiと温泉さえあれば、</span><wbr><span class="phrase">平日の湯河原は</span><wbr><span class="phrase">最高のオフィスになる。</span>
+          </h2>
+          <p class="text-sm sm:text-[15px] text-[#3A3733] leading-[2.05]">
+            箱根と熱海のあいだにある、静かな温泉街・湯河原。<br>
+            かつて文豪たちが執筆のためにこもったこの町で、創業80年の「緑水亭」が平日の広い和室をひとり客向けに開放してくれた。ビジネスホテルの狭いデスクとはまるで違う、ゆとりある畳の空間。<br>
+            仕事に没頭して、煮詰まったらすぐ館内の源泉掛け流しへ。<br>
+            そんな贅沢な平日の過ごし方、けっこうアリだと思う。
+          </p>
+        </div>
+
+        <!-- 3つの特徴（ジグザグ交互レイアウト） -->
+        <div class="space-y-20 sm:space-y-28">
+          <!-- 01. PRIVATE SPACE（左：写真 / 右：テキスト） -->
+          <article class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+            <div class="md:col-span-6">
+              <div class="photo-frame aspect-[4/3] rounded-[2px] border border-[#D5CFC2]">
+                <img
+                  src="img/feature_01_room.jpg"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x600/ECE7DC/222222?text=01.+PRIVATE+SPACE';"
+                  alt="障子から自然光が差し込む広い純和室"
+                />
+              </div>
+            </div>
+            <div class="md:col-span-6 md:pl-2">
+              <p class="font-body text-xs tracking-[0.22em] text-[#8C6239] font-medium uppercase mb-2.5">
+                01. PRIVATE SPACE
+              </p>
+              <h3 class="font-heading heading-jp text-xl sm:text-2xl font-semibold text-[#222222] leading-[1.55] tracking-[0.05em] mb-4">
+                <span class="phrase">ひとりじゃ広すぎる</span><wbr><span class="phrase">畳の部屋を贅沢に独占</span>
+              </h3>
+              <p class="text-sm sm:text-[15px] text-[#3A3733] leading-[1.95]">
+                狭いシングルルームとは別世界。<br>
+                大の字になれる広い畳の空間が、思考に余白を作ってくれる。
+              </p>
+            </div>
+          </article>
+
+          <!-- 02. NATURAL ONSEN（左：テキスト / 右：写真） -->
+          <article class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+            <div class="md:col-span-6 order-2 md:order-1 md:pr-2">
+              <p class="font-body text-xs tracking-[0.22em] text-[#8C6239] font-medium uppercase mb-2.5">
+                02. NATURAL ONSEN
+              </p>
+              <h3 class="font-heading heading-jp text-xl sm:text-2xl font-semibold text-[#222222] leading-[1.55] tracking-[0.05em] mb-4">
+                <span class="phrase">PCを閉じたら、</span><wbr><span class="phrase">浴衣のまま館内の</span><wbr><span class="phrase">源泉掛け流しへ</span>
+              </h3>
+              <p class="text-sm sm:text-[15px] text-[#3A3733] leading-[1.95]">
+                タスクがひと段落したら、そのまま名湯へ。湯河原のやさしいお湯が、モニター疲れの目と肩をふわっとほぐしてくれる。
+              </p>
+            </div>
+            <div class="md:col-span-6 order-1 md:order-2">
+              <div class="photo-frame aspect-[4/3] rounded-[2px] border border-[#D5CFC2]">
+                <img
+                  src="img/feature_02_onsen.jpg"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x600/ECE7DC/222222?text=02.+NATURAL+ONSEN';"
+                  alt="夕暮れの静かな露天風呂"
+                />
+              </div>
+            </div>
+          </article>
+
+          <!-- 03. KAISEKI DINING（左：写真 / 右：テキスト） -->
+          <article class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+            <div class="md:col-span-6">
+              <div class="photo-frame aspect-[4/3] rounded-[2px] border border-[#D5CFC2]">
+                <img
+                  src="img/feature_03_kaiseki.jpg"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x600/ECE7DC/222222?text=03.+KAISEKI+DINING';"
+                  alt="旬の食材を盛り込んだ季節の和食・会席料理"
+                />
+              </div>
+            </div>
+            <div class="md:col-span-6 md:pl-2">
+              <p class="font-body text-xs tracking-[0.22em] text-[#8C6239] font-medium uppercase mb-2.5">
+                03. KAISEKI DINING
+              </p>
+              <h3 class="font-heading heading-jp text-xl sm:text-2xl font-semibold text-[#222222] leading-[1.55] tracking-[0.05em] mb-4">
+                <span class="phrase">ご飯の心配ゼロ。</span><wbr><span class="phrase">旬の会席をゆっくり味わう</span>
+              </h3>
+              <p class="text-sm sm:text-[15px] text-[#3A3733] leading-[1.95]">
+                「今日なに食べよう」と迷う時間もなし。<br>
+                地元の旬を使った本格会席料理を、一人でも気兼ねなくのんびり堪能できる。
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ④ 一日の過ごし方・タイムラインセクション（1920Wカンプ準拠 横帯カード6連）
+         ====================================================================== -->
+    <section id="schedule" class="py-20 sm:py-28 px-6 sm:px-12 bg-[#F4F1EA] border-b border-[#D5CFC2]">
+      <div class="max-w-[960px] mx-auto">
+        <!-- セクション導入コピー -->
+        <div class="max-w-[780px] mb-14 sm:mb-16">
+          <span class="block font-body text-[11px] tracking-[0.28em] text-[#8C6239] uppercase mb-3">
+            STAY TIMELINE · 23 HOURS
+          </span>
+          <h2 class="font-heading heading-jp text-xl sm:text-[28px] font-semibold text-[#222222] leading-[1.65] tracking-[0.05em] mb-4">
+            <span class="phrase">朝、鳥の声で目が覚める。</span><wbr><span class="phrase">頭がクリアなまま朝風呂に入って、</span><br class="hidden md:inline">
+            <span class="phrase">そのまま午前中のタスクを</span><wbr><span class="phrase">片付ける気持ちよさ。</span>
+          </h2>
+          <p class="text-sm sm:text-[15px] text-[#58544E] leading-[1.9]">
+            誰にも急かされず、自分のペースで一日を主導権を握れる感覚。<br>
+            こんな朝を過ごせた日は、それだけでいい一日になる気がする。
+          </p>
+        </div>
+
+        <!-- タイムライン帯カード（13:00 〜 翌12:00） -->
+        <div class="relative space-y-10 sm:space-y-12">
+          <!-- 13:00 -->
+          <div class="relative sm:flex sm:items-stretch">
+            <div class="sm:w-[112px] sm:shrink-0 sm:pr-6 sm:text-right sm:pt-1 mb-1.5 sm:mb-0">
+              <span class="font-heading text-base sm:text-lg font-semibold text-[#1E352B] tracking-wider">13:00</span>
+            </div>
+
+            <div class="hidden sm:flex sm:flex-col sm:items-center sm:w-8 sm:shrink-0 relative" aria-hidden="true">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#1E352B] ring-4 ring-[#F4F1EA] mt-2 z-10"></span>
+              <span class="w-[1.5px] bg-[#D5CFC2] flex-1 -mb-12"></span>
+            </div>
+
+            <div class="flex-1 sm:pl-6">
+              <div class="bg-[#ECE7DC] border border-[#D5CFC2] rounded-[2px] p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div class="md:col-span-7">
+                  <h3 class="font-heading heading-jp text-base sm:text-lg font-semibold text-[#222222] leading-[1.55] mb-2.5">
+                    <span class="phrase">昼下がりのチェックイン、</span><wbr><span class="phrase">まずは一服</span>
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#3A3733] leading-[1.9]">
+                    少し早めの13時に宿へ到着。Wi-Fiをつないで、まずは温かいお茶をひと口。<br>
+                    普段のデスクとは違う畳の匂いに、午後の仕事もなんだか捗りそうな予感。
+                  </p>
+                </div>
+                <div class="md:col-span-5">
+                  <div class="photo-frame aspect-[16/9] rounded-[2px] border border-[#D5CFC2]">
+                    <img
+                      src="img/schedule_1300_checkin.jpg"
+                      onerror="this.onerror=null;this.src='https://placehold.co/640x360/D8D2C5/222222?text=13:00+CHECK+IN';"
+                      alt="木の机に開いたノートPCと温かいお茶"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 17:30 -->
+          <div class="relative sm:flex sm:items-stretch">
+            <div class="sm:w-[112px] sm:shrink-0 sm:pr-6 sm:text-right sm:pt-1 mb-1.5 sm:mb-0">
+              <span class="font-heading text-base sm:text-lg font-semibold text-[#1E352B] tracking-wider">17:30</span>
+            </div>
+
+            <div class="hidden sm:flex sm:flex-col sm:items-center sm:w-8 sm:shrink-0 relative" aria-hidden="true">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#1E352B] ring-4 ring-[#F4F1EA] mt-2 z-10"></span>
+              <span class="w-[1.5px] bg-[#D5CFC2] flex-1 -mb-12"></span>
+            </div>
+
+            <div class="flex-1 sm:pl-6">
+              <div class="bg-[#ECE7DC] border border-[#D5CFC2] rounded-[2px] p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div class="md:col-span-7">
+                  <h3 class="font-heading heading-jp text-base sm:text-lg font-semibold text-[#222222] leading-[1.55] mb-2.5">
+                    <span class="phrase">PCをパタンと閉じて、</span><wbr><span class="phrase">そのまま湯船へ</span>
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#3A3733] leading-[1.9]">
+                    定時になったら、迷わずPCを閉じる。浴衣に着替えて夕暮れの露天風呂へ直行。<br>
+                    湯河原のやわらかいお湯に浸かれば、溜まったタスクも肩こりも湯気と一緒に消えていく。
+                  </p>
+                </div>
+                <div class="md:col-span-5">
+                  <div class="photo-frame aspect-[16/9] rounded-[2px] border border-[#D5CFC2]">
+                    <img
+                      src="img/schedule_1730_onsen.jpg"
+                      onerror="this.onerror=null;this.src='https://placehold.co/640x360/D8D2C5/222222?text=17:30+ONSEN';"
+                      alt="檜の湯桶と温泉の湯気"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 19:00 -->
+          <div class="relative sm:flex sm:items-stretch">
+            <div class="sm:w-[112px] sm:shrink-0 sm:pr-6 sm:text-right sm:pt-1 mb-1.5 sm:mb-0">
+              <span class="font-heading text-base sm:text-lg font-semibold text-[#1E352B] tracking-wider">19:00</span>
+            </div>
+
+            <div class="hidden sm:flex sm:flex-col sm:items-center sm:w-8 sm:shrink-0 relative" aria-hidden="true">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#1E352B] ring-4 ring-[#F4F1EA] mt-2 z-10"></span>
+              <span class="w-[1.5px] bg-[#D5CFC2] flex-1 -mb-12"></span>
+            </div>
+
+            <div class="flex-1 sm:pl-6">
+              <div class="bg-[#ECE7DC] border border-[#D5CFC2] rounded-[2px] p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div class="md:col-span-7">
+                  <h3 class="font-heading heading-jp text-base sm:text-lg font-semibold text-[#222222] leading-[1.55] mb-2.5">
+                    <span class="phrase">今夜のメインイベント、</span><wbr><span class="phrase">季節の会席と地酒</span>
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#3A3733] leading-[1.9]">
+                    「今夜は何を食べようか」とスマホで検索する手間はゼロ。<br>
+                    地魚のお造りや旬の山の幸、それに冷えた地酒を一杯。夜は思い切ってデジタルデトックス。
+                  </p>
+                </div>
+                <div class="md:col-span-5">
+                  <div class="photo-frame aspect-[16/9] rounded-[2px] border border-[#D5CFC2]">
+                    <img
+                      src="img/schedule_1900_kaiseki.jpg"
+                      onerror="this.onerror=null;this.src='https://placehold.co/640x360/D8D2C5/222222?text=19:00+KAISEKI';"
+                      alt="湯河原の旬を味わう季節の会席料理"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 21:30 -->
+          <div class="relative sm:flex sm:items-stretch">
+            <div class="sm:w-[112px] sm:shrink-0 sm:pr-6 sm:text-right sm:pt-1 mb-1.5 sm:mb-0">
+              <span class="font-heading text-base sm:text-lg font-semibold text-[#1E352B] tracking-wider">21:30</span>
+            </div>
+
+            <div class="hidden sm:flex sm:flex-col sm:items-center sm:w-8 sm:shrink-0 relative" aria-hidden="true">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#8C6239] ring-4 ring-[#F4F1EA] mt-2 z-10"></span>
+              <span class="w-[1.5px] bg-[#D5CFC2] flex-1 -mb-12"></span>
+            </div>
+
+            <div class="flex-1 sm:pl-6">
+              <div class="bg-[#ECE7DC] border border-[#D5CFC2] rounded-[2px] p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div class="md:col-span-7">
+                  <h3 class="font-heading heading-jp text-base sm:text-lg font-semibold text-[#222222] leading-[1.55] mb-2.5">
+                    <span class="phrase">畳に寝転んで読書、</span><wbr><span class="phrase">時々特製おにぎり</span>
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#3A3733] leading-[1.9]">
+                    食後は広い畳の上でごろり。積ん読だった文庫本をめくったり、新しい企画のアイデアをノートに書き留めたり。<br>
+                    小腹が空いたら板長特製のおにぎりを頬張る。よし、東京に帰ったら彼女に電話してこの宿の話をしよう。
+                  </p>
+                </div>
+                <div class="md:col-span-5">
+                  <div class="photo-frame aspect-[16/9] rounded-[2px] border border-[#D5CFC2]">
+                    <img
+                      src="img/schedule_2130_night.jpg"
+                      onerror="this.onerror=null;this.src='https://placehold.co/640x360/D8D2C5/222222?text=21:30+NIGHT+TIME';"
+                      alt="静かな夜の読書と寛ぎの時間"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 翌06:30 -->
+          <div class="relative sm:flex sm:items-stretch">
+            <div class="sm:w-[112px] sm:shrink-0 sm:pr-6 sm:text-right sm:pt-1 mb-1.5 sm:mb-0">
+              <span class="font-heading text-base sm:text-lg font-semibold text-[#1E352B] tracking-wider">翌06:30</span>
+            </div>
+
+            <div class="hidden sm:flex sm:flex-col sm:items-center sm:w-8 sm:shrink-0 relative" aria-hidden="true">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#1E352B] ring-4 ring-[#F4F1EA] mt-2 z-10"></span>
+              <span class="w-[1.5px] bg-[#D5CFC2] flex-1 -mb-12"></span>
+            </div>
+
+            <div class="flex-1 sm:pl-6">
+              <div class="bg-[#ECE7DC] border border-[#D5CFC2] rounded-[2px] p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div class="md:col-span-7">
+                  <h3 class="font-heading heading-jp text-base sm:text-lg font-semibold text-[#222222] leading-[1.55] mb-2.5">
+                    <span class="phrase">朝風呂と、</span><wbr><span class="phrase">湯気の立つ和朝食</span>
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#3A3733] leading-[1.9]">
+                    アラームいらず、鳥のさえずりで自然と目が覚める朝。<br>
+                    朝の澄んだ空気の中でひとっ風呂浴びて、炊きたての白米と干物の朝食を平らげれば、頭はすっかりクリア。
+                  </p>
+                </div>
+                <div class="md:col-span-5">
+                  <div class="photo-frame aspect-[16/9] rounded-[2px] border border-[#D5CFC2]">
+                    <img
+                      src="img/schedule_0630_breakfast.jpg"
+                      onerror="this.onerror=null;this.src='https://placehold.co/640x360/D8D2C5/222222?text=06:30+BREAKFAST';"
+                      alt="朝の光の中で味わう和朝食"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 翌12:00 -->
+          <div class="relative sm:flex sm:items-stretch">
+            <div class="sm:w-[112px] sm:shrink-0 sm:pr-6 sm:text-right sm:pt-1 mb-1.5 sm:mb-0">
+              <span class="font-heading text-base sm:text-lg font-semibold text-[#1E352B] tracking-wider">翌12:00</span>
+            </div>
+
+            <div class="hidden sm:flex sm:flex-col sm:items-center sm:w-8 sm:shrink-0 relative" aria-hidden="true">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#1E352B] ring-4 ring-[#F4F1EA] mt-2 z-10"></span>
+              <span class="w-[1.5px] bg-[#D5CFC2] flex-1"></span>
+            </div>
+
+            <div class="flex-1 sm:pl-6">
+              <div class="bg-[#ECE7DC] border border-[#D5CFC2] rounded-[2px] p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div class="md:col-span-7">
+                  <h3 class="font-heading heading-jp text-base sm:text-lg font-semibold text-[#222222] leading-[1.55] mb-2.5">
+                    <span class="phrase">午前中の仕事を片付けて、</span><wbr><span class="phrase">軽やかにチェックアウト</span>
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#3A3733] leading-[1.9]">
+                    チェックアウトは正午12時。朝イチの集中力で午前中のメール返信とミーティングをさくっと完了。<br>
+                    バックパックを背負って、なんだか少し誇らしい気分で午後の街へ戻る。
+                  </p>
+                </div>
+                <div class="md:col-span-5">
+                  <div class="photo-frame aspect-[16/9] rounded-[2px] border border-[#D5CFC2]">
+                    <img
+                      src="img/schedule_1200_checkout.jpg"
+                      onerror="this.onerror=null;this.src='https://placehold.co/640x360/D8D2C5/222222?text=12:00+CHECK+OUT';"
+                      alt="緑に囲まれた湯河原の庭園と帰路"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ⑤ プラン詳細・公式直接予約3大特典（アイコン追加版）
+         ====================================================================== -->
+    <section id="plan" class="py-20 sm:py-28 px-6 sm:px-12 bg-[#ECE7DC] border-b border-[#D5CFC2]">
+      <div class="max-w-[960px] mx-auto">
+        <div class="bg-[#FAF8F3] border border-[#1E352B] rounded-[2px] p-6 sm:p-12 shadow-sm">
+          <!-- プランヘッダー -->
+          <div class="text-center border-b border-[#D5CFC2] pb-8 mb-9">
+            <span class="inline-block px-3.5 py-1 bg-[#1E352B] text-[#F4F1EA] text-[11px] font-medium tracking-[0.16em] rounded-[2px] mb-4">
+              公式サイト直接予約・特別プラン
+            </span>
+            <h2 class="font-heading heading-jp text-xl sm:text-[28px] font-semibold text-[#222222] leading-[1.55] tracking-[0.05em] mb-6">
+              <span class="phrase">【平日・1日3室限定】</span><wbr><span class="phrase">働く大人の「ひとり湯河原リモート」</span><wbr><span class="phrase">1泊2食付プラン</span>
+            </h2>
+
+            <div class="inline-block bg-[#F4F1EA] border border-[#D5CFC2] px-8 py-5 rounded-[2px]">
+              <p class="text-xs text-[#58544E] tracking-[0.08em] mb-1">1泊2食付（1名1室利用）</p>
+              <p class="font-heading text-3xl sm:text-4xl font-semibold text-[#1E352B] tracking-wide">
+                24,200<span class="text-lg sm:text-xl ml-1">円〜</span>
+                <span class="font-body text-xs font-normal text-[#58544E] ml-1">（税込・入湯税別）</span>
+              </p>
+              <p class="text-[11px] text-[#8C6239] mt-2">
+                ※従来の2名様1室料金（1名あたり27,500円）よりお得な平日限定プライス
+              </p>
+            </div>
+          </div>
+
+          <!-- 3つの限定特典 -->
+          <div class="mb-10">
+            <h3 class="text-center font-heading heading-jp text-base sm:text-lg font-semibold text-[#222222] tracking-[0.1em] mb-6">
+              <span class="phrase">公式Webサイト直接予約・</span><wbr><span class="phrase">3つの限定特典</span>
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <!-- 特典1 -->
+              <div class="bg-[#F4F1EA] border border-[#D5CFC2] p-5 sm:p-6 rounded-[2px] flex flex-col">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="inline-block font-body text-[10px] tracking-[0.2em] text-[#8C6239] font-semibold uppercase">
+                    BENEFIT 01
+                  </span>
+                  <div class="w-12 h-12 rounded-full bg-[#FAF8F3] border border-[#D5CFC2] flex items-center justify-center text-[#1E352B] shrink-0" aria-hidden="true">
+                    <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M8 26C8 14 19 8 32 8C45 8 56 14 56 26H8Z"/>
+                      <path d="M32 8V19"/>
+                      <path d="M21 11L23 20"/>
+                      <path d="M43 11L41 20"/>
+                      <path d="M20 26V34C20 40.6274 25.3726 46 32 46C38.6274 46 44 40.6274 44 34V26"/>
+                      <line x1="29" y1="36" x2="35" y2="36"/>
+                      <path d="M14 56V52C14 48.6863 16.6863 46 20 46H44C47.3137 46 50 48.6863 50 52V56H14Z"/>
+                      <path d="M26 46L34 55"/>
+                      <path d="M38 46L30 55"/>
+                    </svg>
+                  </div>
+                </div>
+                <h4 class="font-heading heading-jp text-base font-semibold text-[#222222] mb-2.5 leading-[1.5]">
+                  <span class="phrase">最大23時間</span><wbr><span class="phrase">ロングステイ無料</span>
+                </h4>
+                <p class="text-xs sm:text-sm text-[#3A3733] leading-[1.85]">
+                  通常15:00イン／10:00アウトのところ、公式予約なら<strong class="font-semibold text-[#1E352B]">13:00イン／翌12:00アウト</strong>に無料延長いたします。
+                </p>
+              </div>
+
+              <!-- 特典2 -->
+              <div class="bg-[#F4F1EA] border border-[#D5CFC2] p-5 sm:p-6 rounded-[2px] flex flex-col">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="inline-block font-body text-[10px] tracking-[0.2em] text-[#8C6239] font-semibold uppercase">
+                    BENEFIT 02
+                  </span>
+                  <div class="w-12 h-12 rounded-full bg-[#FAF8F3] border border-[#D5CFC2] flex items-center justify-center text-[#1E352B] shrink-0" aria-hidden="true">
+                    <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="14" y="16" width="36" height="24" rx="4"/>
+                      <line x1="25" y1="27" x2="28" y2="27"/>
+                      <line x1="36" y1="27" x2="39" y2="27"/>
+                      <path d="M29 32C30.5 33.5 33.5 33.5 35 32"/>
+                      <path d="M8 46H56"/>
+                      <path d="M12 40L8 46"/>
+                      <path d="M52 40L56 46"/>
+                    </svg>
+                  </div>
+                </div>
+                <h4 class="font-heading heading-jp text-base font-semibold text-[#222222] mb-2.5 leading-[1.5]">
+                  <span class="phrase">リモート快適セット</span><wbr><span class="phrase">無料貸出</span>
+                </h4>
+                <p class="text-xs sm:text-sm text-[#3A3733] leading-[1.85]">
+                  外付けモニター・膝上デスク・電源タップ・デスクライトを事前にお部屋へご用意いたします。
+                </p>
+              </div>
+
+              <!-- 特典3 -->
+              <div class="bg-[#F4F1EA] border border-[#D5CFC2] p-5 sm:p-6 rounded-[2px] flex flex-col">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="inline-block font-body text-[10px] tracking-[0.2em] text-[#8C6239] font-semibold uppercase">
+                    BENEFIT 03
+                  </span>
+                  <div class="w-12 h-12 rounded-full bg-[#FAF8F3] border border-[#D5CFC2] flex items-center justify-center text-[#1E352B] shrink-0" aria-hidden="true">
+                    <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                      <!-- 丸みのある三角おにぎり本体 -->
+                      <path d="M27.2 14.5C29.4 10.8 34.6 10.8 36.8 14.5L51.5 39.2C53.8 43.1 51.0 48 46.5 48H17.5C13.0 48 10.2 43.1 12.5 39.2L27.2 14.5Z"/>
+                      <!-- 海苔 -->
+                      <path d="M24 48V35.5C24 33.8 25.3 32.5 27 32.5H37C38.7 32.5 40 33.8 40 35.5V48"/>
+                      <!-- 具材（梅）のワンポイント -->
+                      <circle cx="32" cy="24.5" r="2.2" fill="currentColor" stroke="none"/>
+                    </svg>
+                  </div>
+                </div>
+                <h4 class="font-heading heading-jp text-base font-semibold text-[#222222] mb-2.5 leading-[1.5]">
+                  <span class="phrase">板長特製</span><wbr><span class="phrase">「夜食おにぎり」進呈</span>
+                </h4>
+                <p class="text-xs sm:text-sm text-[#3A3733] leading-[1.85]">
+                  夜の作業や湯上がりに嬉しい、地元の梅とじゃこの手作りおにぎりをお部屋へお届けします。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- プラン予約ボタン -->
+          <div class="text-center">
+            <button type="button" class="js-open-reserve inline-flex items-center justify-center w-full sm:w-auto min-w-[300px] sm:min-w-[380px] px-9 py-4 bg-[#1E352B] hover:bg-[#15261F] text-[#F4F1EA] text-sm font-medium tracking-[0.14em] rounded-[2px] transition-colors shadow-sm group">
+              <span>公式限定特典つきで空室を見る</span>
+              <span class="ml-3 transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ⑥ 若旦那メッセージ・スペック・よくある質問（FAQ）
+         ====================================================================== -->
+    <section id="faq" class="py-20 sm:py-28 px-6 sm:px-12 bg-[#F4F1EA] border-b border-[#D5CFC2]">
+      <div class="max-w-[920px] mx-auto space-y-20">
+        <!-- 若旦那メッセージ -->
+        <div class="bg-[#FAF8F3] border border-[#D5CFC2] p-6 sm:p-10 rounded-[2px]">
+          <span class="block font-body text-[11px] tracking-[0.28em] text-[#8C6239] uppercase mb-2.5">
+            MESSAGE FROM OWNER
+          </span>
+          <h2 class="font-heading heading-jp text-lg sm:text-2xl font-semibold text-[#222222] mb-7 leading-[1.55]">
+            <span class="phrase">なぜ広い和室に</span><wbr><span class="phrase">1人で泊まれるの？</span><br class="sm:hidden">
+            <span class="phrase">（元IT企業勤務・若旦那の想い）</span>
+          </h2>
+
+          <div class="flex flex-col sm:flex-row items-start gap-6 sm:gap-8">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border border-[#8C6239]/50 shrink-0 bg-[#ECE7DC]">
+              <img
+                src="img/owner_profile.jpg"
+                onerror="this.onerror=null;this.src='https://placehold.co/240x240/ECE7DC/222222?text=OWNER';"
+                alt="緑水亭 三代目若旦那・田崎健太"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <div class="flex-1">
+              <p class="text-sm sm:text-[15px] text-[#3A3733] leading-[2.0] mb-4">
+                「僕自身、少し前まで都内のIT企業で働いていたので、『静かな温泉旅館で集中してリモートワークしたいのに、1人だと泊まりづらい…』という気持ちがよく分かります。だったら団体様が減った平日の広い客室を、同じように働く仲間のための『書斎』として開放しようと決めました。一人旅館が初めてでも、どうぞ普段着の気分でお越しください。」
+              </p>
+              <p class="text-xs font-medium text-[#58544E] tracking-[0.1em] text-right">
+                緑水亭 三代目若旦那・田崎 健太
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 通信・温泉スペック（非対称2カラム＋遊び心アイコン版） -->
+        <div>
+          <span class="block font-body text-[11px] tracking-[0.28em] text-[#8C6239] uppercase mb-2">
+            FACILITY &amp; SPEC
+          </span>
+          <h3 class="font-heading heading-jp text-lg sm:text-xl font-semibold text-[#222222] tracking-[0.06em] mb-5">
+            温泉・通信環境のスペック
+          </h3>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <!-- 左カラム：高速光Wi-Fi（5カラム分・密度＆遊び心アップ版） -->
+            <div class="lg:col-span-5 bg-[#FAF8F3] border border-[#D5CFC2] p-6 sm:p-7 rounded-[2px] flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-5">
+                  <span class="inline-block px-3 py-1 bg-[#ECE7DC] text-[#1E352B] text-xs font-semibold tracking-[0.08em] rounded-[2px]">
+                    全客室 高速光Wi-Fi
+                  </span>
+                  <div class="w-11 h-11 rounded-full bg-[#F4F1EA] border border-[#D5CFC2] flex items-center justify-center text-[#1E352B] shrink-0" aria-hidden="true">
+                    <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M10 24C22 13 42 13 54 24"/>
+                      <path d="M18 33C26 26 38 26 46 33"/>
+                      <path d="M26 42C29.5 39 34.5 39 38 42"/>
+                      <circle cx="32" cy="50" r="3" fill="currentColor" stroke="none"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <p class="text-xs text-[#58544E] tracking-[0.06em] mb-1">
+                  下り平均実測スピード
+                </p>
+                <p class="font-heading text-4xl sm:text-[44px] font-semibold text-[#1E352B] leading-none tracking-tight mb-4">
+                  150<span class="font-body text-lg sm:text-xl font-semibold ml-1.5">Mbps+</span>
+                </p>
+
+                <p class="text-xs sm:text-sm text-[#3A3733] leading-[1.9] mb-5">
+                  温泉旅館のWi-Fiって正直ちょっと不安——そんな心配は無用。客室ごとの専用アクセスポイントで、画面共有つきの定例ミーティングも驚くほどスムーズにこなせる。
+                </p>
+
+                <div class="grid grid-cols-2 gap-2.5 mb-5">
+                  <div class="bg-[#F4F1EA] border border-[#D5CFC2] px-3.5 py-2.5 rounded-[2px]">
+                    <span class="block font-body text-[10px] tracking-[0.14em] text-[#8C6239] font-semibold uppercase mb-0.5">
+                      UPLOAD / PING
+                    </span>
+                    <p class="text-xs font-bold text-[#222222]">
+                      上り120Mbps前後
+                    </p>
+                    <p class="text-[11px] text-[#58544E] mt-0.5">
+                      動画や重めの資料も即送信
+                    </p>
+                  </div>
+
+                  <div class="bg-[#F4F1EA] border border-[#D5CFC2] px-3.5 py-2.5 rounded-[2px]">
+                    <span class="block font-body text-[10px] tracking-[0.14em] text-[#8C6239] font-semibold uppercase mb-0.5">
+                      SECURITY
+                    </span>
+                    <p class="text-xs font-bold text-[#222222]">
+                      客室別SSID・暗号化
+                    </p>
+                    <p class="text-[11px] text-[#58544E] mt-0.5">
+                      ビジネス利用も安心の個別回線
+                    </p>
+                  </div>
+                </div>
+
+                <div class="bg-[#ECE7DC]/60 border-l-2 border-[#8C6239] px-3.5 py-2.5 rounded-r-[2px] flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-[#FAF8F3] border border-[#D5CFC2] flex items-center justify-center text-[#8C6239] shrink-0" aria-hidden="true">
+                    <svg class="w-4 h-4" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M24 18C22 14 26 11 24 7"/>
+                      <path d="M40 18C38 14 42 11 40 7"/>
+                      <path d="M16 26H48V42C48 49.732 41.732 56 34 56H30C22.268 56 16 49.732 16 42V26Z"/>
+                    </svg>
+                  </div>
+                  <p class="text-[11px] text-[#3A3733] leading-[1.65]">
+                    障子越しの柔らかな自然光は、オンライン会議の顔映りも自然なトーンに整えてくれます。
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-4 mt-5 border-t border-[#D5CFC2] flex items-center gap-2.5 text-xs font-medium text-[#1E352B]">
+                <span class="font-bold text-sm" aria-hidden="true">✓</span>
+                <span>完全和室個室のためWeb会議・通話も気兼ねなし</span>
+              </div>
+            </div>
+
+            <!-- 右カラム：リモート快適セット4点＋温泉スペック帯（7カラム分） -->
+            <div class="lg:col-span-7 bg-[#FAF8F3] border border-[#D5CFC2] p-6 sm:p-7 rounded-[2px] flex flex-col justify-between">
+              <div>
+                <div class="mb-4">
+                  <span class="inline-block px-3 py-1 bg-[#ECE7DC] text-[#8C6239] text-[11px] font-semibold tracking-[0.1em] rounded-[2px] mb-2.5">
+                    公式予約特典・無料貸出
+                  </span>
+                  <h4 class="font-heading heading-jp text-base sm:text-lg font-semibold text-[#222222] tracking-[0.05em]">
+                    <span class="phrase">リモート快適セット</span><wbr><span class="phrase">（事前にお部屋へ用意）</span>
+                  </h4>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5">
+                  <div class="bg-[#F4F1EA] border border-[#D5CFC2] p-3.5 rounded-[2px] flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-[2px] bg-[#FAF8F3] border border-[#D5CFC2] flex items-center justify-center text-[#1E352B] shrink-0 mt-0.5" aria-hidden="true">
+                      <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="10" y="12" width="44" height="30" rx="4"/>
+                        <line x1="24" y1="26" x2="27" y2="26"/>
+                        <line x1="37" y1="26" x2="40" y2="26"/>
+                        <line x1="32" y1="42" x2="32" y2="52"/>
+                        <line x1="20" y1="52" x2="44" y2="52"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="text-xs sm:text-[13px] font-bold text-[#222222] mb-1">外付けサブモニター</p>
+                      <p class="text-[11px] text-[#58544E] leading-[1.65]">USB-C / HDMIケーブル付属でデュアル画面作業が可能</p>
+                    </div>
+                  </div>
+
+                  <div class="bg-[#F4F1EA] border border-[#D5CFC2] p-3.5 rounded-[2px] flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-[2px] bg-[#FAF8F3] border border-[#D5CFC2] flex items-center justify-center text-[#1E352B] shrink-0 mt-0.5" aria-hidden="true">
+                      <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 16H46L42 32H22L18 16Z"/>
+                        <line x1="12" y1="32" x2="52" y2="32"/>
+                        <path d="M14 32C14 44 20 50 32 50C44 50 50 44 50 32"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="text-xs sm:text-[13px] font-bold text-[#222222] mb-1">クッション付 膝上デスク</p>
+                      <p class="text-[11px] text-[#58544E] leading-[1.65]">座椅子に深くもたれたまま自然な姿勢でタイピング</p>
+                    </div>
+                  </div>
+
+                  <div class="bg-[#F4F1EA] border border-[#D5CFC2] p-3.5 rounded-[2px] flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-[2px] bg-[#FAF8F3] border border-[#D5CFC2] flex items-center justify-center text-[#1E352B] shrink-0 mt-0.5" aria-hidden="true">
+                      <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="24" y1="10" x2="24" y2="22"/>
+                        <line x1="40" y1="10" x2="40" y2="22"/>
+                        <path d="M16 22H48V34C48 42.8366 40.8366 50 32 50C23.1634 50 16 42.8366 16 34V22Z"/>
+                        <line x1="26" y1="33" x2="28" y2="33"/>
+                        <line x1="36" y1="33" x2="38" y2="33"/>
+                        <line x1="32" y1="50" x2="32" y2="56"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="text-xs sm:text-[13px] font-bold text-[#222222] mb-1">延長電源タップ（USB付）</p>
+                      <p class="text-[11px] text-[#58544E] leading-[1.65]">座卓の手元まで届く3mコード。PC・スマホを同時充電</p>
+                    </div>
+                  </div>
+
+                  <div class="bg-[#F4F1EA] border border-[#D5CFC2] p-3.5 rounded-[2px] flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-[2px] bg-[#FAF8F3] border border-[#D5CFC2] flex items-center justify-center text-[#1E352B] shrink-0 mt-0.5" aria-hidden="true">
+                      <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 36C18 32 16 27 16 22C16 13.1634 23.1634 6 32 6C40.8366 6 48 13.1634 48 22C48 27 46 32 42 36H22Z"/>
+                        <line x1="25" y1="44" x2="39" y2="44"/>
+                        <line x1="28" y1="52" x2="36" y2="52"/>
+                        <path d="M28 24C29.5 25.5 34.5 25.5 36 24"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="text-xs sm:text-[13px] font-bold text-[#222222] mb-1">調光式デスクライト</p>
+                      <p class="text-[11px] text-[#58544E] leading-[1.65]">夕暮れ以降の作業やオンライン会議の顔映りも明るく</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-[#ECE7DC]/75 border border-[#D5CFC2] px-4 py-3.5 rounded-[2px] flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-full bg-[#FAF8F3] border border-[#D5CFC2] flex items-center justify-center text-[#8C6239] shrink-0" aria-hidden="true">
+                  <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 26C18 21 22 17 20 12"/>
+                    <path d="M32 24C30 19 34 15 32 10"/>
+                    <path d="M44 26C42 21 46 17 44 12"/>
+                    <path d="M12 36C12 47 20 54 32 54C44 54 52 47 52 36H12Z"/>
+                  </svg>
+                </div>
+                <div class="text-xs leading-[1.75]">
+                  <p class="font-semibold text-[#1E352B]">
+                    源泉掛け流し温泉：<span class="font-normal text-[#222222]">弱アルカリ性・単純温泉（24時間入浴可能 ※清掃時間を除く）</span>
+                  </p>
+                  <p class="text-[11px] text-[#58544E]">
+                    座椅子・ローテーブル全室完備
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- よくある質問（開閉式アコーディオン） -->
+        <div>
+          <h3 class="font-heading heading-jp text-lg sm:text-xl font-semibold text-[#222222] tracking-[0.06em] mb-5">
+            よくある質問
+          </h3>
+          <div class="border-t border-[#D5CFC2] divide-y divide-[#D5CFC2]">
+            <!-- Q1 -->
+            <div class="faq-item is-open py-5">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left py-1 focus:outline-none">
+                <span class="text-sm sm:text-[15px] font-medium text-[#222222]">
+                  Q. 旅館に1人で泊まるのって、少し気まずくないですか？
+                </span>
+                <span class="faq-icon font-body text-xl text-[#8C6239] transition-transform duration-200 shrink-0">+</span>
+              </button>
+              <div class="faq-answer pt-3 pl-4 border-l border-[#8C6239] mt-2 text-xs sm:text-sm text-[#3A3733] leading-[1.9]">
+                A. ご安心ください。平日限定の当プランは「おひとり様」を対象としており、お食事もまわりを気にせずマイペースにお楽しみいただけます。
+              </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="faq-item py-5">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left py-1 focus:outline-none">
+                <span class="text-sm sm:text-[15px] font-medium text-[#222222]">
+                  Q. Zoomなどのオンライン会議もできますか？
+                </span>
+                <span class="faq-icon font-body text-xl text-[#8C6239] transition-transform duration-200 shrink-0">+</span>
+              </button>
+              <div class="faq-answer pt-3 pl-4 border-l border-[#8C6239] mt-2 text-xs sm:text-sm text-[#3A3733] leading-[1.9]">
+                A. 完全な和室の個室ですので問題ございません。高速Wi-Fiを完備しておりますが、イヤホンマイクをご持参いただくとより快適です。
+              </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="faq-item py-5">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left py-1 focus:outline-none">
+                <span class="text-sm sm:text-[15px] font-medium text-[#222222]">
+                  Q. 客室にお風呂はついていますか？
+                </span>
+                <span class="faq-icon font-body text-xl text-[#8C6239] transition-transform duration-200 shrink-0">+</span>
+              </button>
+              <div class="faq-answer pt-3 pl-4 border-l border-[#8C6239] mt-2 text-xs sm:text-sm text-[#3A3733] leading-[1.9]">
+                A. 客室は昔ながらの純和室（洗浄機付トイレ完備）となっており、温泉は館内の源泉掛け流し大浴場・露天風呂をご利用いただけます。
+              </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="faq-item py-5">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left py-1 focus:outline-none">
+                <span class="text-sm sm:text-[15px] font-medium text-[#222222]">
+                  Q. 東京からどれくらいで行けますか？
+                </span>
+                <span class="faq-icon font-body text-xl text-[#8C6239] transition-transform duration-200 shrink-0">+</span>
+              </button>
+              <div class="faq-answer pt-3 pl-4 border-l border-[#8C6239] mt-2 text-xs sm:text-sm text-[#3A3733] leading-[1.9]">
+                A. 東京駅から新幹線や在来線で約1時間半、JR「湯河原駅」からはバスで約10分（タクシー約7分）です。思い立ったらすぐ来られる距離感です。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ⑦ クロージングCTA（深緑ベースで静かに引き締める）
+         ====================================================================== -->
+    <section class="py-20 sm:py-28 px-6 sm:px-12 bg-[#1E352B] text-[#F4F1EA]">
+      <div class="max-w-[780px] mx-auto text-center">
+        <span class="block font-body text-[11px] tracking-[0.28em] text-[#C89B6E] uppercase mb-4">
+          RESERVATION
+        </span>
+        <h2 class="font-heading heading-jp text-xl sm:text-[30px] font-semibold leading-[1.65] tracking-[0.06em] mb-6">
+          <span class="phrase">来週の平日は、</span><wbr><span class="phrase">PCをリュックに入れて湯河原へ。</span><br class="hidden md:inline">
+          <span class="phrase">創業80年の老舗「緑水亭」で、</span><wbr><span class="phrase">ちょっと贅沢なリモートワークをどうぞ。</span>
+        </h2>
+
+        <p class="inline-block px-5 py-2 border border-[#F4F1EA]/30 text-xs sm:text-sm text-[#F4F1EA]/90 tracking-[0.08em] rounded-[2px] mb-9">
+          公式サイトからの直接予約なら、ベストレート保証＋最大23時間ステイ特典つき
+        </p>
+
+        <div>
+          <button type="button" class="js-open-reserve inline-flex items-center justify-center w-full sm:w-auto min-w-[300px] sm:min-w-[380px] px-9 py-4 bg-[#F4F1EA] hover:bg-white text-[#1E352B] text-sm font-semibold tracking-[0.14em] rounded-[2px] transition-colors shadow-md group">
+            <span>おひとり様プランの空室・日程を見る</span>
+            <span class="ml-3 transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       フッター
+       ======================================================================== -->
+  <footer class="py-14 px-6 sm:px-12 bg-[#F4F1EA] text-[#222222] border-t border-[#D5CFC2] text-center sm:text-left">
+    <div class="max-w-[1040px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#D5CFC2]">
+        <div class="md:col-span-6 flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
+          <a href="#top" class="shrink-0 group focus:outline-none">
+            <img
+              src="svg/logo_full_bold.svg"
+              alt="湯河原温泉 緑水亭 YUGAWARA EST. 80 YEARS"
+              class="w-36 sm:w-44 h-auto object-contain transition-opacity duration-300 group-hover:opacity-80"
+              loading="lazy"
+            />
+          </a>
+
+          <div class="text-xs text-[#58544E] leading-[1.95] space-y-1">
+            <p class="font-heading text-base font-semibold text-[#222222] tracking-[0.14em] mb-1.5">
+              湯河原温泉 緑水亭
+            </p>
+            <p>〒259-0314 神奈川県足柄下郡湯河原町宮上</p>
+            <p>客室数：全20室（純和室10〜15畳）｜源泉掛け流し温泉</p>
+            <p>TEL：0465-XX-XXXX（受付時間 9:00〜20:00）</p>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 space-y-3">
+          <p class="text-xs font-semibold tracking-[0.1em]">アクセス</p>
+          <p class="text-xs text-[#58544E] leading-[1.9]">
+            JR東海道線「湯河原駅」より路線バスで約10分（バス停目の前）、タクシーで約7分。<br>
+            東京駅より新幹線・在来線利用で約1時間30分。
+          </p>
+          <div class="flex flex-wrap justify-center sm:justify-start gap-5 pt-2 text-xs text-[#58544E]">
+            <a href="#top" class="hover:text-[#1E352B] underline underline-offset-4">トップへ戻る</a>
+            <a href="#reasons" class="hover:text-[#1E352B] underline underline-offset-4">緑水亭が選ばれる理由</a>
+            <a href="#schedule" class="hover:text-[#1E352B] underline underline-offset-4">滞在の1日</a>
+            <a href="#plan" class="hover:text-[#1E352B] underline underline-offset-4">プラン詳細</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row flex-wrap items-center justify-center sm:justify-between gap-2 text-[11px] text-[#58544E]">
+        <p>© Ryokusuitei All Rights Reserved.</p>
+        <p class="font-body tracking-[0.14em]">YUGAWARA ONSEN · REMOTE WORK STAY</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       空室確認・仮予約ダイアログ（alert不使用）
+       ======================================================================== -->
+  <div id="reserve-modal" class="fixed inset-0 z-50 bg-[#141A16]/70 backdrop-blur-xs hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="reserve-modal-title">
+    <div class="bg-[#FAF8F3] border border-[#1E352B] rounded-[2px] max-w-md w-full p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-[#D5CFC2] pb-3.5 mb-5">
+        <span class="font-body text-[10px] tracking-[0.22em] text-[#8C6239] font-semibold uppercase">OFFICIAL RESERVATION</span>
+        <button type="button" id="btn-close-modal" aria-label="閉じる" class="text-sm text-[#58544E] hover:text-[#222222] px-2 py-1">✕</button>
+      </div>
+
+      <h3 id="reserve-modal-title" class="font-heading heading-jp text-lg font-semibold text-[#222222] mb-3">
+        <span class="phrase">平日限定・</span><wbr><span class="phrase">おひとり様リモート滞在プラン</span>
+      </h3>
+      <p class="text-xs sm:text-sm text-[#3A3733] leading-[1.85] mb-5">
+        公式Webサイト直接予約特典（13:00イン／翌12:00アウト・リモート快適セット無料貸出・夜食おにぎり付）が適用されます。ご希望のチェックイン日を選択してください。
+      </p>
+
+      <form id="mock-booking-form" class="space-y-4">
+        <div>
+          <label for="checkin-date" class="block text-xs font-medium text-[#222222] mb-1.5">チェックイン希望日（平日限定）</label>
+          <input type="date" id="checkin-date" required class="w-full px-3.5 py-2.5 bg-[#F4F1EA] border border-[#D5CFC2] rounded-[2px] text-sm text-[#222222] focus:outline-none focus:border-[#1E352B]">
+        </div>
+        <div id="booking-feedback" class="hidden p-3 bg-[#ECE7DC] border-l-2 border-[#1E352B] text-xs text-[#1E352B] leading-relaxed"></div>
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" id="btn-cancel-modal" class="px-4 py-2.5 text-xs text-[#58544E] hover:text-[#222222]">
+            閉じる
+          </button>
+          <button type="submit" class="px-6 py-2.5 bg-[#1E352B] hover:bg-[#15261F] text-[#F4F1EA] text-xs font-medium tracking-[0.1em] rounded-[2px]">
+            空室状況を照会する
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom Scripts -->
+  <script src="script.js" defer></script>
+</body>
+</html>

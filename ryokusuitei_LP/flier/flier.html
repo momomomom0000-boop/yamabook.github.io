@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>緑水亭｜A4チラシ（表面・裏面）平日・おひとり様リモートワーク宿泊プラン</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="flier.css">
+</head>
+<body>
+  <div class="preview-stage" data-view="all">
+    <!-- 操作バー（印刷時は非表示） -->
+    <div class="preview-note">
+      <div class="view-switcher" role="tablist" aria-label="表示面切り替え">
+        <button type="button" class="btn-tab is-active" data-view-target="all">表・裏 並べて表示</button>
+        <button type="button" class="btn-tab" data-view-target="front">表面のみ</button>
+        <button type="button" class="btn-tab" data-view-target="back">裏面のみ</button>
+      </div>
+
+      <div class="zoom-controls" aria-label="拡大・縮小コントロール">
+        <button type="button" class="btn-zoom" data-zoom="out" aria-label="縮小">−</button>
+        <span class="zoom-value" id="zoom-level">100%</span>
+        <button type="button" class="btn-zoom" data-zoom="in" aria-label="拡大">＋</button>
+        <button type="button" class="btn-zoom btn-zoom--reset" data-zoom="reset">リセット</button>
+      </div>
+    </div>
+
+    <!-- ズーム対象ラッパー -->
+    <div class="zoom-viewport" id="zoom-viewport">
+      <!-- シート一覧ラッパー -->
+      <div class="sheets-container" id="sheets-container">
+        <!-- =========================================
+             1ページ目：A4 表面
+             ========================================= -->
+        <div class="sheet-unit" data-sheet="front">
+          <div class="sheet-divider-label">
+            <span class="sheet-badge">SURFACE 01 / 表面（FRONT）</span>
+          </div>
+
+          <article class="a4-sheet" aria-label="緑水亭 チラシ A4 表面">
+            <!-- ① 上部キャッチ -->
+            <header class="top-catch">
+              <h1 class="top-catch-title">創業80年の老舗旅館「緑水亭」で始める、ひとり気ままな平日滞在。</h1>
+            </header>
+
+            <!-- ② メインビジュアル（写真のみ） -->
+            <section class="hero-visual" aria-label="メインビジュアル">
+              <img class="main-photo" src="../img/feature_01_room.jpg" alt="緑水亭の和室と窓外の緑">
+            </section>
+
+            <!-- ③ コンセプト締めコピー -->
+            <section class="concept-line" aria-label="コンセプト">
+              <p>必要なのはガッツリした有給休暇じゃなくて、<br class="pc-br">いつもの仕事を「心地いい場所」に持ち込むことなんじゃないか。</p>
+            </section>
+
+            <!-- ④ 下部3つのポイント ＋ 右側ロゴ -->
+            <section class="bottom-showcase" aria-label="コンセプトの3つのポイントと旅館ロゴ">
+              <div class="thumb-strip">
+                <!-- ポイント 01 -->
+                <div class="thumb-card">
+                  <div class="thumb-photo-box">
+                    <img src="../img/feature_04_room.jpg" alt="障子越しの光が差し込む広い和室">
+                  </div>
+                  <div class="thumb-point-body">
+                    <span class="thumb-point-num">01. PRIVATE SPACE</span>
+                    <h2 class="thumb-point-title">広い畳の部屋を独占</h2>
+                    <p class="thumb-point-copy">大の字になれる畳の空間が<br class="pc-br">思考に余白を作る。</p>
+                  </div>
+                </div>
+
+                <!-- ポイント 02 -->
+                <div class="thumb-card">
+                  <div class="thumb-photo-box">
+                    <img src="../img/feature_02_onsen.jpg" alt="湯気の立つ木造の源泉掛け流し温泉">
+                  </div>
+                  <div class="thumb-point-body">
+                    <span class="thumb-point-num">02. NATURAL ONSEN</span>
+                    <h2 class="thumb-point-title">PCを閉じたらすぐ名湯へ</h2>
+                    <p class="thumb-point-copy">浴衣のまま源泉へ。<br class="pc-br">目と肩の疲れをほぐす。</p>
+                  </div>
+                </div>
+
+                <!-- ポイント 03 -->
+                <div class="thumb-card">
+                  <div class="thumb-photo-box">
+                    <img src="../img/feature_03_kaiseki.jpg" alt="地元の旬を盛り込んだ和の会席料理">
+                  </div>
+                  <div class="thumb-point-body">
+                    <span class="thumb-point-num">03. KAISEKI DINING</span>
+                    <h2 class="thumb-point-title">旬の会席を気兼ねなく</h2>
+                    <p class="thumb-point-copy">食事探しの手間ゼロ。<br class="pc-br">地元の旬をゆっくり堪能。</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="brand-logo-box">
+                <img src="../svg/logo_full_bold.svg" alt="緑水亭 湯河原温泉">
+              </div>
+            </section>
+
+            <!-- ⑤ 最下部フッター帯 -->
+            <footer class="flyer-footer">
+              <div class="flyer-footer-main">
+                <span>平日・1日3室限定</span>
+                <span class="flyer-footer-sep" aria-hidden="true">｜</span>
+                <span>1泊2食付</span>
+                <span class="flyer-footer-price">24,200円〜</span>
+                <span class="flyer-footer-sub">（税込・入湯税別）</span>
+              </div>
+              <a href="#flyer-back" class="flyer-footer-back" data-jump-back>→詳しくは裏面で</a>
+            </footer>
+          </article>
+        </div>
+
+        <!-- =========================================
+             2ページ目：A4 裏面
+             ========================================= -->
+        <div class="sheet-unit" data-sheet="back" id="flyer-back">
+          <div class="sheet-divider-label">
+            <span class="sheet-badge sheet-badge--back">SURFACE 02 / 裏面（BACK）</span>
+          </div>
+
+          <article class="a4-sheet a4-sheet--back" aria-label="緑水亭 チラシ A4 裏面">
+            <!-- ① 上部見出し -->
+            <header class="back-header">
+              <div class="header-title-group">
+                <span class="eyebrow-label">WORK &amp; REST IN YUGAWARA</span>
+                <h2 class="back-main-title">通知を切って、湯河原へ。思考を整える平日。</h2>
+              </div>
+              <div class="header-sub-pill">13:00 IN 〜 翌12:00 OUT</div>
+            </header>
+
+            <!-- ② 中段：左（共感チェック＋写真＋締め） ／ 右（23時間滞在タイムライン） -->
+            <section class="middle-grid" aria-label="おすすめの過ごし方と滞在スケジュール">
+              <!-- 左カラム -->
+              <div class="empathy-column">
+                <div class="empathy-top">
+                  <h3 class="empathy-head">こんな平日の夜、思い当たりませんか？</h3>
+                  <ul class="empathy-list">
+                    <li>チャットと画面に追われ、オフの時間になっても思考がクールダウンしない</li>
+                    <li>近くのカフェやコワーキングだと、長居の気まずさや雑音で集中が途切れる</li>
+                    <li>ひとり旅で温泉宿を探すと、2名〜の条件や割高な料金で諦めがち</li>
+                    <li>そろそろキーボードから手を離し、静かな畳の上で深呼吸したい</li>
+                  </ul>
+                </div>
+
+                <div class="empathy-visual">
+                  <img src="../img/schedule_1300_checkin.jpg" alt="緑水亭の静かな和室での仕事風景">
+                </div>
+
+                <p class="empathy-closing">
+                  環境をまるごと変えてしまえば、仕事の進み方も、帰りの足取りもきっと変わる。
+                </p>
+              </div>
+
+              <!-- 右カラム -->
+              <div class="timeline-column">
+                <div class="timeline-header">
+                  <h3 class="timeline-title">湯河原リモート滞在の1日（最大23時間ステイ）</h3>
+                  <span class="timeline-badge">TIMELINE</span>
+                </div>
+
+                <div class="timeline-steps">
+                  <div class="timeline-item">
+                    <div class="timeline-time-heading">
+                      <span class="timeline-time-num">13:00</span>
+                      <span>ちょっと早めのチェックイン</span>
+                    </div>
+                    <p class="timeline-desc">着いたらすぐ光Wi-Fiにつないで、まずは温かいお茶をひと口。午後の集中タイムへ。</p>
+                  </div>
+
+                  <div class="timeline-item">
+                    <div class="timeline-time-heading">
+                      <span class="timeline-time-num">17:30</span>
+                      <span>画面を閉じて、源泉掛け流しへ</span>
+                    </div>
+                    <p class="timeline-desc">夕暮れの湯船に浸かれば、溜まった画面疲れも今日のタスクもすっとほどけていく。</p>
+                    <div class="timeline-photo-frame" aria-label="源泉掛け流し温泉イメージ">
+                      <img src="../img/schedule_1730_onsen.jpg" alt="湯気の立つ木造の源泉掛け流し温泉">
+                    </div>
+                  </div>
+
+                  <div class="timeline-item">
+                    <div class="timeline-time-heading">
+                      <span class="timeline-time-num">19:00</span>
+                      <span>夕食（季節の会席料理）</span>
+                    </div>
+                    <p class="timeline-desc">地元の旬と地酒を味わいながら、夜は思い切ってスマホも仕事も手放す時間。</p>
+                  </div>
+
+                  <div class="timeline-item">
+                    <div class="timeline-time-heading">
+                      <span class="timeline-time-num">21:30</span>
+                      <span>夜のゆるい時間・特製夜食</span>
+                    </div>
+                    <p class="timeline-desc">静かな部屋でページをめくるもよし、企画を練るもよし。お腹がすいたら板長特製おにぎりを。</p>
+                  </div>
+
+                  <div class="timeline-item">
+                    <div class="timeline-time-heading">
+                      <span class="timeline-time-num">翌 08:00</span>
+                      <span>朝風呂＆炊きたて和朝食</span>
+                    </div>
+                    <p class="timeline-desc">朝の光と温泉で頭をすっきりさせたら、炊きたてご飯でエネルギーチャージ。</p>
+                  </div>
+
+                  <div class="timeline-item is-highlight">
+                    <div class="timeline-time-heading">
+                      <span class="timeline-time-num">翌 12:00</span>
+                      <span>ゆったりレイトチェックアウト</span>
+                    </div>
+                    <p class="timeline-desc">午前のオンラインミーティングを終えてから荷造り。お昼どきに軽やかに帰路へ。</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 追加セクション：働く大人の「こもれる環境スペック」 -->
+            <section class="spec-strip" aria-label="通信・客室・温泉スペック">
+              <div class="spec-cell">
+                <span class="spec-label">NETWORK</span>
+                <span class="spec-value">全室高速光Wi-Fi（下り150Mbps+）</span>
+                <span class="spec-note">客室別回線・Web会議もスムーズ</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-label">ROOM &amp; GEAR</span>
+                <span class="spec-value">純和室個室＋モニター等4点無料貸出</span>
+                <span class="spec-note">外付けモニター・膝上デスク・電源タップ・ライト</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-label">ONSEN</span>
+                <span class="spec-value">弱アルカリ性・源泉掛け流し</span>
+                <span class="spec-note">24時間入浴可（清掃時除く）・目と肩をリセット</span>
+              </div>
+            </section>
+
+            <!-- ③ 下段：左（プラン詳細＆3大特典） ／ 右（アクセス地図＆予約QR） -->
+            <section class="bottom-grid" aria-label="宿泊プラン詳細とご予約案内">
+              <!-- プラン＆3大特典 -->
+              <div class="plan-box">
+                <div class="plan-header-row">
+                  <span class="plan-tag">平日・1日3室限定プラン</span>
+                  <h3 class="plan-name">働く大人の「ひとり湯河原リモート」1泊2食付</h3>
+                  <p class="plan-price-line">
+                    <span class="plan-price-amount">24,200円〜</span>
+                    <span class="plan-price-note">（1名1室利用・税込・入湯税別）</span>
+                  </p>
+                </div>
+
+                <div class="benefits-panel">
+                  <h4 class="benefits-title">【公式サイト直接予約・3つの限定特典】</h4>
+                  <ul class="benefits-list">
+                    <li><strong>① 最大23時間ステイ：</strong>通常15:00イン／10:00アウトを「13:00イン／翌12:00アウト」へ無料延長</li>
+                    <li><strong>② リモート快適セット無料貸出：</strong>外付けモニター・膝上デスク・電源タップ・デスクライトを事前にお部屋へ用意</li>
+                    <li><strong>③ 板長特製「夜食おにぎり」進呈：</strong>夜更かしや湯上がりに嬉しい、地元梅とじゃこの手作りおにぎりをお部屋へ</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- アクセス＆予約QR -->
+              <div class="access-cta-column">
+                <div class="access-card">
+                  <h3 class="access-title">
+                    アクセス
+                    <span>東京駅から約90分</span>
+                  </h3>
+                  <svg class="access-map-svg" viewBox="0 0 240 86" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JR湯河原駅から緑水亭までのアクセスマップ">
+                    <path d="M0 68 Q75 56 145 64 T240 54" fill="none" stroke="#D5CFC2" stroke-width="5" opacity="0.65"/>
+                    <line x1="12" y1="22" x2="108" y2="22" stroke="#1E2421" stroke-width="2" stroke-dasharray="4 3"/>
+                    <text x="16" y="14" font-size="6.5" fill="#555C57" font-family="'Zen Kaku Gothic New', sans-serif">JR東海道線（東京駅より特急約75分）</text>
+                    <rect x="64" y="16" width="38" height="12" rx="1.5" fill="#FCFBF7" stroke="#1E2421" stroke-width="1.2"/>
+                    <text x="83" y="24.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="#1E2421" font-family="'Zen Kaku Gothic New', sans-serif">湯河原駅</text>
+                    <path d="M83 28 L83 50 L168 50" fill="none" stroke="#6E7F59" stroke-width="1.8"/>
+                    <text x="125" y="44" text-anchor="middle" font-size="6.3" font-weight="700" fill="#6E7F59" font-family="'Zen Kaku Gothic New', sans-serif">バス約12分 / タクシー約8分</text>
+                    <rect x="168" y="40" width="56" height="20" rx="2" fill="#2B4C59"/>
+                    <text x="196" y="52.5" text-anchor="middle" font-size="8" font-weight="700" fill="#FCFBF7" font-family="'Zen Old Mincho', serif" letter-spacing="0.12em">緑水亭</text>
+                  </svg>
+                  <p class="access-address">
+                    〒259-0314 神奈川県足柄下郡湯河原町宮上<br>
+                    TEL：0465-62-4126（受付 9:00〜20:00）
+                  </p>
+                </div>
+
+                <div class="cta-box">
+                  <div class="qr-frame" aria-label="公式サイト予約QRコード">
+                    <svg viewBox="0 0 36 36" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                      <rect width="36" height="36" fill="#FCFBF7"/>
+                      <g fill="#1E2421">
+                        <path d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6z"/>
+                        <path d="M24 2h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6z"/>
+                        <path d="M2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2z"/>
+                        <rect x="15" y="3" width="2" height="4"/>
+                        <rect x="19" y="5" width="3" height="2"/>
+                        <rect x="14" y="10" width="4" height="2"/>
+                        <rect x="3" y="15" width="4" height="2"/>
+                        <rect x="10" y="14" width="2" height="5"/>
+                        <rect x="15" y="15" width="6" height="6"/>
+                        <rect x="17" y="17" width="2" height="2" fill="#FCFBF7"/>
+                        <rect x="24" y="15" width="3" height="3"/>
+                        <rect x="30" y="14" width="4" height="2"/>
+                        <rect x="28" y="19" width="6" height="2"/>
+                        <rect x="15" y="24" width="2" height="4"/>
+                        <rect x="19" y="23" width="3" height="3"/>
+                        <rect x="24" y="24" width="4" height="4"/>
+                        <rect x="30" y="25" width="4" height="3"/>
+                        <rect x="14" y="31" width="5" height="3"/>
+                        <rect x="22" y="30" width="4" height="4"/>
+                        <rect x="29" y="31" width="5" height="3"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="cta-text-group">
+                    <span class="cta-en">OFFICIAL RESERVATION</span>
+                    <h3 class="cta-heading">公式限定特典つき<br>空室・日程を見る</h3>
+                    <span class="cta-url">ryokusuitei-yugawara.jp</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ④ 最下部フッター帯 -->
+            <footer class="flyer-footer flyer-footer--back">
+              <div class="footer-brand-mini">
+                <span>創業八十年 湯河原温泉 緑水亭</span>
+                <span class="footer-brand-sep" aria-hidden="true">｜</span>
+                <span class="footer-brand-en">YUGAWARA ONSEN RYOKUSUITEI</span>
+              </div>
+              <div>※掲載料金は平日1名1室利用時の最低料金です。時期により変動する場合がございます。</div>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="flier.js"></script>
+</body>
+</html>

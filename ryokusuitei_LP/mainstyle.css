@@ -1,0 +1,1927 @@
+/* ==========================================================================
+   DESIGN TOKENS & RESET (Synced with lp.html & flier.html)
+   ========================================================================== */
+:root {
+  --bg-canvas: #2A2A2A;
+  --bg-board: #F4F1EA;      /* 生成り紙（背景ベース） */
+  --surface: #FAF8F3;       /* 淡生成り（Webカード面） */
+  --surface-print: #FCFBF7; /* 淡生成り（印刷紙面・ハイライト） */
+  --text-main: #222222;     /* 墨色（Web本文・見出し） */
+  --text-ink: #1E2421;      /* 濃墨（印刷・ロゴ基準色） */
+  --text-muted: #58544E;
+  --primary-web: #1E352B;   /* 深緑（LP・Webメインカラー） */
+  --primary-print: #2B4C59; /* 深い藍（チラシ・キーカード象徴色） */
+  --accent-amber: #8C6239;  /* 琥珀茶（Webアクセント・見出し装飾） */
+  --accent-moss: #6E7F59;   /* 苔色（自然・マップ・印刷アクセント） */
+  --hairline: rgba(34, 34, 34, 0.16);
+  --hairline-strong: rgba(34, 34, 34, 0.36);
+
+  --font-serif: 'Fraunces', 'Zen Old Mincho', serif;
+  --font-sans: 'Outfit', 'Zen Kaku Gothic New', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding: 48px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-break: strict;
+  word-wrap: break-word;
+}
+
+/* Illustrator Workspace Top Bar */
+.workspace-meta {
+  width: 900px;
+  max-width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: #8E8E8E;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
+  padding: 0 2px;
+}
+
+.workspace-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.workspace-view {
+  white-space: nowrap;
+}
+
+.workspace-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-moss);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   MAIN ARTBOARD (900px Max Width, Kinari Paper)
+   ========================================================================== */
+.artboard {
+  width: 900px;
+  max-width: 100%;
+  background-color: var(--bg-board);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  padding: 68px 72px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle Washi Paper Grain Overlay */
+.artboard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(30, 36, 33, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.artboard > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Artboard Header Spec */
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 18px;
+  margin-bottom: 52px;
+}
+
+.sheet-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sheet-kicker {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--primary-web);
+  font-weight: 600;
+}
+
+.sheet-main-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-main);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.sheet-spec-meta {
+  text-align: right;
+  font-size: 10px;
+  line-height: 1.7;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Section Container & Framed Pill Label */
+.board-section {
+  margin-bottom: 64px;
+}
+
+.board-section:last-child {
+  margin-bottom: 0;
+}
+
+.section-header-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.section-tag {
+  display: inline-block;
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--surface);
+  padding: 5px 14px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--text-main);
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.section-rule {
+  flex: 1;
+  height: 1px;
+  background-color: var(--hairline);
+  min-width: 16px;
+}
+
+.section-jp-note {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   01. IDENTITY & LOGO VARIATIONS
+   ========================================================================== */
+.identity-stage {
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  padding: 44px 42px;
+  display: grid;
+  grid-template-columns: 1fr 224px 1fr;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+}
+
+/* Corner Registration Marks */
+.reg-mark {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--hairline-strong);
+  border-style: solid;
+}
+.reg-tl { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+.reg-tr { top: 12px; right: 12px; border-width: 1px 1px 0 0; }
+.reg-bl { bottom: 12px; left: 12px; border-width: 0 0 1px 1px; }
+.reg-br { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+
+.identity-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-right: 12px;
+}
+
+.identity-origin {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--accent-amber);
+  font-weight: 600;
+}
+
+.identity-subcopy {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.9;
+  letter-spacing: 0.08em;
+  color: var(--text-main);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.identity-desc {
+  font-size: 12px;
+  line-height: 1.85;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.identity-basic-info {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--hairline);
+  font-size: 10.5px;
+  line-height: 1.75;
+  color: var(--text-main);
+  letter-spacing: 0.04em;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Center Official Logo SVG Display */
+.identity-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 12px;
+  border-left: 1px dashed var(--hairline);
+  border-right: 1px dashed var(--hairline);
+  gap: 14px;
+}
+
+.official-logo-main {
+  width: 168px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.logo-asset-caption {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.identity-right {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding-left: 12px;
+}
+
+.spec-item {
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 9px;
+}
+
+.spec-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.spec-label {
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--primary-web);
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.spec-value {
+  font-size: 11.5px;
+  color: var(--text-main);
+  letter-spacing: 0.04em;
+  line-height: 1.65;
+}
+
+.spec-value code {
+  font-size: 10.5px;
+  color: var(--primary-web);
+  word-break: break-all;
+}
+
+/* Logo Variations 4-Card Panel */
+.logo-variations-panel {
+  margin-top: 16px;
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  padding: 18px 20px 20px;
+}
+
+.logo-variations-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+.logo-variations-header span:first-child {
+  font-weight: 600;
+  color: var(--primary-web);
+}
+
+.logo-variations-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.logo-var-card {
+  background-color: var(--bg-board);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-var-stage {
+  height: 134px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  border-bottom: 1px solid var(--hairline);
+  position: relative;
+}
+
+.logo-var-stage--paper {
+  background-color: var(--surface-print);
+  background-image: linear-gradient(to right, rgba(34, 34, 34, 0.03) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(34, 34, 34, 0.03) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.logo-var-stage--dark {
+  background-color: #1F2924;
+  background-image: linear-gradient(to right, rgba(252, 251, 247, 0.05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(252, 251, 247, 0.05) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.logo-var-img--full {
+  height: 104px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.logo-var-img--wide {
+  width: 100%;
+  max-width: 152px;
+  height: auto;
+  object-fit: contain;
+}
+
+.logo-var-img--tate {
+  height: 104px;
+  width: auto;
+  object-fit: contain;
+}
+
+.logo-var-img--mobile {
+  width: 100%;
+  max-width: 134px;
+  height: auto;
+  object-fit: contain;
+}
+
+.logo-var-meta {
+  padding: 10px 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.logo-var-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo-var-num {
+  font-family: var(--font-serif);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--accent-amber);
+  flex-shrink: 0;
+}
+
+.logo-var-title-row strong {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-main);
+  letter-spacing: 0.02em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.logo-var-file {
+  font-size: 8.5px;
+  color: var(--primary-web);
+  background-color: rgba(30, 53, 43, 0.07);
+  padding: 2px 5px;
+  border-radius: 2px;
+  display: inline-block;
+  width: fit-content;
+}
+
+.logo-var-desc {
+  font-size: 9.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   02. MOOD & ATMOSPHERE (4-Photo Asymmetric Grid)
+   ========================================================================== */
+.mood-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1.15fr;
+  grid-template-rows: 195px 195px;
+  gap: 14px;
+}
+
+.mood-card {
+  position: relative;
+  overflow: hidden;
+  background-color: #DCD8CE;
+  border: 1px solid var(--hairline);
+}
+
+.mood-card--left {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+}
+
+.mood-card--center-top {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+}
+
+.mood-card--center-bottom {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+}
+
+.mood-card--right {
+  grid-column: 3 / 4;
+  grid-row: 1 / 3;
+}
+
+.mood-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.85) contrast(0.95);
+  transition: transform 0.6s ease;
+}
+
+.mood-card:hover .mood-photo {
+  transform: scale(1.02);
+}
+
+.mood-caption {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background-color: rgba(250, 248, 243, 0.9);
+  backdrop-filter: blur(4px);
+  padding: 4px 10px;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--text-main);
+  border: 1px solid rgba(34, 34, 34, 0.14);
+}
+
+.mood-keywords {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 14px;
+  padding: 10px 16px;
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.mood-keywords strong {
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   03. TYPOGRAPHY (Spec Annotations + Center Specimen)
+   ========================================================================== */
+.typo-specimen-box {
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  padding: 44px 36px;
+  display: grid;
+  grid-template-columns: 165px 1fr 165px;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.typo-notes-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 10.5px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.typo-note-block {
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.typo-notes-left .typo-note-block {
+  text-align: right;
+  padding-right: 16px;
+  border-right: 1px solid var(--hairline-strong);
+}
+
+.typo-notes-left .typo-note-block::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: -18px;
+  width: 18px;
+  height: 1px;
+  background-color: var(--hairline-strong);
+}
+
+.typo-notes-right .typo-note-block {
+  text-align: left;
+  padding-left: 16px;
+  border-left: 1px solid var(--hairline-strong);
+}
+
+.typo-notes-right .typo-note-block::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: -18px;
+  width: 18px;
+  height: 1px;
+  background-color: var(--hairline-strong);
+}
+
+.typo-note-title {
+  font-weight: 600;
+  color: var(--primary-web);
+  letter-spacing: 0.12em;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.typo-note-detail {
+  font-size: 10px;
+  color: var(--text-main);
+}
+
+.typo-center-stage {
+  padding: 8px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  border-left: 1px dashed var(--hairline);
+  border-right: 1px dashed var(--hairline);
+}
+
+.typo-en-display {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--primary-web);
+  line-height: 1.2;
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 14px;
+  word-break: keep-all;
+}
+
+.typo-en-display span {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--accent-amber);
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+.typo-jp-headline {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.75;
+  letter-spacing: 0.06em;
+  color: var(--text-main);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.typo-jp-body {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 2.0;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  background-color: var(--bg-board);
+  padding: 16px 18px;
+  border-left: 2px solid var(--accent-amber);
+}
+
+/* ==========================================================================
+   04. COLOR PALETTE (5 Role Groups Aligned with LP & Flyer)
+   ========================================================================== */
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.swatch-card {
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+}
+
+.swatch-chip {
+  height: 112px;
+  width: 100%;
+  position: relative;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.swatch-chip--split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.swatch-chip-half {
+  height: 100%;
+  position: relative;
+}
+
+.swatch-role-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  padding: 2px 6px;
+  text-transform: uppercase;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.swatch-sub-tag {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  font-size: 7.5px;
+  letter-spacing: 0.08em;
+  padding: 1px 4px;
+  background: rgba(252, 251, 247, 0.88);
+  color: #1E2421;
+  font-weight: 600;
+}
+
+.swatch-meta {
+  padding: 12px 11px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.swatch-name-jp {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-main);
+  letter-spacing: 0.06em;
+  word-break: keep-all;
+}
+
+.swatch-codes {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  padding: 6px 0;
+}
+
+.swatch-codes div {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.swatch-codes span:last-child {
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.swatch-usage {
+  font-size: 9.5px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   05. LP, SNS & PRINT MOCKUPS
+   ========================================================================== */
+.mockup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.mockup-frame {
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mockup-frame--wide {
+  grid-column: 1 / -1;
+}
+
+.mockup-frame-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 8px;
+}
+
+.mockup-frame-header strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* 01. Official LP Capture Showcase */
+.lp-capture-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background-color: var(--bg-board);
+  border: 1px solid var(--hairline);
+  padding: 16px;
+}
+
+.lp-browser-frame {
+  border: 1px solid var(--hairline-strong);
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: var(--surface-print);
+  box-shadow: 0 12px 28px rgba(30, 36, 33, 0.14);
+}
+
+.lp-browser-bar {
+  background-color: #EAE5DA;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid #D5CFC2;
+}
+
+.lp-browser-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.lp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: rgba(34, 34, 34, 0.25);
+  flex-shrink: 0;
+}
+
+.lp-url {
+  margin-left: 8px;
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lp-header-tag {
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: var(--primary-web);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.lp-capture-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.lp-capture-notes {
+  display: grid;
+  grid-template-columns: 1.45fr 0.55fr;
+  gap: 16px;
+  align-items: center;
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  padding: 12px 16px;
+}
+
+.capture-note-kicker {
+  display: block;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--accent-amber);
+  margin-bottom: 4px;
+}
+
+.capture-note-item p {
+  font-size: 11px;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+.capture-note-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-left: 1px dashed var(--hairline);
+  padding-left: 14px;
+  font-size: 10px;
+  color: var(--text-main);
+}
+
+.capture-note-pills code {
+  font-size: 9.5px;
+  color: var(--primary-web);
+}
+
+/* 02. A4 Flyer Front & Back Spread */
+.flyer-spread-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background-color: #E7E2D6;
+  border: 1px solid var(--hairline);
+  padding: 18px;
+}
+
+.flyer-sheets-pair {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.flyer-sheet-card {
+  background-color: var(--surface-print);
+  border: 1px solid rgba(30, 36, 33, 0.16);
+  box-shadow: 0 12px 26px rgba(30, 36, 33, 0.16);
+  display: flex;
+  flex-direction: column;
+}
+
+.flyer-sheet-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.flyer-sheet-card figcaption {
+  padding: 7px 10px;
+  background-color: var(--surface);
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 9.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+.flyer-sheet-card figcaption strong {
+  color: var(--primary-print);
+  font-weight: 600;
+}
+
+.flyer-spread-notes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.flyer-note-col {
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  padding: 11px 14px;
+}
+
+.flyer-note-col p {
+  font-size: 10.5px;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+/* 03. SNS Ad Banner Showcase (Full Width) */
+.sns-showcase {
+  display: grid;
+  grid-template-columns: 276px 1fr;
+  gap: 24px;
+  align-items: center;
+  background-color: var(--bg-board);
+  border: 1px solid var(--hairline);
+  padding: 20px;
+}
+
+.sns-banner-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #E5E0D5;
+  padding: 12px;
+  border: 1px solid var(--hairline);
+}
+
+.sns-banner-card {
+  width: 248px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: var(--surface-print);
+  box-shadow: 0 10px 24px rgba(30, 36, 33, 0.18);
+  border: 1px solid rgba(30, 36, 33, 0.16);
+  overflow: hidden;
+}
+
+.sns-banner-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sns-spec-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sns-spec-kicker {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--accent-amber);
+  margin-bottom: 4px;
+}
+
+.sns-spec-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: 0.05em;
+  color: var(--text-main);
+  margin-bottom: 8px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.sns-spec-desc {
+  font-size: 11.5px;
+  line-height: 1.85;
+  color: var(--text-muted);
+}
+
+.sns-copy-quote {
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  border-left: 2.5px solid var(--primary-web);
+  padding: 10px 14px;
+}
+
+.sns-quote-label {
+  display: block;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--primary-web);
+  margin-bottom: 3px;
+}
+
+.sns-copy-quote p {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-main);
+  letter-spacing: 0.04em;
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.sns-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.sns-meta-item {
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  padding: 7px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sns-meta-item span {
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+.sns-meta-item strong {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-main);
+  letter-spacing: 0.03em;
+}
+
+/* 04. Stay Badges & LP Benefit Iconography */
+.badge-stage {
+  min-height: 244px;
+  background-color: var(--bg-board);
+  border: 1px solid var(--hairline);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.badge-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stamp-badge {
+  background-color: var(--surface);
+  border: 1px solid var(--primary-web);
+  padding: 11px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  position: relative;
+}
+
+.stamp-badge::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(30, 53, 43, 0.22);
+  pointer-events: none;
+}
+
+.stamp-badge--accent {
+  border-color: var(--accent-amber);
+}
+
+.stamp-badge--accent::after {
+  border-color: rgba(140, 98, 57, 0.28);
+}
+
+.stamp-en {
+  font-size: 7.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary-web);
+  font-weight: 600;
+}
+
+.stamp-badge--accent .stamp-en {
+  color: var(--accent-amber);
+}
+
+.stamp-jp {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-main);
+  word-break: keep-all;
+}
+
+.stamp-sub {
+  font-size: 8.5px;
+  color: var(--text-muted);
+  word-break: keep-all;
+}
+
+.icon-set-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--hairline);
+}
+
+.mini-icon-box {
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.mini-icon-box span {
+  font-size: 8px;
+  font-weight: 500;
+  color: var(--text-main);
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+.mini-icon-box small {
+  font-size: 7px;
+  color: var(--accent-amber);
+  letter-spacing: 0.03em;
+}
+
+/* 05. Physical Room Key & Amenity Goods + Indigo Key Card */
+.card-stage {
+  min-height: 244px;
+  background-color: #E3DFD5;
+  border: 1px solid var(--hairline);
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+}
+
+.goods-photo-main {
+  position: relative;
+  height: 100%;
+  min-height: 180px;
+  overflow: hidden;
+  border-right: 1px solid var(--hairline);
+}
+
+.goods-photo-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.9) contrast(0.97);
+}
+
+.goods-photo-label {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background-color: rgba(252, 251, 247, 0.9);
+  padding: 3px 7px;
+  font-size: 7.5px;
+  letter-spacing: 0.1em;
+  color: var(--text-ink);
+  border: 1px solid rgba(30, 36, 33, 0.15);
+}
+
+.goods-right-stack {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.goods-photo-sub {
+  height: 112px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.goods-photo-sub img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.9) contrast(0.97);
+}
+
+.room-key-spec-card {
+  flex: 1;
+  background-color: var(--primary-print);
+  color: var(--surface-print);
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.key-card-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  gap: 6px;
+}
+
+.key-card-tag {
+  font-size: 7.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(252, 251, 247, 0.78);
+}
+
+.key-card-info {
+  font-size: 8px;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  color: rgba(252, 251, 247, 0.92);
+}
+
+.key-card-right {
+  display: flex;
+  align-items: center;
+  border-left: 1px solid rgba(252, 251, 247, 0.24);
+  padding-left: 10px;
+  height: 100%;
+}
+
+.key-logo-svg {
+  width: 34px;
+  height: auto;
+  filter: brightness(0) invert(0.97);
+}
+
+/* Artboard Footer */
+.sheet-footer {
+  margin-top: 52px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (Tablet <= 900px / Mobile <= 640px)
+   ========================================================================== */
+@media (max-width: 900px) {
+  body {
+    padding: 24px 16px 48px;
+  }
+
+  .artboard {
+    padding: 44px 36px 52px;
+  }
+
+  .sheet-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+
+  .sheet-spec-meta {
+    text-align: left;
+  }
+
+  .board-section {
+    margin-bottom: 48px;
+  }
+
+  /* 01. Identity: 3カラムから縦積みへ */
+  .identity-stage {
+    grid-template-columns: 1fr;
+    padding: 32px 28px;
+    gap: 24px;
+  }
+
+  .identity-left {
+    padding-right: 0;
+  }
+
+  .identity-center {
+    border-left: none;
+    border-right: none;
+    border-top: 1px dashed var(--hairline);
+    border-bottom: 1px dashed var(--hairline);
+    padding: 24px 12px;
+  }
+
+  .identity-right {
+    padding-left: 0;
+  }
+
+  /* Logo 4 Variations: 4列 -> 2列×2行 */
+  .logo-variations-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 02. Mood Grid */
+  .mood-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 220px 220px;
+  }
+
+  .mood-card--left {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+  }
+
+  .mood-card--center-top {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+  }
+
+  .mood-card--center-bottom {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+  }
+
+  .mood-card--right {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+  }
+
+  /* 03. Typography: 3カラム -> 縦積み */
+  .typo-specimen-box {
+    grid-template-columns: 1fr;
+    padding: 28px 24px;
+    gap: 24px;
+  }
+
+  .typo-notes-col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .typo-notes-left .typo-note-block,
+  .typo-notes-right .typo-note-block {
+    text-align: left;
+    padding: 10px 12px;
+    border-left: 2px solid var(--hairline-strong);
+    border-right: none;
+  }
+
+  .typo-notes-left .typo-note-block::after,
+  .typo-notes-right .typo-note-block::before {
+    display: none;
+  }
+
+  .typo-center-stage {
+    border-left: none;
+    border-right: none;
+    border-top: 1px dashed var(--hairline);
+    border-bottom: 1px dashed var(--hairline);
+    padding: 22px 4px;
+  }
+
+  /* 04. Color Palette: 5列 -> 3列 */
+  .palette-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* 05. Mockups */
+  .lp-capture-notes {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .capture-note-pills {
+    border-left: none;
+    border-top: 1px dashed var(--hairline);
+    padding-left: 0;
+    padding-top: 10px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .sns-showcase {
+    grid-template-columns: 230px 1fr;
+    gap: 18px;
+  }
+
+  .sns-banner-card {
+    width: 204px;
+  }
+
+  .mockup-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 16px 10px 36px;
+  }
+
+  .workspace-meta {
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .artboard {
+    padding: 28px 18px 36px;
+  }
+
+  .sheet-main-title {
+    font-size: 16px;
+    letter-spacing: 0.08em;
+  }
+
+  .sheet-spec-meta {
+    font-size: 9.5px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Section Header: 折り返しで変な改行にならないよう調整 */
+  .section-header-row {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin-bottom: 20px;
+  }
+
+  .section-rule {
+    display: none;
+  }
+
+  .section-jp-note {
+    width: 100%;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    line-height: 1.55;
+  }
+
+  /* PC用強制改行をスマホでは自然な折り返しに */
+  .br-desktop {
+    display: none;
+  }
+
+  /* 01. Identity */
+  .identity-stage {
+    padding: 24px 18px;
+  }
+
+  .identity-subcopy {
+    font-size: 15px;
+    line-height: 1.75;
+    letter-spacing: 0.05em;
+  }
+
+  .logo-variations-panel {
+    padding: 14px;
+  }
+
+  .logo-variations-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .logo-var-stage {
+    height: 116px;
+  }
+
+  /* 02. Mood Grid: 1列縦積み */
+  .mood-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .mood-card--left,
+  .mood-card--center-top,
+  .mood-card--center-bottom,
+  .mood-card--right {
+    grid-column: auto;
+    grid-row: auto;
+    height: 210px;
+  }
+
+  .mood-keywords {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 12px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  /* 03. Typography */
+  .typo-specimen-box {
+    padding: 20px 16px;
+  }
+
+  .typo-notes-col {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .typo-en-display {
+    font-size: 24px;
+  }
+
+  .typo-jp-headline {
+    font-size: 18px;
+    line-height: 1.65;
+  }
+
+  .typo-jp-body {
+    font-size: 12px;
+    line-height: 1.85;
+    padding: 14px;
+  }
+
+  /* 04. Color Palette: 2列表示 */
+  .palette-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .swatch-chip {
+    height: 88px;
+  }
+
+  /* 05. Mockups */
+  .mockup-frame {
+    padding: 14px;
+  }
+
+  .lp-capture-showcase,
+  .flyer-spread-showcase,
+  .sns-showcase {
+    padding: 12px;
+  }
+
+  .flyer-sheets-pair,
+  .flyer-spread-notes {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .sns-showcase {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .sns-banner-card {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .sns-spec-title {
+    font-size: 15px;
+  }
+
+  .sns-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .badge-row {
+    grid-template-columns: 1fr;
+  }
+
+  .icon-set-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .goods-photo-main {
+    height: 190px;
+    border-right: none;
+    border-bottom: 1px solid var(--hairline);
+  }
+}
+/* ==========================================================================
+   01. Official LP Capture Showcase (PC + Mobile Side-by-Side)
+   ========================================================================== */
+.lp-devices-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 0.65fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.lp-mobile-frame {
+  border: 1px solid var(--hairline-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--surface-print);
+  box-shadow: 0 12px 28px rgba(30, 36, 33, 0.14);
+}
+
+.lp-mobile-bar {
+  background-color: #EAE5DA;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #D5CFC2;
+}
+
+.lp-mobile-notch {
+  width: 34px;
+  height: 4px;
+  border-radius: 99px;
+  background-color: rgba(34, 34, 34, 0.25);
+}
+
+.lp-capture-figure {
+  position: relative;
+  overflow: hidden;
+}
+
+.lp-capture-figure--pc {
+  max-height: 360px;
+}
+
+.lp-capture-figure--sp {
+  max-height: 360px;
+}
+
+.lp-capture-figure--pc img,
+.lp-capture-figure--sp img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Zoom Trigger Hover & Badge */
+.js-zoom-trigger {
+  cursor: zoom-in;
+  position: relative;
+}
+
+.zoom-thumb-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.zoom-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background-color: rgba(30, 53, 43, 0.9);
+  color: #FCFBF7;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  padding: 4px 9px;
+  border-radius: 2px;
+  pointer-events: none;
+  opacity: 0.88;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.js-zoom-trigger:hover .zoom-badge {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   IMAGE LIGHTBOX MODAL
+   ========================================================================== */
+.image-modal[hidden] {
+  display: none;
+}
+
+.image-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.image-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(20, 24, 22, 0.84);
+  backdrop-filter: blur(4px);
+}
+
+.image-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(1040px, 100%);
+  max-height: 92vh;
+  background-color: var(--bg-board);
+  border: 1px solid rgba(252, 251, 247, 0.22);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.image-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--hairline);
+  flex-shrink: 0;
+}
+
+.image-modal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.image-modal-count {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--primary-web);
+  background-color: rgba(30, 53, 43, 0.08);
+  padding: 3px 7px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.image-modal-caption {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-main);
+  letter-spacing: 0.04em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.image-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.image-modal-nav,
+.image-modal-close {
+  appearance: none;
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--surface-print);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.image-modal-nav:hover,
+.image-modal-close:hover {
+  background-color: var(--primary-web);
+  border-color: var(--primary-web);
+  color: #FCFBF7;
+}
+
+.image-modal-body {
+  overflow-y: auto;
+  overflow-x: auto;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: #262A28;
+}
+
+.image-modal-body img {
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  display: block;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 640px) {
+  .lp-devices-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-mobile-frame {
+    max-width: 260px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .image-modal {
+    padding: 10px;
+  }
+
+  .image-modal-header {
+    padding: 10px 12px;
+  }
+
+  .image-modal-caption {
+    font-size: 11px;
+  }
+
+  .image-modal-body {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,128 @@
+/* ==========================================================================
+   1. :root 変数定義（和モダン・静謐 カラーパレット＆タイポグラフィ）
+   ========================================================================== */
+:root {
+  --color-base: #F4F1EA;         /* ベース背景：生成り・和紙調 (70%) */
+  --color-surface: #ECE7DC;      /* サブ面：淡い砂壁・グレージュ */
+  --color-surface-card: #FAF8F3; /* カード面：明るい生成り */
+  --color-ink: #222222;          /* メインテキスト：濃墨 (25%) */
+  --color-ink-muted: #58544E;    /* 補助テキスト：薄墨 */
+  --color-forest: #1E352B;       /* メイン構造：深緑・苔色 */
+  --color-forest-hover: #15261F; /* 深緑ホバー */
+  --color-accent: #8C6239;       /* アクセント：木漏れ日・檜ブラウン (5%) */
+  --color-border: #D5CFC2;       /* 極細区切り線 (1px) */
+
+  --font-heading: 'Fraunces', 'Zen Old Mincho', serif;
+  --font-body: 'Outfit', 'Zen Kaku Gothic New', sans-serif;
+}
+
+/* ==========================================================================
+   2. 基本リセット
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background-color: var(--color-base);
+  line-height: 1.85;
+  letter-spacing: 0.03em;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================================================================
+   3. タイポグラフィ・和文組版
+   ========================================================================== */
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* 日本語見出しの組版最適化：禁則処理の厳格化と行長バランス */
+.heading-jp {
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+/* 意味のまとまり（文節・フレーズ）単位で折り返すためのユーティリティ */
+.phrase {
+  display: inline-block;
+}
+
+/* 縦書き表現 */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+/* ==========================================================================
+   4. レイアウト装飾
+   ========================================================================== */
+/* 和の端正な写真フレーム（角丸を極力抑えたソリッドな表現） */
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: #DCD6C8;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-frame:hover img {
+  transform: scale(1.03);
+}
+
+/* 障子・格子風の繊細なオーバーレイ（FV用） */
+.fv-shoji-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(20, 26, 22, 0.78) 0%,
+    rgba(20, 26, 22, 0.56) 48%,
+    rgba(20, 26, 22, 0.25) 100%
+  );
+}
+
+/* モバイルFVロゴ用：濃色SVGを生成り色（#F4F1EA）に変換して背景になじませる */
+.logo-mobile-kinari {
+  filter: brightness(0) invert(1) sepia(12%) saturate(320%) hue-rotate(355deg) brightness(97%) contrast(94%)
+    drop-shadow(0 2px 10px rgba(20, 26, 22, 0.35));
+}
+
+@media (max-width: 768px) {
+  .fv-shoji-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(20, 26, 22, 0.52) 0%,
+      rgba(20, 26, 22, 0.62) 55%,
+      rgba(20, 26, 22, 0.82) 100%
+    );
+  }
+}
+
+/* ==========================================================================
+   5. FAQ開閉アニメーション
+   ========================================================================== */
+.faq-answer {
+  display: none;
+}
+
+.faq-item.is-open .faq-answer {
+  display: block;
+}
+
+.faq-item.is-open .faq-icon {
+  transform: rotate(45deg);
+}
